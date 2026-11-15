@@ -1,0 +1,16 @@
+{
+  "name": "Sofra: tarif ve market",
+  "short_name": "Sofra",
+  "description": "Tarif seç, kişi sayısını ayarla, malzemelerin market fiyatını gör.",
+  "lang": "tr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#F3F1EA",
+  "theme_color": "#1F6B43",
+  "icons": [
+    {"src": "/img/app/sofra-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "/img/app/sofra-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "/img/app/sofra-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

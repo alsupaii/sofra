@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org" th:lang="${lang.code()}" th:data-theme="${theme == 'sistem'} ? null : ${theme}">
+<head th:replace="~{fragments/chrome :: head(#{legal.terms})}"></head>
+<body class="page-credits">
+<th:block th:replace="~{fragments/chrome :: topbar('')}"></th:block>
+
+<main class="credits legal" lang="tr">
+  <p class="eyebrow">Koşullar</p>
+  <h1>Kullanım koşulları</h1>
+  <p class="legal__date">Son güncelleme: 09.11.2026</p>
+  <p class="demo" role="note" th:if="${lang.name() == 'EN'}" lang="en" th:text="#{legal.enNote}">This page is in Turkish.</p>
+
+  <section class="card">
+    <h2>1. Sofra nedir?</h2>
+    <p>Sofra, bir öğrencinin ders projesidir. Tarif seçersin, Sofra malzemelerin market listesini ve yaklaşık tutarını gösterir.</p>
+    <p>Sofra ticari değildir. Bir şey satmaz. Ödeme almaz.</p>
+  </section>
+
+  <section class="card">
+    <h2>2. Siparişler demodur</h2>
+    <p>"Sipariş" yalnız bir denemedir. Markete gitmez. Teslimat yapılmaz. Para çekilmez.</p>
+  </section>
+
+  <section class="card">
+    <h2>3. Fiyatlar</h2>
+    <p>Fiyatlar, marketfiyati.org.tr verisinden alınmış tek seferlik bir görüntüdür. Tarihi her sayfanın altında yazar.</p>
+    <p>Fiyatlar bugün farklı olabilir. Alışverişten önce marketin kendi fiyatına bak.</p>
+  </section>
+
+  <section class="card">
+    <h2>4. Markalar</h2>
+    <p>Market zinciri ve ürün adları, sahiplerinin markasıdır. Sofra bu marketlerin hiçbiriyle bağlantılı değildir. Onlar adına konuşmaz.</p>
+  </section>
+
+  <section class="card">
+    <h2>5. Tarifler ve sağlık</h2>
+    <p>Her tarifin kaynağına bağlantı verilir. Yapılış adımları kendi cümlelerimizle yazıldı.</p>
+    <p>"Sağlıklı" ve "sporcu" etiketleri genel bir gruplamadır. Tıbbi ya da beslenme tavsiyesi değildir. Alerjin varsa malzeme listesini kendin kontrol et.</p>
+  </section>
+
+  <section class="card">
+    <h2>6. Hesabın</h2>
+    <ul class="plain">
+      <li>Hesap açmak için geçerli bir e-posta yaz. Şifreni kimseyle paylaşma.</li>
+      <li>18 yaşından küçüksen, hesap açmadan önce velinden izin al.</li>
+      <li>Siteyi bozmaya ya da başkalarının hesabına girmeye çalışma. Bunu yapan hesap kapatılır.</li>
+      <li>Hesabını istediğin zaman silebilirsin: Hesap sayfası → "Hesabımı sil".</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>7. Hizmetin sınırı</h2>
+    <p>Sofra, olduğu gibi sunulur. Bir ev sunucusunda çalışır. Kesintisiz çalışacağına ve her bilginin doğru olacağına söz vermeyiz.</p>
+  </section>
+
+  <section class="card">
+    <h2>8. Hak sahipleri için</h2>
+    <p>Sitede hakkı sana ait bir içerik varsa ve izin vermediysen, <a th:href="'mailto:' + ${contactEmail}" th:text="${contactEmail}">e-posta</a> adresine yaz. İçeriği hemen kaldırırız.</p>
+  </section>
+
+  <section class="card">
+    <h2>9. Değişiklikler ve hukuk</h2>
+    <p>Bu koşullar değişebilir. Değişince "Son güncelleme" tarihi yenilenir.</p>
+    <p>Bu koşullara Türkiye Cumhuriyeti hukuku uygulanır.</p>
+    <p>Kişisel veriler için: <a th:href="@{/gizlilik}">Aydınlatma metni</a>. Kaynaklar için: <a th:href="@{/gorseller}">Görseller ve kaynaklar</a>.</p>
+  </section>
+  <footer th:replace="~{fragments/chrome :: foot}"></footer>
+</main>
+<nav th:replace="~{fragments/chrome :: tabs('')}"></nav>
+</body>
+</html>

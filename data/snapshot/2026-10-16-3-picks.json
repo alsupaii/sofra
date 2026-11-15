@@ -1,0 +1,2551 @@
+{
+ "fetched_at": "2026-10-16T18:29:25",
+ "source": "https://api.marketfiyati.org.tr/api/v2/search",
+ "location": {
+  "lat": 41.0165,
+  "lon": 29.1245,
+  "distance_km": 5
+ },
+ "ingredients": {
+  "kuru fasulye": [
+   {
+    "external_id": "3WCC",
+    "title": "Kuru Fasulye 1 Kg",
+    "brand": "Markasız",
+    "pack_label": "1 KG",
+    "chain": "carrefour",
+    "depot": "Istanbul Acıbadem Hıper",
+    "price": 89.9,
+    "unit_price": "89,90 ₺/Kg",
+    "index_time": "15.10.2026 08:14"
+   },
+   {
+    "external_id": "1YA7",
+    "title": "Yurt Kuru Fasulye 400 Gr",
+    "brand": "Yurt",
+    "pack_label": "400 GR",
+    "chain": "migros",
+    "depot": "Kadıköy Çarşı M Migros",
+    "price": 82.95,
+    "unit_price": "207,37 ₺/Kg",
+    "index_time": "15.10.2026 08:11"
+   },
+   {
+    "external_id": "034U",
+    "title": "Saban Kuru Fasulye 1 Kg",
+    "brand": "Saban",
+    "pack_label": "1 KG",
+    "chain": "bim",
+    "depot": "Selimiye  Üsküdar",
+    "price": 89.0,
+    "unit_price": "89,00 ₺/Kg",
+    "index_time": "15.10.2026 08:15"
+   },
+   {
+    "external_id": "1YA7",
+    "title": "Yurt Kuru Fasulye 400 Gr",
+    "brand": "Yurt",
+    "pack_label": "400 GR",
+    "chain": "a101",
+    "depot": "Şahap Gürler Kadıköy Istanbul",
+    "price": 71.5,
+    "unit_price": "178,75 ₺/Kg",
+    "index_time": "15.10.2026 08:11"
+   },
+   {
+    "external_id": "0WV5",
+    "title": "Anadolu Mutfağı Kuru Fasulye 1 Kg",
+    "brand": "Anadolu Mutfağı",
+    "pack_label": "1 KG",
+    "chain": "sok",
+    "depot": "Rıhtım Cdkadıköy",
+    "price": 89.0,
+    "unit_price": "89,00 ₺/Kg",
+    "index_time": "15.10.2026 08:08"
+   },
+   {
+    "external_id": "003P",
+    "title": "Rençber Sıra Fasulye 1 Kg",
+    "brand": "Rençber",
+    "pack_label": "1 KG",
+    "chain": "hakmar",
+    "depot": "Valide  Üsküdar",
+    "price": 89.5,
+    "unit_price": "89,50 ₺/Kg",
+    "index_time": "15.10.2026 08:13"
+   },
+   {
+    "external_id": "0BAF",
+    "title": "Tarım Kredi Fasulye 8 Mm 1 Kg",
+    "brand": "Tarım Kredi",
+    "pack_label": "1 KG",
+    "chain": "tarim_kredi",
+    "depot": "Istanbul Kadıköy Market",
+    "price": 119.0,
+    "unit_price": "119,00 ₺/Kg",
+    "index_time": "15.10.2026 08:13"
+   }
+  ],
+  "kuru soğan": [
+   {
+    "external_id": "1YYM",
+    "title": "Kuru Soğan Dökme 1 Kg",
+    "brand": "Markasız",
+    "pack_label": "1 KG",
+    "chain": "tarim_kredi",
+    "depot": "Istanbul Kadıköy Market",
+    "price": 29.9,
+    "unit_price": "29,90 ₺/Kg",
+    "index_time": "15.10.2026 08:15"
+   },
+   {
+    "external_id": "1YYM",
+    "title": "Kuru Soğan Dökme 1 Kg",
+    "brand": "Markasız",
+    "pack_label": "1 KG",
+    "chain": "carrefour",
+    "depot": "Istanbul Acıbadem Hıper",
+    "price": 29.9,
+    "unit_price": "29,90 ₺/Kg",
+    "index_time": "15.10.2026 08:15"
+   },
+   {
+    "external_id": "1YYM",
+    "title": "Kuru Soğan Dökme 1 Kg",
+    "brand": "Markasız",
+    "pack_label": "1 KG",
+    "chain": "migros",
+    "depot": "Kadıköy Çarşı M Migros",
+    "price": 34.95,
+    "unit_price": "34,95 ₺/Kg",
+    "index_time": "15.10.2026 08:15"
+   },
+   {
+    "external_id": "1YYM",
+    "title": "Kuru Soğan Dökme 1 Kg",
+    "brand": "Markasız",
+    "pack_label": "1 KG",
+    "chain": "sok",
+    "depot": "Rıhtım Cdkadıköy",
+    "price": 35.0,
+    "unit_price": "35,00 ₺/Kg",
+    "index_time": "15.10.2026 08:15"
+   }
+  ],
+  "dana kuşbaşı": [
+   {
+    "external_id": "0I1A",
+    "title": "Donuk Dana Kuşbaşı 400 Gr",
+    "brand": "Tarım Kredi",
+    "pack_label": "400 GR",
+    "chain": "tarim_kredi",
+    "depot": "Istanbul Kadıköy Market",
+    "price": 260.0,
+    "unit_price": "650,00 ₺/Kg",
+    "index_time": "15.10.2026 08:13"
+   },
+   {
+    "external_id": "0WL0",
+    "title": "Lezzetlim Dana Kuşbaşı 400 Gr",
+    "brand": "Lezzetlim",
+    "pack_label": "400 GR",
+    "chain": "sok",
+    "depot": "Rıhtım Cdkadıköy",
+    "price": 399.0,
+    "unit_price": "997,50 ₺/Kg",
+    "index_time": "15.10.2026 08:07"
+   },
+   {
+    "external_id": "01RG",
+    "title": "Emin Dana Kuşbaşı Et 400 Gr",
+    "brand": "Emin",
+    "pack_label": "400 GR",
+    "chain": "bim",
+    "depot": "Selimiye  Üsküdar",
+    "price": 350.0,
+    "unit_price": "875,00 ₺/Kg",
+    "index_time": "15.10.2026 08:12"
+   },
+   {
+    "external_id": "0PB2",
+    "title": "Uzman Kasap Dana Kuşbaşı 300 Gr",
+    "brand": "Uzman Kasap",
+    "pack_label": "300 GR",
+    "chain": "migros",
+    "depot": "Kadıköy Çarşı M Migros",
+    "price": 325.0,
+    "unit_price": "1.083,33 ₺/Kg",
+    "index_time": "15.10.2026 08:10"
+   },
+   {
+    "external_id": "0ZWJ",
+    "title": "Kombinet Dana Kuşbaşı 400 Gr",
+    "brand": "Kombinet",
+    "pack_label": "400 GR",
+    "chain": "a101",
+    "depot": "Şahap Gürler Kadıköy Istanbul",
+    "price": 299.0,
+    "unit_price": "747,50 ₺/Kg",
+    "index_time": "15.10.2026 08:12"
+   },
+   {
+    "external_id": "2ACU",
+    "title": "Haket Yemeklik Dana Kuşbaşı 1 Kg",
+    "brand": "Haket",
+    "pack_label": "1 KG",
+    "chain": "hakmar",
+    "depot": "Selimpaşa  Üsküdar",
+    "price": 875.0,
+    "unit_price": "875,00 ₺/Kg",
+    "index_time": "15.10.2026 08:13"
+   }
+  ],
+  "tereyağı": [
+   {
+    "external_id": "1WSJ",
+    "title": "Sek Tereyağı 100 Gr",
+    "brand": "Sek",
+    "pack_label": "100 GR",
+    "chain": "migros",
+    "depot": "Mjet Kadıköy Rasımpaşa Istanbu",
+    "price": 99.95,
+    "unit_price": "999,50 ₺/Kg",
+    "index_time": "15.10.2026 08:15"
+   },
+   {
+    "external_id": "1WSJ",
+    "title": "Sek Tereyağı 100 Gr",
+    "brand": "Sek",
+    "pack_label": "100 GR",
+    "chain": "carrefour",
+    "depot": "Istanbul Acıbadem Hıper",
+    "price": 99.95,
+    "unit_price": "999,50 ₺/Kg",
+    "index_time": "15.10.2026 08:15"
+   },
+   {
+    "external_id": "0SZ1",
+    "title": "Milkten Tereyağı 250 Gr",
+    "brand": "Milkten",
+    "pack_label": "250 GR",
+    "chain": "a101",
+    "depot": "Şahap Gürler Kadıköy Istanbul",
+    "price": 163.0,
+    "unit_price": "652,00 ₺/Kg",
+    "index_time": "15.10.2026 08:11"
+   },
+   {
+    "external_id": "035D",
+    "title": "Mis Tereyağı 250 Gr",
+    "brand": "Mis",
+    "pack_label": "250 GR",
+    "chain": "sok",
+    "depot": "Rıhtım Cdkadıköy",
+    "price": 163.0,
+    "unit_price": "652,00 ₺/Kg",
+    "index_time": "15.10.2026 08:08"
+   },
+   {
+    "external_id": "054E",
+    "title": "Tarsüt Tereyağı 250 Gr",
+    "brand": "Tarsüt",
+    "pack_label": "250 GR",
+    "chain": "tarim_kredi",
+    "depot": "Istanbul Kadıköy Market",
+    "price": 155.0,
+    "unit_price": "620,00 ₺/Kg",
+    "index_time": "15.10.2026 08:14"
+   },
+   {
+    "external_id": "02PB",
+    "title": "Güneşoğlu Köy Tereyağı 250 Gr",
+    "brand": "Güneşoğlu",
+    "pack_label": "250 GR",
+    "chain": "hakmar",
+    "depot": "Valide  Üsküdar",
+    "price": 169.0,
+    "unit_price": "676,00 ₺/Kg",
+    "index_time": "15.10.2026 08:13"
+   }
+  ],
+  "biber salçası": [
+   {
+    "external_id": "0YWX",
+    "title": "Çokça Acı Biber Salçası 650 Gr",
+    "brand": "Çokça",
+    "pack_label": "650 GR",
+    "chain": "a101",
+    "depot": "Şahap Gürler Kadıköy Istanbul",
+    "price": 89.5,
+    "unit_price": "137,69 ₺/Kg",
+    "index_time": "15.10.2026 08:12"
+   },
+   {
+    "external_id": "04ZW",
+    "title": "Yurdum Tatlı Biber Salçası 650 Gr",
+    "brand": "Yurdum",
+    "pack_label": "650 GR",
+    "chain": "bim",
+    "depot": "Selimiye  Üsküdar",
+    "price": 89.5,
+    "unit_price": "137,69 ₺/Kg",
+    "index_time": "15.10.2026 08:13"
+   },
+   {
+    "external_id": "1OAX",
+    "title": "Tat Tatlı Biber Salçası Cam 550 Gr",
+    "brand": "Tat",
+    "pack_label": "550 GR",
+    "chain": "carrefour",
+    "depot": "Istanbul Acıbadem Hıper",
+    "price": 99.95,
+    "unit_price": "181,73 ₺/Kg",
+    "index_time": "15.10.2026 08:15"
+   },
+   {
+    "external_id": "0RIJ",
+    "title": "Migros Acı Biber Salçası 700 Gr",
+    "brand": "Migros",
+    "pack_label": "700 GR",
+    "chain": "migros",
+    "depot": "Mjet Kadıköy Rasımpaşa Istanbu",
+    "price": 97.95,
+    "unit_price": "139,93 ₺/Kg",
+    "index_time": "15.10.2026 08:10"
+   },
+   {
+    "external_id": "2BYM",
+    "title": "Burcu Ev Tipi Tatlı Biber Salçası 600 Gr",
+    "brand": "Burcu",
+    "pack_label": "600 GR",
+    "chain": "hakmar",
+    "depot": "Valide  Üsküdar",
+    "price": 89.0,
+    "unit_price": "148,33 ₺/Kg",
+    "index_time": "15.10.2026 08:13"
+   },
+   {
+    "external_id": "0YSO",
+    "title": "Bizim Vatan Acı Biber Salçası 650 Gr",
+    "brand": "Bizim Vatan",
+    "pack_label": "650 GR",
+    "chain": "sok",
+    "depot": "Rıhtım Cdkadıköy",
+    "price": 72.5,
+    "unit_price": "111,54 ₺/Kg",
+    "index_time": "15.10.2026 08:08"
+   }
+  ],
+  "domates salçası": [
+   {
+    "external_id": "1ZKZ",
+    "title": "Tat Domates Salçası 170 Gr",
+    "brand": "Tat",
+    "pack_label": "170 GR",
+    "chain": "carrefour",
+    "depot": "Istanbul Acıbadem Hıper",
+    "price": 39.95,
+    "unit_price": "235,00 ₺/Kg",
+    "index_time": "15.10.2026 08:14"
+   },
+   {
+    "external_id": "0TO8",
+    "title": "Migros Domates Salçası 830 Gr",
+    "brand": "Migros",
+    "pack_label": "830 GR",
+    "chain": "migros",
+    "depot": "Mjet Kadıköy Rasımpaşa Istanbu",
+    "price": 68.95,
+    "unit_price": "83,07 ₺/Kg",
+    "index_time": "15.10.2026 08:15"
+   },
+   {
+    "external_id": "02YV",
+    "title": "Yurda Domates Salçası 830 Gr",
+    "brand": "Yurda",
+    "pack_label": "830 GR",
+    "chain": "hakmar",
+    "depot": "Valide  Üsküdar",
+    "price": 67.5,
+    "unit_price": "81,33 ₺/Kg",
+    "index_time": "15.10.2026 08:13"
+   },
+   {
+    "external_id": "1I61",
+    "title": "Tat Domates Salçası 830 Gr",
+    "brand": "Tat",
+    "pack_label": "830 GR",
+    "chain": "bim",
+    "depot": "Selimiye  Üsküdar",
+    "price": 69.0,
+    "unit_price": "83,13 ₺/Kg",
+    "index_time": "15.10.2026 08:15"
+   },
+   {
+    "external_id": "0X7M",
+    "title": "Bizim Vatan Domates Salçası 830 Gr",
+    "brand": "Bizim Vatan",
+    "pack_label": "830 GR",
+    "chain": "sok",
+    "depot": "Rıhtım Cdkadıköy",
+    "price": 67.5,
+    "unit_price": "81,33 ₺/Kg",
+    "index_time": "15.10.2026 08:08"
+   },
+   {
+    "external_id": "035J",
+    "title": "Çokça Domates Salçası 28-30 Brix 830 Gr",
+    "brand": "Çokça",
+    "pack_label": "830 GR",
+    "chain": "a101",
+    "depot": "Şahap Gürler Kadıköy Istanbul",
+    "price": 67.5,
+    "unit_price": "81,33 ₺/Kg",
+    "index_time": "15.10.2026 08:12"
+   },
+   {
+    "external_id": "00P7",
+    "title": "Tarım Kredi Anadolu Domates Salçası 830 Gr",
+    "brand": "Tarım Kredi",
+    "pack_label": "830 GR",
+    "chain": "tarim_kredi",
+    "depot": "Istanbul Kadıköy Market",
+    "price": 74.9,
+    "unit_price": "90,24 ₺/Kg",
+    "index_time": "15.10.2026 08:13"
+   }
+  ],
+  "süt": [
+   {
+    "external_id": "0G47",
+    "title": "Carrefour Yağlı Süt 1 Lt",
+    "brand": "Carrefour",
+    "pack_label": "1 LT",
+    "chain": "carrefour",
+    "depot": "Istanbul Acıbadem Hıper",
+    "price": 52.75,
+    "unit_price": "52,75 ₺/Lt",
+    "index_time": "15.10.2026 08:15"
+   },
+   {
+    "external_id": "1I5D",
+    "title": "İçim Light Süt 1 Lt",
+    "brand": "İçim",
+    "pack_label": "1 LT",
+    "chain": "migros",
+    "depot": "Kadıköy Çarşı M Migros",
+    "price": 64.9,
+    "unit_price": "64,90 ₺/Lt",
+    "index_time": "15.10.2026 08:14"
+   },
+   {
+    "external_id": "1H2F",
+    "title": "Dost %0.5 Yağlı Süt 1 Lt",
+    "brand": "Dost",
+    "pack_label": "1 LT",
+    "chain": "bim",
+    "depot": "Selimiye  Üsküdar",
+    "price": 32.5,
+    "unit_price": "32,50 ₺/Lt",
+    "index_time": "15.10.2026 08:13"
+   },
+   {
+    "external_id": "0PY7",
+    "title": "Mis Yarım Yağlı Uht Süt 1 Lt",
+    "brand": "Mis",
+    "pack_label": "1 LT",
+    "chain": "sok",
+    "depot": "Rıhtım Cdkadıköy",
+    "price": 43.5,
+    "unit_price": "43,50 ₺/Lt",
+    "index_time": "15.10.2026 08:08"
+   },
+   {
+    "external_id": "0827",
+    "title": "Tarım Kredi Yağlı Süt %3.1 1 Lt",
+    "brand": "Tarım Kredi",
+    "pack_label": "1 LT",
+    "chain": "tarim_kredi",
+    "depot": "Istanbul Kadıköy Market",
+    "price": 54.5,
+    "unit_price": "54,50 ₺/Lt",
+    "index_time": "15.10.2026 08:14"
+   },
+   {
+    "external_id": "06EX",
+    "title": "Göynük Doğal %3.1 Yağlı Süt 1 Lt",
+    "brand": "Göynük",
+    "pack_label": "1 LT",
+    "chain": "hakmar",
+    "depot": "Valide  Üsküdar",
+    "price": 52.5,
+    "unit_price": "52,50 ₺/Lt",
+    "index_time": "15.10.2026 08:13"
+   },
+   {
+    "external_id": "2266",
+    "title": "İçim Yağlı Süt 1 Lt",
+    "brand": "İçim",
+    "pack_label": "1 LT",
+    "chain": "a101",
+    "depot": "Şahap Gürler Kadıköy Istanbul",
+    "price": 59.5,
+    "unit_price": "59,50 ₺/Lt",
+    "index_time": "15.10.2026 08:16"
+   }
+  ],
+  "domates": [
+   {
+    "external_id": "1OMF",
+    "title": "Domates 1 Kg",
+    "brand": "Markasız",
+    "pack_label": "1 KG",
+    "chain": "sok",
+    "depot": "Selimiye",
+    "price": 59.0,
+    "unit_price": "59,00 ₺/Kg",
+    "index_time": "15.10.2026 08:15"
+   },
+   {
+    "external_id": "1OMF",
+    "title": "Domates 1 Kg",
+    "brand": "Markasız",
+    "pack_label": "1 KG",
+    "chain": "hakmar",
+    "depot": "Valide  Üsküdar",
+    "price": 79.95,
+    "unit_price": "79,95 ₺/Kg",
+    "index_time": "15.10.2026 08:15"
+   },
+   {
+    "external_id": "0009",
+    "title": "Domates 1 Kg",
+    "brand": "Markasız",
+    "pack_label": "1 KG",
+    "chain": "tarim_kredi",
+    "depot": "Istanbul Kadıköy Market",
+    "price": 54.9,
+    "unit_price": "54,90 ₺/Kg",
+    "index_time": "15.10.2026 08:14"
+   },
+   {
+    "external_id": "0009",
+    "title": "Domates 1 Kg",
+    "brand": "Markasız",
+    "pack_label": "1 KG",
+    "chain": "a101",
+    "depot": "Rıhtım Kadıköy Istanbul",
+    "price": 55.9,
+    "unit_price": "55,90 ₺/Kg",
+    "index_time": "15.10.2026 08:14"
+   },
+   {
+    "external_id": "0009",
+    "title": "Domates 1 Kg",
+    "brand": "Markasız",
+    "pack_label": "1 KG",
+    "chain": "bim",
+    "depot": "Selimiye  Üsküdar",
+    "price": 59.0,
+    "unit_price": "59,00 ₺/Kg",
+    "index_time": "15.10.2026 08:14"
+   },
+   {
+    "external_id": "0009",
+    "title": "Domates 1 Kg",
+    "brand": "Markasız",
+    "pack_label": "1 KG",
+    "chain": "migros",
+    "depot": "Kadıköy Çarşı M Migros",
+    "price": 69.9,
+    "unit_price": "69,90 ₺/Kg",
+    "index_time": "15.10.2026 08:14"
+   },
+   {
+    "external_id": "0MB6",
+    "title": "Yerli Domates 1 Kg",
+    "brand": "Markasız",
+    "pack_label": "1 KG",
+    "chain": "carrefour",
+    "depot": "Istanbul Kadıköy Moda Bademalt",
+    "price": 69.9,
+    "unit_price": "69,90 ₺/Kg",
+    "index_time": "15.10.2026 08:16"
+   }
+  ],
+  "patates": [
+   {
+    "external_id": "1NCL",
+    "title": "Patates 1 Kg",
+    "brand": "Markasız",
+    "pack_label": "1 KG",
+    "chain": "a101",
+    "depot": "Rıhtım Kadıköy Istanbul",
+    "price": 28.9,
+    "unit_price": "28,90 ₺/Kg",
+    "index_time": "15.10.2026 08:13"
+   },
+   {
+    "external_id": "1NCL",
+    "title": "Patates 1 Kg",
+    "brand": "Markasız",
+    "pack_label": "1 KG",
+    "chain": "tarim_kredi",
+    "depot": "Istanbul Kadıköy Market",
+    "price": 29.9,
+    "unit_price": "29,90 ₺/Kg",
+    "index_time": "15.10.2026 08:13"
+   },
+   {
+    "external_id": "1NCL",
+    "title": "Patates 1 Kg",
+    "brand": "Markasız",
+    "pack_label": "1 KG",
+    "chain": "sok",
+    "depot": "Rıhtım Cdkadıköy",
+    "price": 35.0,
+    "unit_price": "35,00 ₺/Kg",
+    "index_time": "15.10.2026 08:13"
+   },
+   {
+    "external_id": "1NCL",
+    "title": "Patates 1 Kg",
+    "brand": "Markasız",
+    "pack_label": "1 KG",
+    "chain": "bim",
+    "depot": "Selimiye  Üsküdar",
+    "price": 35.0,
+    "unit_price": "35,00 ₺/Kg",
+    "index_time": "15.10.2026 08:13"
+   },
+   {
+    "external_id": "1NCL",
+    "title": "Patates 1 Kg",
+    "brand": "Markasız",
+    "pack_label": "1 KG",
+    "chain": "hakmar",
+    "depot": "Selamlıüsküdar",
+    "price": 39.95,
+    "unit_price": "39,95 ₺/Kg",
+    "index_time": "15.10.2026 08:13"
+   },
+   {
+    "external_id": "06O4",
+    "title": "Patates Taze 1 Kg",
+    "brand": "Markasız",
+    "pack_label": "1 KG",
+    "chain": "carrefour",
+    "depot": "Istanbul Acıbadem Hıper",
+    "price": 29.9,
+    "unit_price": "29,90 ₺/Kg",
+    "index_time": "15.10.2026 08:15"
+   }
+  ],
+  "havuç": [
+   {
+    "external_id": "1U5E",
+    "title": "Havuç 1 Kg",
+    "brand": "Markasız",
+    "pack_label": "1 KG",
+    "chain": "hakmar",
+    "depot": "Valide  Üsküdar",
+    "price": 34.95,
+    "unit_price": "34,95 ₺/Kg",
+    "index_time": "15.10.2026 08:15"
+   },
+   {
+    "external_id": "1U5E",
+    "title": "Havuç 1 Kg",
+    "brand": "Markasız",
+    "pack_label": "1 KG",
+    "chain": "bim",
+    "depot": "Selimiye  Üsküdar",
+    "price": 39.0,
+    "unit_price": "39,00 ₺/Kg",
+    "index_time": "15.10.2026 08:15"
+   },
+   {
+    "external_id": "1U5E",
+    "title": "Havuç 1 Kg",
+    "brand": "Markasız",
+    "pack_label": "1 KG",
+    "chain": "sok",
+    "depot": "Rıhtım Cdkadıköy",
+    "price": 49.0,
+    "unit_price": "49,00 ₺/Kg",
+    "index_time": "15.10.2026 08:15"
+   },
+   {
+    "external_id": "01T4",
+    "title": "Havuç Paket 350 Gr",
+    "brand": "Markasız",
+    "pack_label": "350 GR",
+    "chain": "a101",
+    "depot": "Rıhtım Kadıköy Istanbul",
+    "price": 19.5,
+    "unit_price": "55,71 ₺/Kg",
+    "index_time": "15.10.2026 08:10"
+   }
+  ],
+  "sivri biber": [
+   {
+    "external_id": "1ITJ",
+    "title": "Sivri Biber 1 Kg",
+    "brand": "Markasız",
+    "pack_label": "1 KG",
+    "chain": "hakmar",
+    "depot": "Valide  Üsküdar",
+    "price": 99.95,
+    "unit_price": "99,95 ₺/Kg",
+    "index_time": "15.10.2026 08:15"
+   },
+   {
+    "external_id": "1ITJ",
+    "title": "Sivri Biber 1 Kg",
+    "brand": "Markasız",
+    "pack_label": "1 KG",
+    "chain": "a101",
+    "depot": "Şahap Gürler Kadıköy Istanbul",
+    "price": 119.5,
+    "unit_price": "119,50 ₺/Kg",
+    "index_time": "15.10.2026 08:15"
+   },
+   {
+    "external_id": "1ITJ",
+    "title": "Sivri Biber 1 Kg",
+    "brand": "Markasız",
+    "pack_label": "1 KG",
+    "chain": "sok",
+    "depot": "Rıhtım Cdkadıköy",
+    "price": 129.0,
+    "unit_price": "129,00 ₺/Kg",
+    "index_time": "15.10.2026 08:15"
+   },
+   {
+    "external_id": "1ITJ",
+    "title": "Sivri Biber 1 Kg",
+    "brand": "Markasız",
+    "pack_label": "1 KG",
+    "chain": "carrefour",
+    "depot": "Istanbul Acıbadem Hıper",
+    "price": 139.9,
+    "unit_price": "139,90 ₺/Kg",
+    "index_time": "15.10.2026 08:15"
+   },
+   {
+    "external_id": "1ITJ",
+    "title": "Sivri Biber 1 Kg",
+    "brand": "Markasız",
+    "pack_label": "1 KG",
+    "chain": "migros",
+    "depot": "Kadıköy Çarşı M Migros",
+    "price": 149.95,
+    "unit_price": "149,95 ₺/Kg",
+    "index_time": "15.10.2026 08:15"
+   }
+  ],
+  "yumurta": [
+   {
+    "external_id": "0RWI",
+    "title": "Keskinoğlu Yumurta 53-62 Gr 6 Adet",
+    "brand": "Keskinoğlu",
+    "pack_label": "6 ADET",
+    "chain": "migros",
+    "depot": "Kadıköy Çarşı M Migros",
+    "price": 56.5,
+    "unit_price": "9,42 ₺/Adet",
+    "index_time": "15.10.2026 08:10"
+   },
+   {
+    "external_id": "07JT",
+    "title": "Kumbasar Yumurta 53-62 Gr 6 Adet",
+    "brand": "Kumbasar",
+    "pack_label": "6 ADET",
+    "chain": "carrefour",
+    "depot": "Istanbul Acıbadem Hıper",
+    "price": 45.95,
+    "unit_price": "7,66 ₺/Adet",
+    "index_time": "15.10.2026 08:15"
+   },
+   {
+    "external_id": "0QE9",
+    "title": "Organik Yumurta 6 Adet",
+    "brand": "Markasız",
+    "pack_label": "6 ADET",
+    "chain": "bim",
+    "depot": "Selimiye  Üsküdar",
+    "price": 75.0,
+    "unit_price": "12,50 ₺/Adet",
+    "index_time": "15.10.2026 08:12"
+   },
+   {
+    "external_id": "0DJX",
+    "title": "Tarım Kredi Gezen Tavuk Yumurta 10 Adet",
+    "brand": "Tarım Kredi",
+    "pack_label": "10 ADET",
+    "chain": "tarim_kredi",
+    "depot": "Istanbul Kadıköy Kızıltoprak",
+    "price": 85.0,
+    "unit_price": "8,50 ₺/Adet",
+    "index_time": "15.10.2026 08:13"
+   },
+   {
+    "external_id": "21EH",
+    "title": "Yumurta L Boy 63-72 Gr 15 Adet",
+    "brand": "Markasız",
+    "pack_label": "15 ADET",
+    "chain": "a101",
+    "depot": "Şahap Gürler Kadıköy Istanbul",
+    "price": 99.0,
+    "unit_price": "6,60 ₺/Adet",
+    "index_time": "15.10.2026 08:12"
+   },
+   {
+    "external_id": "2CRW",
+    "title": "Yumtat Yumurta Beyaz L Boy 63-72 Gr 15 Adet",
+    "brand": "Yumtat",
+    "pack_label": "15 ADET",
+    "chain": "hakmar",
+    "depot": "Valide  Üsküdar",
+    "price": 79.0,
+    "unit_price": "5,27 ₺/Adet",
+    "index_time": "15.10.2026 08:13"
+   },
+   {
+    "external_id": "0SJS",
+    "title": "Güzide Hanım Organik Yumurta 6 Adet",
+    "brand": "Güzide Hanım",
+    "pack_label": "6 ADET",
+    "chain": "sok",
+    "depot": "Selimiye",
+    "price": 75.0,
+    "unit_price": "12,50 ₺/Adet",
+    "index_time": "15.10.2026 08:08"
+   }
+  ],
+  "kırmızı mercimek": [
+   {
+    "external_id": "052U",
+    "title": "Saban Kırmızı Mercimek 1 Kg",
+    "brand": "Saban",
+    "pack_label": "1 KG",
+    "chain": "bim",
+    "depot": "Selimiye  Üsküdar",
+    "price": 49.5,
+    "unit_price": "49,50 ₺/Kg",
+    "index_time": "15.10.2026 08:12"
+   },
+   {
+    "external_id": "0YOC",
+    "title": "Anadolu Mutfağı Kırmızı Mercimek 1 Kg",
+    "brand": "Anadolu Mutfağı",
+    "pack_label": "1 KG",
+    "chain": "sok",
+    "depot": "Rıhtım Cdkadıköy",
+    "price": 49.5,
+    "unit_price": "49,50 ₺/Kg",
+    "index_time": "15.10.2026 08:08"
+   },
+   {
+    "external_id": "0343",
+    "title": "Carrefour Kırmızı Mercimek 1 Kg",
+    "brand": "Carrefour",
+    "pack_label": "1 KG",
+    "chain": "carrefour",
+    "depot": "Istanbul Acıbadem Hıper",
+    "price": 49.95,
+    "unit_price": "49,95 ₺/Kg",
+    "index_time": "15.10.2026 08:15"
+   },
+   {
+    "external_id": "12QB",
+    "title": "Migros Yerli Kırmızı Mercimek 1 Kg",
+    "brand": "Migros",
+    "pack_label": "1 KG",
+    "chain": "migros",
+    "depot": "Mjet Kadıköy Rasımpaşa Istanbu",
+    "price": 74.0,
+    "unit_price": "74,00 ₺/Kg",
+    "index_time": "15.10.2026 08:15"
+   },
+   {
+    "external_id": "0GVV",
+    "title": "Yöremce Kırmızı Top Tane Mercimek 1 Kg",
+    "brand": "Yöremce",
+    "pack_label": "1 KG",
+    "chain": "a101",
+    "depot": "Şahap Gürler Kadıköy Istanbul",
+    "price": 49.5,
+    "unit_price": "49,50 ₺/Kg",
+    "index_time": "15.10.2026 08:11"
+   },
+   {
+    "external_id": "12VP",
+    "title": "TMO Kırmızı Mercimek 1 Kg",
+    "brand": "TMO",
+    "pack_label": "1 KG",
+    "chain": "tarim_kredi",
+    "depot": "Istanbul Kadıköy Market",
+    "price": 46.0,
+    "unit_price": "46,00 ₺/Kg",
+    "index_time": "15.10.2026 08:15"
+   },
+   {
+    "external_id": "03W7",
+    "title": "Yurda Kırmızı Mercimek 1 Kg",
+    "brand": "Yurda",
+    "pack_label": "1 KG",
+    "chain": "hakmar",
+    "depot": "Valide  Üsküdar",
+    "price": 49.5,
+    "unit_price": "49,50 ₺/Kg",
+    "index_time": "15.10.2026 08:13"
+   }
+  ],
+  "pirinç": [
+   {
+    "external_id": "0HS1",
+    "title": "Carrefour Osmancık Pirinç 1 Kg",
+    "brand": "Carrefour",
+    "pack_label": "1 KG",
+    "chain": "carrefour",
+    "depot": "Istanbul Acıbadem Hıper",
+    "price": 80.95,
+    "unit_price": "80,95 ₺/Kg",
+    "index_time": "15.10.2026 08:15"
+   },
+   {
+    "external_id": "0Z47",
+    "title": "Ovadan İthal Pilavlık Pirinç 1 Kg",
+    "brand": "Ovadan",
+    "pack_label": "1 KG",
+    "chain": "a101",
+    "depot": "Şahap Gürler Kadıköy Istanbul",
+    "price": 57.5,
+    "unit_price": "57,50 ₺/Kg",
+    "index_time": "15.10.2026 08:11"
+   },
+   {
+    "external_id": "00RM",
+    "title": "Yurda Pilavlık Pirinç 1 Kg",
+    "brand": "Yurda",
+    "pack_label": "1 KG",
+    "chain": "hakmar",
+    "depot": "Valide  Üsküdar",
+    "price": 57.5,
+    "unit_price": "57,50 ₺/Kg",
+    "index_time": "15.10.2026 08:13"
+   },
+   {
+    "external_id": "10D6",
+    "title": "Anadolu Mutfağı Yerli Pilavlık Pirinç 1 Kg",
+    "brand": "Anadolu Mutfağı",
+    "pack_label": "1 KG",
+    "chain": "sok",
+    "depot": "Rıhtım Cdkadıköy",
+    "price": 64.5,
+    "unit_price": "64,50 ₺/Kg",
+    "index_time": "15.10.2026 08:08"
+   },
+   {
+    "external_id": "0XG5",
+    "title": "Migros Osmancık Pirinç 1 Kg",
+    "brand": "Migros",
+    "pack_label": "1 KG",
+    "chain": "migros",
+    "depot": "Mjet Kadıköy Rasımpaşa Istanbu",
+    "price": 80.95,
+    "unit_price": "80,95 ₺/Kg",
+    "index_time": "15.10.2026 08:15"
+   },
+   {
+    "external_id": "05UZ",
+    "title": "Efsane Ekonomik Pilavlık Pirinç 1 Kg",
+    "brand": "Efsane",
+    "pack_label": "1 KG",
+    "chain": "bim",
+    "depot": "Selimiye  Üsküdar",
+    "price": 57.5,
+    "unit_price": "57,50 ₺/Kg",
+    "index_time": "15.10.2026 08:12"
+   },
+   {
+    "external_id": "0A7F",
+    "title": "Tarım Kredi Osmancık Pirinç 1 Kg",
+    "brand": "Tarım Kredi",
+    "pack_label": "1 KG",
+    "chain": "tarim_kredi",
+    "depot": "Istanbul Kadıköy Market",
+    "price": 94.5,
+    "unit_price": "94,50 ₺/Kg",
+    "index_time": "15.10.2026 08:15"
+   }
+  ],
+  "arpa şehriye": [
+   {
+    "external_id": "0F4O",
+    "title": "Carrefour Arpa Şehriye 500 Gr",
+    "brand": "Carrefour",
+    "pack_label": "500 GR",
+    "chain": "carrefour",
+    "depot": "Istanbul Acıbadem Hıper",
+    "price": 17.95,
+    "unit_price": "35,90 ₺/Kg",
+    "index_time": "15.10.2026 08:15"
+   },
+   {
+    "external_id": "0VH6",
+    "title": "Migros Arpa Şehriye 500 Gr",
+    "brand": "Migros",
+    "pack_label": "500 GR",
+    "chain": "migros",
+    "depot": "Mjet Kadıköy Rasımpaşa Istanbu",
+    "price": 17.95,
+    "unit_price": "35,90 ₺/Kg",
+    "index_time": "15.10.2026 08:10"
+   },
+   {
+    "external_id": "03U5",
+    "title": "Tarım Kredi Anadolu Arpa Şehriye 500 Gr",
+    "brand": "Tarım Kredi",
+    "pack_label": "500 GR",
+    "chain": "tarim_kredi",
+    "depot": "Istanbul Kadıköy Market",
+    "price": 18.0,
+    "unit_price": "36,00 ₺/Kg",
+    "index_time": "15.10.2026 08:14"
+   },
+   {
+    "external_id": "05LC",
+    "title": "Cardella Arpa Şehriye 500 Gr",
+    "brand": "Cardella",
+    "pack_label": "500 GR",
+    "chain": "bim",
+    "depot": "Selimiye  Üsküdar",
+    "price": 15.0,
+    "unit_price": "30,00 ₺/Kg",
+    "index_time": "15.10.2026 08:12"
+   },
+   {
+    "external_id": "10AB",
+    "title": "Bendo Arpa Şehriye Makarna 500 Gr",
+    "brand": "Bendo",
+    "pack_label": "500 GR",
+    "chain": "a101",
+    "depot": "Şahap Gürler Kadıköy Istanbul",
+    "price": 17.0,
+    "unit_price": "34,00 ₺/Kg",
+    "index_time": "15.10.2026 08:11"
+   },
+   {
+    "external_id": "107G",
+    "title": "Piyale Arpa Şehriye 500 Gr",
+    "brand": "Piyale",
+    "pack_label": "500 GR",
+    "chain": "sok",
+    "depot": "Rıhtım Cdkadıköy",
+    "price": 17.0,
+    "unit_price": "34,00 ₺/Kg",
+    "index_time": "15.10.2026 08:08"
+   },
+   {
+    "external_id": "2A1X",
+    "title": "Nuh'un Ankara Arpa Şehriye Makarna 500 Gr",
+    "brand": "Nuh'un Ankara",
+    "pack_label": "500 GR",
+    "chain": "hakmar",
+    "depot": "Valide  Üsküdar",
+    "price": 36.5,
+    "unit_price": "73,00 ₺/Kg",
+    "index_time": "15.10.2026 08:13"
+   }
+  ],
+  "tavuk göğüs": [
+   {
+    "external_id": "03XY",
+    "title": "Şenpiliç Lezita Tavuk Göğüs 1 Kg",
+    "brand": "Şenpiliç Lezita",
+    "pack_label": "1 KG",
+    "chain": "hakmar",
+    "depot": "Valide  Üsküdar",
+    "price": 189.0,
+    "unit_price": "189,00 ₺/Kg",
+    "index_time": "16.10.2026 08:27"
+   },
+   {
+    "external_id": "1EOQ",
+    "title": "Gedik Piliç Parmak Bonfile 1 Kg",
+    "brand": "Gedik Piliç",
+    "pack_label": "1 KG",
+    "chain": "sok",
+    "depot": "Rıhtım Cdkadıköy",
+    "price": 279.0,
+    "unit_price": "279,00 ₺/Kg",
+    "index_time": "16.10.2026 08:21"
+   },
+   {
+    "external_id": "21DT",
+    "title": "Lezita Dondurulmuş Piliç Jumbo Fileto 700 Gr",
+    "brand": "Lezita",
+    "pack_label": "700 GR",
+    "chain": "a101",
+    "depot": "Şahap Gürler Kadıköy Istanbul",
+    "price": 169.5,
+    "unit_price": "242,14 ₺/Kg",
+    "index_time": "16.10.2026 08:28"
+   },
+   {
+    "external_id": "0HQA",
+    "title": "Bakpiliç Donuk Küçük Tabak Fileto 1 Kg",
+    "brand": "Bakpiliç",
+    "pack_label": "1 KG",
+    "chain": "tarim_kredi",
+    "depot": "Istanbul Kadıköy Market",
+    "price": 259.0,
+    "unit_price": "259,00 ₺/Kg",
+    "index_time": "16.10.2026 08:27"
+   },
+   {
+    "external_id": "051O",
+    "title": "Lezita Tabaklı Y. Fileto Bonfile 1 Kg",
+    "brand": "Lezita",
+    "pack_label": "1 KG",
+    "chain": "carrefour",
+    "depot": "Istanbul Acıbadem Hıper",
+    "price": 245.9,
+    "unit_price": "245,90 ₺/Kg",
+    "index_time": "16.10.2026 08:27"
+   },
+   {
+    "external_id": "1AIV",
+    "title": "Uzman Kasap Piliç Bonfile 1 Kg",
+    "brand": "Uzman Kasap",
+    "pack_label": "1 KG",
+    "chain": "migros",
+    "depot": "Mjet Üsküdar Paşakapısı",
+    "price": 299.95,
+    "unit_price": "299,95 ₺/Kg",
+    "index_time": "16.10.2026 08:28"
+   },
+   {
+    "external_id": "07C8",
+    "title": "Tazem Piliç Bütün Göğüs 1 Kg",
+    "brand": "Tazem",
+    "pack_label": "1 KG",
+    "chain": "bim",
+    "depot": "Selimiye  Üsküdar",
+    "price": 199.0,
+    "unit_price": "199,00 ₺/Kg",
+    "index_time": "16.10.2026 08:26"
+   }
+  ],
+  "kapya biber": [
+   {
+    "external_id": "0AIR",
+    "title": "Kapya Biber 1 Kg",
+    "brand": "Markasız",
+    "pack_label": "1 KG",
+    "chain": "carrefour",
+    "depot": "Istanbul Acıbadem Hıper",
+    "price": 119.9,
+    "unit_price": "119,90 ₺/Kg",
+    "index_time": "16.10.2026 08:28"
+   },
+   {
+    "external_id": "0AIR",
+    "title": "Kapya Biber 1 Kg",
+    "brand": "Markasız",
+    "pack_label": "1 KG",
+    "chain": "bim",
+    "depot": "Selimiye  Üsküdar",
+    "price": 129.0,
+    "unit_price": "129,00 ₺/Kg",
+    "index_time": "16.10.2026 08:28"
+   }
+  ],
+  "toz şeker": [
+   {
+    "external_id": "11Q2",
+    "title": "Türkşeker Toz Şeker 1 Kg",
+    "brand": "Türkşeker",
+    "pack_label": "1 KG",
+    "chain": "a101",
+    "depot": "Şahap Gürler Kadıköy Istanbul",
+    "price": 57.0,
+    "unit_price": "57,00 ₺/Kg",
+    "index_time": "16.10.2026 08:27"
+   },
+   {
+    "external_id": "1PK8",
+    "title": "Türkşeker Toz Şeker 5 Kg",
+    "brand": "Türkşeker",
+    "pack_label": "5 KG",
+    "chain": "sok",
+    "depot": "Rıhtım Cdkadıköy",
+    "price": 219.0,
+    "unit_price": "43,80 ₺/Kg",
+    "index_time": "16.10.2026 08:27"
+   },
+   {
+    "external_id": "03XV",
+    "title": "Albeyaz Toz Şeker 1 Kg",
+    "brand": "Albeyaz",
+    "pack_label": "1 KG",
+    "chain": "bim",
+    "depot": "Selimiye  Üsküdar",
+    "price": 52.5,
+    "unit_price": "52,50 ₺/Kg",
+    "index_time": "16.10.2026 08:28"
+   },
+   {
+    "external_id": "06XU",
+    "title": "Tarım Kredi Toz Şeker 2 Kg",
+    "brand": "Tarım Kredi",
+    "pack_label": "2 KG",
+    "chain": "tarim_kredi",
+    "depot": "Istanbul Kadıköy Market",
+    "price": 102.0,
+    "unit_price": "51,00 ₺/Kg",
+    "index_time": "16.10.2026 08:27"
+   },
+   {
+    "external_id": "0TQK",
+    "title": "Migros Toz Şeker 1 Kg",
+    "brand": "Migros",
+    "pack_label": "1 KG",
+    "chain": "migros",
+    "depot": "Mjet Kadıköy Rasımpaşa Istanbu",
+    "price": 52.95,
+    "unit_price": "52,95 ₺/Kg",
+    "index_time": "16.10.2026 08:28"
+   },
+   {
+    "external_id": "087E",
+    "title": "Carrefour Toz Şeker 1 Kg",
+    "brand": "Carrefour",
+    "pack_label": "1 KG",
+    "chain": "carrefour",
+    "depot": "Istanbul Acıbadem Hıper",
+    "price": 52.95,
+    "unit_price": "52,95 ₺/Kg",
+    "index_time": "16.10.2026 08:28"
+   },
+   {
+    "external_id": "06MY",
+    "title": "Akşeker Toz Şeker 2 Kg",
+    "brand": "Akşeker",
+    "pack_label": "2 KG",
+    "chain": "hakmar",
+    "depot": "Valide  Üsküdar",
+    "price": 99.0,
+    "unit_price": "49,50 ₺/Kg",
+    "index_time": "16.10.2026 08:27"
+   }
+  ],
+  "buğday nişastası": [
+   {
+    "external_id": "0C5U",
+    "title": "Pakmaya Buğday Nişastası 200 Gr",
+    "brand": "Pakmaya",
+    "pack_label": "200 GR",
+    "chain": "tarim_kredi",
+    "depot": "Istanbul Kadıköy Market",
+    "price": 50.5,
+    "unit_price": "252,50 ₺/Kg",
+    "index_time": "16.10.2026 08:27"
+   },
+   {
+    "external_id": "02IM",
+    "title": "Öykü Buğday Nişastası 500 Gr",
+    "brand": "Öykü",
+    "pack_label": "500 GR",
+    "chain": "hakmar",
+    "depot": "Valide  Üsküdar",
+    "price": 44.5,
+    "unit_price": "89,00 ₺/Kg",
+    "index_time": "16.10.2026 08:27"
+   },
+   {
+    "external_id": "1ET6",
+    "title": "Dorbi Buğday Nişastası 200 Gr",
+    "brand": "Dorbi",
+    "pack_label": "200 GR",
+    "chain": "a101",
+    "depot": "Şahap Gürler Kadıköy Istanbul",
+    "price": 22.5,
+    "unit_price": "112,50 ₺/Kg",
+    "index_time": "16.10.2026 08:25"
+   },
+   {
+    "external_id": "20HA",
+    "title": "Dr. Oetker Buğday Nişastası 150 Gr",
+    "brand": "Dr. Oetker",
+    "pack_label": "150 GR",
+    "chain": "carrefour",
+    "depot": "Istanbul Acıbadem Hıper",
+    "price": 38.25,
+    "unit_price": "255,00 ₺/Kg",
+    "index_time": "16.10.2026 08:29"
+   },
+   {
+    "external_id": "10G0",
+    "title": "Piyale Buğday Nişastası 200 Gr",
+    "brand": "Piyale",
+    "pack_label": "200 GR",
+    "chain": "sok",
+    "depot": "Rıhtım Cdkadıköy",
+    "price": 20.5,
+    "unit_price": "102,50 ₺/Kg",
+    "index_time": "16.10.2026 08:21"
+   },
+   {
+    "external_id": "1AOQ",
+    "title": "Migros Buğday Nişastası 250 Gr",
+    "brand": "Migros",
+    "pack_label": "250 GR",
+    "chain": "migros",
+    "depot": "Kadıköy Çarşı M Migros",
+    "price": 30.95,
+    "unit_price": "123,80 ₺/Kg",
+    "index_time": "16.10.2026 08:23"
+   },
+   {
+    "external_id": "13K6",
+    "title": "Sanita Buğday Nişastası 200 Gr",
+    "brand": "Sanita",
+    "pack_label": "200 GR",
+    "chain": "bim",
+    "depot": "Selimiye  Üsküdar",
+    "price": 17.25,
+    "unit_price": "86,25 ₺/Kg",
+    "index_time": "16.10.2026 08:26"
+   }
+  ],
+  "un": [
+   {
+    "external_id": "1688",
+    "title": "Nimet Buğday Unu 2 Kg",
+    "brand": "Nimet",
+    "pack_label": "2 KG",
+    "chain": "a101",
+    "depot": "Şahap Gürler Kadıköy Istanbul",
+    "price": 60.0,
+    "unit_price": "30,00 ₺/Kg",
+    "index_time": "16.10.2026 08:25"
+   },
+   {
+    "external_id": "0STQ",
+    "title": "Piyale Un 2 Kg",
+    "brand": "Piyale",
+    "pack_label": "2 KG",
+    "chain": "sok",
+    "depot": "Rıhtım Cdkadıköy",
+    "price": 60.0,
+    "unit_price": "30,00 ₺/Kg",
+    "index_time": "16.10.2026 08:22"
+   },
+   {
+    "external_id": "0Y3L",
+    "title": "Söke Un 1 Kg",
+    "brand": "Söke",
+    "pack_label": "1 KG",
+    "chain": "migros",
+    "depot": "Kadıköy Çarşı M Migros",
+    "price": 32.97,
+    "unit_price": "32,97 ₺/Kg",
+    "index_time": "16.10.2026 08:28"
+   },
+   {
+    "external_id": "0AKI",
+    "title": "Carrefour Buğday Unu 1 Kg",
+    "brand": "Carrefour",
+    "pack_label": "1 KG",
+    "chain": "carrefour",
+    "depot": "Istanbul Acıbadem Hıper",
+    "price": 35.0,
+    "unit_price": "35,00 ₺/Kg",
+    "index_time": "16.10.2026 08:28"
+   },
+   {
+    "external_id": "0AC0",
+    "title": "Akun Çorumlu Un 2 Kg",
+    "brand": "Akun",
+    "pack_label": "2 KG",
+    "chain": "hakmar",
+    "depot": "Valide  Üsküdar",
+    "price": 60.0,
+    "unit_price": "30,00 ₺/Kg",
+    "index_time": "16.10.2026 08:27"
+   },
+   {
+    "external_id": "02HU",
+    "title": "Tarım Kredi Anadolu Un 2 Kg",
+    "brand": "Tarım Kredi",
+    "pack_label": "2 KG",
+    "chain": "tarim_kredi",
+    "depot": "Istanbul Kadıköy Market",
+    "price": 60.0,
+    "unit_price": "30,00 ₺/Kg",
+    "index_time": "16.10.2026 08:27"
+   },
+   {
+    "external_id": "02VH",
+    "title": "Efsane Buğday Unu 2 Kg",
+    "brand": "Efsane",
+    "pack_label": "2 KG",
+    "chain": "bim",
+    "depot": "Selimiye  Üsküdar",
+    "price": 60.0,
+    "unit_price": "30,00 ₺/Kg",
+    "index_time": "16.10.2026 08:26"
+   }
+  ],
+  "rendelenmiş domates": [
+   {
+    "external_id": "2246",
+    "title": "Merko Gusdo Rendelenmiş Domates 700 Gr",
+    "brand": "Merko",
+    "pack_label": "700 GR",
+    "chain": "bim",
+    "depot": "Selimiye  Üsküdar",
+    "price": 32.0,
+    "unit_price": "45,71 ₺/Kg",
+    "index_time": "16.10.2026 08:26"
+   },
+   {
+    "external_id": "0A0F",
+    "title": "Sade Organik Rendelenmiş Domates 345 Gr",
+    "brand": "Sade Organik",
+    "pack_label": "345 GR",
+    "chain": "carrefour",
+    "depot": "Istanbul Acıbadem Hıper",
+    "price": 186.9,
+    "unit_price": "541,74 ₺/Kg",
+    "index_time": "16.10.2026 08:28"
+   },
+   {
+    "external_id": "1ZBU",
+    "title": "Burcu Organik Rendelenmiş Domates 685 Gr",
+    "brand": "Burcu",
+    "pack_label": "685 GR",
+    "chain": "migros",
+    "depot": "Kadıköy Çarşı M Migros",
+    "price": 99.95,
+    "unit_price": "145,91 ₺/Kg",
+    "index_time": "16.10.2026 08:23"
+   }
+  ],
+  "kaşar peyniri": [
+   {
+    "external_id": "09AF",
+    "title": "Haktat Kaşar Peyniri 400 Gr",
+    "brand": "Haktat",
+    "pack_label": "400 GR",
+    "chain": "hakmar",
+    "depot": "Valide  Üsküdar",
+    "price": 189.0,
+    "unit_price": "472,50 ₺/Kg",
+    "index_time": "16.10.2026 08:27"
+   },
+   {
+    "external_id": "0DD2",
+    "title": "Carrefour Kaşar Peyniri 225 Gr",
+    "brand": "Carrefour",
+    "pack_label": "225 GR",
+    "chain": "carrefour",
+    "depot": "Istanbul Acıbadem Hıper",
+    "price": 129.9,
+    "unit_price": "577,33 ₺/Kg",
+    "index_time": "16.10.2026 08:28"
+   },
+   {
+    "external_id": "10YS",
+    "title": "Tarabya Kaşar Peyniri 225 Gr",
+    "brand": "Tarabya",
+    "pack_label": "225 GR",
+    "chain": "a101",
+    "depot": "Şahap Gürler Kadıköy Istanbul",
+    "price": 115.0,
+    "unit_price": "511,11 ₺/Kg",
+    "index_time": "16.10.2026 08:25"
+   },
+   {
+    "external_id": "0PUF",
+    "title": "Mis Tam Yağlı Kaşar Peyniri 225 Gr",
+    "brand": "Mis",
+    "pack_label": "225 GR",
+    "chain": "sok",
+    "depot": "Rıhtım Cdkadıköy",
+    "price": 115.0,
+    "unit_price": "511,11 ₺/Kg",
+    "index_time": "16.10.2026 08:21"
+   },
+   {
+    "external_id": "0LSG",
+    "title": "Onsüt Tam Yağlı Taze Kaşar Peyniri 225 Gr",
+    "brand": "Onsüt",
+    "pack_label": "225 GR",
+    "chain": "migros",
+    "depot": "Mjet Kadıköy Rasımpaşa Istanbu",
+    "price": 117.5,
+    "unit_price": "522,22 ₺/Kg",
+    "index_time": "16.10.2026 08:23"
+   },
+   {
+    "external_id": "01N9",
+    "title": "Binvezir Taze Kaşar 500 Gr",
+    "brand": "Binvezir",
+    "pack_label": "500 GR",
+    "chain": "bim",
+    "depot": "Selimiye  Üsküdar",
+    "price": 239.0,
+    "unit_price": "478,00 ₺/Kg",
+    "index_time": "16.10.2026 08:26"
+   },
+   {
+    "external_id": "0BSH",
+    "title": "Tarsüt Tam Yağlı Kaşar Peyniri 400 Gr",
+    "brand": "Tarsüt",
+    "pack_label": "400 GR",
+    "chain": "tarim_kredi",
+    "depot": "Istanbul Kadıköy Market",
+    "price": 204.0,
+    "unit_price": "510,00 ₺/Kg",
+    "index_time": "16.10.2026 08:27"
+   }
+  ],
+  "mozarella": [
+   {
+    "external_id": "1YHK",
+    "title": "President Rende Mozzarella Peyniri 200 Gr",
+    "brand": "President",
+    "pack_label": "200 GR",
+    "chain": "carrefour",
+    "depot": "Istanbul Acıbadem Hıper",
+    "price": 174.95,
+    "unit_price": "874,75 ₺/Kg",
+    "index_time": "16.10.2026 08:28"
+   },
+   {
+    "external_id": "0VAV",
+    "title": "Bahçıvan Rende Mozzarella Peyniri 150 Gr",
+    "brand": "Bahçıvan",
+    "pack_label": "150 GR",
+    "chain": "a101",
+    "depot": "Şahap Gürler Kadıköy Istanbul",
+    "price": 127.5,
+    "unit_price": "850,00 ₺/Kg",
+    "index_time": "16.10.2026 08:28"
+   },
+   {
+    "external_id": "0ZHO",
+    "title": "Mis Rende Mozzarella Peyniri 150 Gr",
+    "brand": "Mis",
+    "pack_label": "150 GR",
+    "chain": "sok",
+    "depot": "Rıhtım Cdkadıköy",
+    "price": 105.0,
+    "unit_price": "700,00 ₺/Kg",
+    "index_time": "16.10.2026 08:21"
+   },
+   {
+    "external_id": "1ZDG",
+    "title": "Bahçıvan Rende Mozzarella Peyniri 200 Gr",
+    "brand": "Bahçıvan",
+    "pack_label": "200 GR",
+    "chain": "migros",
+    "depot": "Mjet Kadıköy Rasımpaşa Istanbu",
+    "price": 229.95,
+    "unit_price": "1.149,75 ₺/Kg",
+    "index_time": "16.10.2026 08:28"
+   }
+  ],
+  "sucuk": [
+   {
+    "external_id": "01W3",
+    "title": "Emin Dana Dilimli Sucuk 250 Gr",
+    "brand": "Emin",
+    "pack_label": "250 GR",
+    "chain": "bim",
+    "depot": "Selimiye  Üsküdar",
+    "price": 209.0,
+    "unit_price": "836,00 ₺/Kg",
+    "index_time": "16.10.2026 08:26"
+   },
+   {
+    "external_id": "1Z9I",
+    "title": "Pınar Mangal Keyfi Sucuk 300 Gr",
+    "brand": "Pınar",
+    "pack_label": "300 GR",
+    "chain": "carrefour",
+    "depot": "Istanbul Moda Caddesı Mını",
+    "price": 275.0,
+    "unit_price": "916,67 ₺/Kg",
+    "index_time": "16.10.2026 08:28"
+   },
+   {
+    "external_id": "1Z9I",
+    "title": "Pınar Mangal Keyfi Sucuk 300 Gr",
+    "brand": "Pınar",
+    "pack_label": "300 GR",
+    "chain": "migros",
+    "depot": "Kadıköy Çarşı M Migros",
+    "price": 315.0,
+    "unit_price": "1.050,00 ₺/Kg",
+    "index_time": "16.10.2026 08:28"
+   },
+   {
+    "external_id": "0OBA",
+    "title": "Baştacı Dilimli Dana Sucuk 250 Gr",
+    "brand": "Baştacı",
+    "pack_label": "250 GR",
+    "chain": "a101",
+    "depot": "Kostak Ümraniye",
+    "price": 209.0,
+    "unit_price": "836,00 ₺/Kg",
+    "index_time": "16.10.2026 08:25"
+   },
+   {
+    "external_id": "1UD3",
+    "title": "Aytaç Çiftlik Kangal Sucuk Isıl İşlem 250 Gr",
+    "brand": "Aytaç",
+    "pack_label": "250 GR",
+    "chain": "sok",
+    "depot": "Selimiye",
+    "price": 189.0,
+    "unit_price": "756,00 ₺/Kg",
+    "index_time": "16.10.2026 08:21"
+   },
+   {
+    "external_id": "06VB",
+    "title": "Namet Dilimli Dana Sucuk 250 Gr",
+    "brand": "Namet",
+    "pack_label": "250 GR",
+    "chain": "hakmar",
+    "depot": "Valide  Üsküdar",
+    "price": 209.0,
+    "unit_price": "836,00 ₺/Kg",
+    "index_time": "16.10.2026 08:27"
+   },
+   {
+    "external_id": "0C7D",
+    "title": "Tarım Kredi Fermente Dana Kangal Sucuk 180 Gr",
+    "brand": "Tarım Kredi",
+    "pack_label": "180 GR",
+    "chain": "tarim_kredi",
+    "depot": "Istanbul Kadıköy Market",
+    "price": 229.0,
+    "unit_price": "1.272,22 ₺/Kg",
+    "index_time": "16.10.2026 08:27"
+   }
+  ],
+  "mısır konservesi": [
+   {
+    "external_id": "0QL8",
+    "title": "Bizim Vatan Mısır Konservesi 400 Gr",
+    "brand": "Bizim Vatan",
+    "pack_label": "400 GR",
+    "chain": "sok",
+    "depot": "Rıhtım Cdkadıköy",
+    "price": 53.0,
+    "unit_price": "132,50 ₺/Kg",
+    "index_time": "16.10.2026 08:21"
+   },
+   {
+    "external_id": "01R0",
+    "title": "Yurdum Mısır Konservesi 340 Gr",
+    "brand": "Yurdum",
+    "pack_label": "340 GR",
+    "chain": "bim",
+    "depot": "Selimiye  Üsküdar",
+    "price": 53.0,
+    "unit_price": "155,88 ₺/Kg",
+    "index_time": "16.10.2026 08:28"
+   },
+   {
+    "external_id": "0URH",
+    "title": "Tukaş Mısır 340 Gr",
+    "brand": "Tukaş",
+    "pack_label": "340 GR",
+    "chain": "migros",
+    "depot": "Mjet Kadıköy Rasımpaşa Istanbu",
+    "price": 49.95,
+    "unit_price": "146,91 ₺/Kg",
+    "index_time": "16.10.2026 08:27"
+   },
+   {
+    "external_id": "0URH",
+    "title": "Tukaş Mısır 340 Gr",
+    "brand": "Tukaş",
+    "pack_label": "340 GR",
+    "chain": "tarim_kredi",
+    "depot": "Istanbul Kadıköy Market",
+    "price": 58.0,
+    "unit_price": "170,59 ₺/Kg",
+    "index_time": "16.10.2026 08:27"
+   },
+   {
+    "external_id": "20ZF",
+    "title": "Tat Mısır 210 Gr",
+    "brand": "Tat",
+    "pack_label": "210 GR",
+    "chain": "carrefour",
+    "depot": "Istanbul Kadıköy Moda Cad",
+    "price": 37.46,
+    "unit_price": "178,38 ₺/Kg",
+    "index_time": "16.10.2026 08:29"
+   },
+   {
+    "external_id": "0ZT4",
+    "title": "Çokça Konserve Mısır 400 Gr",
+    "brand": "Çokça",
+    "pack_label": "400 GR",
+    "chain": "a101",
+    "depot": "Şahap Gürler Kadıköy Istanbul",
+    "price": 53.0,
+    "unit_price": "132,50 ₺/Kg",
+    "index_time": "16.10.2026 08:24"
+   },
+   {
+    "external_id": "0UFA",
+    "title": "Burcu Cam Konserve Mısır 320 Gr",
+    "brand": "Burcu",
+    "pack_label": "320 GR",
+    "chain": "hakmar",
+    "depot": "Valide  Üsküdar",
+    "price": 59.0,
+    "unit_price": "184,38 ₺/Kg",
+    "index_time": "16.10.2026 08:27"
+   }
+  ],
+  "dilimli zeytin": [
+   {
+    "external_id": "0TH3",
+    "title": "Fora Dilimli Yeşil Zeytin 160 Gr",
+    "brand": "Fora",
+    "pack_label": "160 GR",
+    "chain": "migros",
+    "depot": "Kadıköy Caferağa M Migros",
+    "price": 125.0,
+    "unit_price": "781,25 ₺/Kg",
+    "index_time": "16.10.2026 08:28"
+   },
+   {
+    "external_id": "0ILH",
+    "title": "Fora Dilimli Siyah Zeytin 1 Kg",
+    "brand": "Fora",
+    "pack_label": "1 KG",
+    "chain": "carrefour",
+    "depot": "Istanbul Acıbadem Hıper",
+    "price": 340.0,
+    "unit_price": "340,00 ₺/Kg",
+    "index_time": "16.10.2026 08:27"
+   },
+   {
+    "external_id": "1I10",
+    "title": "Ece Dilimli Yeşil Zeytin 130 Gr",
+    "brand": "Ece",
+    "pack_label": "130 GR",
+    "chain": "tarim_kredi",
+    "depot": "Istanbul Kadıköy Market",
+    "price": 75.0,
+    "unit_price": "576,92 ₺/Kg",
+    "index_time": "16.10.2026 08:27"
+   }
+  ],
+  "sarımsak": [
+   {
+    "external_id": "0149",
+    "title": "File Sarımsak 200 Gr",
+    "brand": "Markasız",
+    "pack_label": "200 GR",
+    "chain": "a101",
+    "depot": "Rıhtım Kadıköy Istanbul",
+    "price": 39.9,
+    "unit_price": "199,50 ₺/Kg",
+    "index_time": "16.10.2026 08:24"
+   },
+   {
+    "external_id": "0IPO",
+    "title": "Sarımsak File 250 Gr",
+    "brand": "Markasız",
+    "pack_label": "250 GR",
+    "chain": "tarim_kredi",
+    "depot": "Istanbul Kadıköy Market",
+    "price": 54.9,
+    "unit_price": "219,60 ₺/Kg",
+    "index_time": "16.10.2026 08:27"
+   },
+   {
+    "external_id": "04HR",
+    "title": "Sarımsak 1 Kg",
+    "brand": "Markasız",
+    "pack_label": "1 KG",
+    "chain": "bim",
+    "depot": "Selimiye  Üsküdar",
+    "price": 139.0,
+    "unit_price": "139,00 ₺/Kg",
+    "index_time": "16.10.2026 08:28"
+   },
+   {
+    "external_id": "0S2P",
+    "title": "Kuru Sarımsak 1 Kg",
+    "brand": "Markasız",
+    "pack_label": "1 KG",
+    "chain": "sok",
+    "depot": "Rıhtım Cdkadıköy",
+    "price": 195.0,
+    "unit_price": "195,00 ₺/Adet",
+    "index_time": "16.10.2026 08:28"
+   },
+   {
+    "external_id": "0HDH",
+    "title": "Taşköprü Sarımsak 1 Kg",
+    "brand": "Markasız",
+    "pack_label": "1 KG",
+    "chain": "carrefour",
+    "depot": "Istanbul Acıbadem Hıper",
+    "price": 79.9,
+    "unit_price": "79,90 ₺/Kg",
+    "index_time": "16.10.2026 08:27"
+   },
+   {
+    "external_id": "0HDH",
+    "title": "Taşköprü Sarımsak 1 Kg",
+    "brand": "Markasız",
+    "pack_label": "1 KG",
+    "chain": "hakmar",
+    "depot": "Valide  Üsküdar",
+    "price": 199.95,
+    "unit_price": "199,95 ₺/Kg",
+    "index_time": "16.10.2026 08:27"
+   }
+  ],
+  "noodle": [
+   {
+    "external_id": "1KVM",
+    "title": "Indomie Special Paket Noodle 75 Gr",
+    "brand": "İndomie",
+    "pack_label": "75 GR",
+    "chain": "a101",
+    "depot": "Şahap Gürler Kadıköy Istanbul",
+    "price": 19.75,
+    "unit_price": "263,33 ₺/Kg",
+    "index_time": "16.10.2026 08:25"
+   },
+   {
+    "external_id": "06GC",
+    "title": "Noodlex Spesiyal Çeşnili Noodle 70 Gr",
+    "brand": "Noodlex",
+    "pack_label": "70 GR",
+    "chain": "sok",
+    "depot": "Rıhtım Cdkadıköy",
+    "price": 15.5,
+    "unit_price": "221,43 ₺/Kg",
+    "index_time": "16.10.2026 08:21"
+   },
+   {
+    "external_id": "1SPH",
+    "title": "Indomie Special Noodle 75 Gr",
+    "brand": "İndomie",
+    "pack_label": "75 GR",
+    "chain": "migros",
+    "depot": "Mjet Kadıköy Rasımpaşa Istanbu",
+    "price": 14.96,
+    "unit_price": "199,47 ₺/Kg",
+    "index_time": "16.10.2026 08:23"
+   },
+   {
+    "external_id": "1IBK",
+    "title": "Indomie Tavuk Köri Tavuk Noodle 75 Gr",
+    "brand": "İndomie",
+    "pack_label": "75 GR",
+    "chain": "bim",
+    "depot": "Selimiye  Üsküdar",
+    "price": 19.75,
+    "unit_price": "263,33 ₺/Kg",
+    "index_time": "16.10.2026 08:26"
+   },
+   {
+    "external_id": "1YQU",
+    "title": "Indomie Tavuk Noodle 70 Gr",
+    "brand": "İndomie",
+    "pack_label": "70 GR",
+    "chain": "carrefour",
+    "depot": "Istanbul Acıbadem Hıper",
+    "price": 19.95,
+    "unit_price": "285,00 ₺/Kg",
+    "index_time": "16.10.2026 08:27"
+   },
+   {
+    "external_id": "1YQU",
+    "title": "Indomie Tavuk Noodle 70 Gr",
+    "brand": "İndomie",
+    "pack_label": "70 GR",
+    "chain": "tarim_kredi",
+    "depot": "Istanbul Kadıköy Market",
+    "price": 19.75,
+    "unit_price": "282,14 ₺/Kg",
+    "index_time": "16.10.2026 08:27"
+   },
+   {
+    "external_id": "2B36",
+    "title": "Dudomi Köri Tavuklu Noodle 70 Gr",
+    "brand": "Dudomi",
+    "pack_label": "70 GR",
+    "chain": "hakmar",
+    "depot": "Valide  Üsküdar",
+    "price": 18.5,
+    "unit_price": "264,29 ₺/Kg",
+    "index_time": "16.10.2026 08:27"
+   }
+  ],
+  "soya sosu": [
+   {
+    "external_id": "1D0O",
+    "title": "Chefline Glutensiz Soya Sosu 150 Ml",
+    "brand": "Chefline",
+    "pack_label": "150 ML",
+    "chain": "carrefour",
+    "depot": "Istanbul Acıbadem Hıper",
+    "price": 65.9,
+    "unit_price": "439,33 ₺/Lt",
+    "index_time": "16.10.2026 08:27"
+   },
+   {
+    "external_id": "1DJO",
+    "title": "Migros Soya Sosu 250 Ml",
+    "brand": "Migros",
+    "pack_label": "250 ML",
+    "chain": "migros",
+    "depot": "Mjet Kadıköy Rasımpaşa Istanbu",
+    "price": 75.95,
+    "unit_price": "303,80 ₺/Lt",
+    "index_time": "16.10.2026 08:23"
+   },
+   {
+    "external_id": "1DHL",
+    "title": "Şef Franzi Soya Sosu 250 Ml",
+    "brand": "Şef Franzi",
+    "pack_label": "250 ML",
+    "chain": "sok",
+    "depot": "Rıhtım Cdkadıköy",
+    "price": 75.9,
+    "unit_price": "303,60 ₺/Lt",
+    "index_time": "16.10.2026 08:22"
+   }
+  ],
+  "zencefil": [
+   {
+    "external_id": "07XF",
+    "title": "Zencefil 250 Gr",
+    "brand": "Markasız",
+    "pack_label": "250 GR",
+    "chain": "bim",
+    "depot": "Selimiye  Üsküdar",
+    "price": 89.0,
+    "unit_price": "356,00 ₺/Kg",
+    "index_time": "16.10.2026 08:28"
+   },
+   {
+    "external_id": "0NIT",
+    "title": "Zencefil Paket 200 Gr",
+    "brand": "Markasız",
+    "pack_label": "200 GR",
+    "chain": "a101",
+    "depot": "Rıhtım Kadıköy Istanbul",
+    "price": 49.5,
+    "unit_price": "247,50 ₺/Kg",
+    "index_time": "16.10.2026 08:24"
+   },
+   {
+    "external_id": "0AQ6",
+    "title": "Carrefour Selection Zencefil 150 Gr",
+    "brand": "Carrefour",
+    "pack_label": "150 GR",
+    "chain": "carrefour",
+    "depot": "Istanbul Acıbadem Hıper",
+    "price": 85.5,
+    "unit_price": "570,00 ₺/Kg",
+    "index_time": "16.10.2026 08:28"
+   }
+  ],
+  "yeşil soğan": [
+   {
+    "external_id": "051R",
+    "title": "Yeşil Soğan Demet 1 Adet",
+    "brand": "Markasız",
+    "pack_label": "1 ADET",
+    "chain": "hakmar",
+    "depot": "Selamlıüsküdar",
+    "price": 29.95,
+    "unit_price": "29,95 ₺/Adet",
+    "index_time": "16.10.2026 08:27"
+   }
+  ],
+  "susam yağı": [
+   {
+    "external_id": "0X7I",
+    "title": "Amoy Susam Yağı 150 Gr",
+    "brand": "Amoy",
+    "pack_label": "150 GR",
+    "chain": "carrefour",
+    "depot": "Istanbul Acıbadem Hıper",
+    "price": 342.9,
+    "unit_price": "2.286,00 ₺/Kg",
+    "index_time": "16.10.2026 08:27"
+   }
+  ],
+  "soya filizi": [
+   {
+    "external_id": "0FGL",
+    "title": "Soya Filizi 125 Gr",
+    "brand": "Markasız",
+    "pack_label": "125 GR",
+    "chain": "carrefour",
+    "depot": "Istanbul Acıbadem Hıper",
+    "price": 219.9,
+    "unit_price": "1.759,20 ₺/Kg",
+    "index_time": "16.10.2026 08:28"
+   }
+  ],
+  "maya": [
+   {
+    "external_id": "10SZ",
+    "title": "Piyale Instant Maya 3x11 Gr",
+    "brand": "Piyale",
+    "pack_label": "33 GR",
+    "chain": "sok",
+    "depot": "Rıhtım Cdkadıköy",
+    "price": 12.0,
+    "unit_price": "363,64 ₺/Kg",
+    "index_time": "16.10.2026 08:21"
+   },
+   {
+    "external_id": "21AO",
+    "title": "Dr. Oetker Kuru Maya 50 Gr",
+    "brand": "Dr. Oetker",
+    "pack_label": "50 GR",
+    "chain": "bim",
+    "depot": "Selimiye  Üsküdar",
+    "price": 39.5,
+    "unit_price": "790,00 ₺/Kg",
+    "index_time": "16.10.2026 08:28"
+   },
+   {
+    "external_id": "1OM3",
+    "title": "Dr. Oetker Instant Maya 30 Gr",
+    "brand": "Dr. Oetker",
+    "pack_label": "30 GR",
+    "chain": "carrefour",
+    "depot": "Istanbul Acıbadem Hıper",
+    "price": 33.45,
+    "unit_price": "1.115,00 ₺/Kg",
+    "index_time": "16.10.2026 08:27"
+   },
+   {
+    "external_id": "11P4",
+    "title": "Dorbi Instant Kuru Maya 5x11 Gr",
+    "brand": "Dorbi",
+    "pack_label": "55 GR",
+    "chain": "a101",
+    "depot": "Şahap Gürler Kadıköy Istanbul",
+    "price": 20.0,
+    "unit_price": "363,64 ₺/Kg",
+    "index_time": "16.10.2026 08:25"
+   },
+   {
+    "external_id": "1OM3",
+    "title": "Dr. Oetker Instant Maya 30 Gr",
+    "brand": "Dr. Oetker",
+    "pack_label": "30 GR",
+    "chain": "migros",
+    "depot": "Kadıköy Çarşı M Migros",
+    "price": 32.5,
+    "unit_price": "1.083,33 ₺/Kg",
+    "index_time": "16.10.2026 08:27"
+   },
+   {
+    "external_id": "21VR",
+    "title": "Pakmaya Kuru Maya 100 Gr",
+    "brand": "Pakmaya",
+    "pack_label": "100 GR",
+    "chain": "tarim_kredi",
+    "depot": "Istanbul Kadıköy Market",
+    "price": 59.75,
+    "unit_price": "597,50 ₺/Kg",
+    "index_time": "16.10.2026 08:29"
+   }
+  ],
+  "domates püresi": [
+   {
+    "external_id": "1UZ9",
+    "title": "Tat Domates Püresi 200 Gr",
+    "brand": "Tat",
+    "pack_label": "200 GR",
+    "chain": "migros",
+    "depot": "Mjet Kadıköy Rasımpaşa Istanbu",
+    "price": 30.95,
+    "unit_price": "154,75 ₺/Kg",
+    "index_time": "16.10.2026 08:27"
+   },
+   {
+    "external_id": "216F",
+    "title": "Tukaş Domates Püresi 700 Gr",
+    "brand": "Tukaş",
+    "pack_label": "700 GR",
+    "chain": "bim",
+    "depot": "Selimiye  Üsküdar",
+    "price": 41.5,
+    "unit_price": "59,29 ₺/Kg",
+    "index_time": "16.10.2026 08:26"
+   },
+   {
+    "external_id": "1UZ9",
+    "title": "Tat Domates Püresi 200 Gr",
+    "brand": "Tat",
+    "pack_label": "200 GR",
+    "chain": "carrefour",
+    "depot": "Istanbul Acıbadem Hıper",
+    "price": 23.21,
+    "unit_price": "116,05 ₺/Kg",
+    "index_time": "16.10.2026 08:27"
+   },
+   {
+    "external_id": "1UZ9",
+    "title": "Tat Domates Püresi 200 Gr",
+    "brand": "Tat",
+    "pack_label": "200 GR",
+    "chain": "sok",
+    "depot": "Rıhtım Cdkadıköy",
+    "price": 29.95,
+    "unit_price": "149,75 ₺/Kg",
+    "index_time": "16.10.2026 08:27"
+   }
+  ],
+  "kültür mantarı": [
+   {
+    "external_id": "082M",
+    "title": "Kültür Mantarı 400 Gr",
+    "brand": "Markasız",
+    "pack_label": "400 GR",
+    "chain": "bim",
+    "depot": "Selimiye  Üsküdar",
+    "price": 69.0,
+    "unit_price": "172,50 ₺/Kg",
+    "index_time": "16.10.2026 08:26"
+   },
+   {
+    "external_id": "08J2",
+    "title": "Mantar 300 Gr",
+    "brand": "Markasız",
+    "pack_label": "300 GR",
+    "chain": "sok",
+    "depot": "Selimiye",
+    "price": 74.9,
+    "unit_price": "249,67 ₺/Kg",
+    "index_time": "16.10.2026 08:29"
+   },
+   {
+    "external_id": "1N66",
+    "title": "Mantar Paket 400 Gr",
+    "brand": "Markasız",
+    "pack_label": "400 GR",
+    "chain": "tarim_kredi",
+    "depot": "Istanbul Kadıköy Market",
+    "price": 84.9,
+    "unit_price": "212,25 ₺/Kg",
+    "index_time": "16.10.2026 08:27"
+   },
+   {
+    "external_id": "06E4",
+    "title": "Mantar Tabak 300 Gr",
+    "brand": "Markasız",
+    "pack_label": "300 GR",
+    "chain": "a101",
+    "depot": "Şahap Gürler Kadıköy Istanbul",
+    "price": 55.9,
+    "unit_price": "186,33 ₺/Kg",
+    "index_time": "16.10.2026 08:25"
+   },
+   {
+    "external_id": "2A0M",
+    "title": "Safkar Mantar 400 Gr",
+    "brand": "Safkar",
+    "pack_label": "400 GR",
+    "chain": "hakmar",
+    "depot": "Valide  Üsküdar",
+    "price": 89.95,
+    "unit_price": "224,87 ₺/Kg",
+    "index_time": "16.10.2026 08:27"
+   }
+  ],
+  "kavurma": [
+   {
+    "external_id": "0ULT",
+    "title": "Müslümoğlu Dana Dilim Kavurma 150 Gr",
+    "brand": "Müslümoğlu",
+    "pack_label": "150 GR",
+    "chain": "migros",
+    "depot": "Kadıköy Çarşı M Migros",
+    "price": 265.0,
+    "unit_price": "1.766,67 ₺/Kg",
+    "index_time": "16.10.2026 08:23"
+   },
+   {
+    "external_id": "1J8K",
+    "title": "Sultan Dilimli Kavurma 100 Gr",
+    "brand": "Sultan",
+    "pack_label": "100 GR",
+    "chain": "carrefour",
+    "depot": "Istanbul Acıbadem Hıper",
+    "price": 179.95,
+    "unit_price": "1.799,50 ₺/Kg",
+    "index_time": "16.10.2026 08:28"
+   },
+   {
+    "external_id": "05GN",
+    "title": "Emin Kavurma 150 Gr",
+    "brand": "Emin",
+    "pack_label": "150 GR",
+    "chain": "bim",
+    "depot": "Selimiye  Üsküdar",
+    "price": 249.0,
+    "unit_price": "1.660,00 ₺/Kg",
+    "index_time": "16.10.2026 08:26"
+   },
+   {
+    "external_id": "0DGV",
+    "title": "Tarım Kredi Dana Dilimli Donuk Kavurma 250 Gr",
+    "brand": "Tarım Kredi",
+    "pack_label": "250 GR",
+    "chain": "tarim_kredi",
+    "depot": "Istanbul Kadıköy Market",
+    "price": 369.0,
+    "unit_price": "1.476,00 ₺/Kg",
+    "index_time": "16.10.2026 08:27"
+   },
+   {
+    "external_id": "1RTW",
+    "title": "Maret Dana Kavurma 100 Gr",
+    "brand": "Maret",
+    "pack_label": "100 GR",
+    "chain": "hakmar",
+    "depot": "Valide  Üsküdar",
+    "price": 165.0,
+    "unit_price": "1.650,00 ₺/Kg",
+    "index_time": "16.10.2026 08:27"
+   },
+   {
+    "external_id": "10RX",
+    "title": "Lezzetlim Dana Kavurma 150 Gr",
+    "brand": "Lezzetlim",
+    "pack_label": "150 GR",
+    "chain": "sok",
+    "depot": "Rıhtım Cdkadıköy",
+    "price": 249.0,
+    "unit_price": "1.660,00 ₺/Kg",
+    "index_time": "16.10.2026 08:22"
+   },
+   {
+    "external_id": "0UCY",
+    "title": "Baştacı Dana Kavurma 150 Gr",
+    "brand": "Baştacı",
+    "pack_label": "150 GR",
+    "chain": "a101",
+    "depot": "Şahap Gürler Kadıköy Istanbul",
+    "price": 249.0,
+    "unit_price": "1.660,00 ₺/Kg",
+    "index_time": "16.10.2026 08:28"
+   }
+  ],
+  "krema": [
+   {
+    "external_id": "209M",
+    "title": "Sütaş Yemeklik Krema 200 Ml",
+    "brand": "Sütaş",
+    "pack_label": "200 ML",
+    "chain": "a101",
+    "depot": "Doğanevler Ümraniye Istanbul",
+    "price": 64.5,
+    "unit_price": "322,50 ₺/Lt",
+    "index_time": "16.10.2026 08:29"
+   },
+   {
+    "external_id": "1QVH",
+    "title": "İçim Şef %18 Yağlı Krema 200 Ml",
+    "brand": "İçim",
+    "pack_label": "200 ML",
+    "chain": "migros",
+    "depot": "Mjet Kadıköy Rasımpaşa Istanbu",
+    "price": 65.9,
+    "unit_price": "329,50 ₺/Lt",
+    "index_time": "16.10.2026 08:28"
+   },
+   {
+    "external_id": "0FHZ",
+    "title": "Carrefour Krema %18 Yağlı 200 Ml",
+    "brand": "Carrefour",
+    "pack_label": "200 ML",
+    "chain": "carrefour",
+    "depot": "Istanbul Acıbadem Hıper",
+    "price": 55.0,
+    "unit_price": "275,00 ₺/Lt",
+    "index_time": "16.10.2026 08:28"
+   },
+   {
+    "external_id": "2650",
+    "title": "İçim %18 Yağlı Krema 200 Ml",
+    "brand": "İçim",
+    "pack_label": "200 ML",
+    "chain": "bim",
+    "depot": "Selimiye  Üsküdar",
+    "price": 47.5,
+    "unit_price": "237,50 ₺/Lt",
+    "index_time": "16.10.2026 08:26"
+   },
+   {
+    "external_id": "0F9H",
+    "title": "Mis Uht Krema %18 Yağlı 200 Ml",
+    "brand": "Mis",
+    "pack_label": "200 ML",
+    "chain": "sok",
+    "depot": "Rıhtım Cdkadıköy",
+    "price": 55.0,
+    "unit_price": "275,00 ₺/Lt",
+    "index_time": "16.10.2026 08:21"
+   },
+   {
+    "external_id": "02FV",
+    "title": "Tarım Kredi %18 Yağlı Krema 200 Ml",
+    "brand": "Tarım Kredi",
+    "pack_label": "200 ML",
+    "chain": "tarim_kredi",
+    "depot": "Istanbul Kadıköy Market",
+    "price": 56.0,
+    "unit_price": "280,00 ₺/Lt",
+    "index_time": "16.10.2026 08:27"
+   },
+   {
+    "external_id": "2AML",
+    "title": "İçim %18 Yağlı Süt Krema 200 Gr",
+    "brand": "İçim",
+    "pack_label": "200 GR",
+    "chain": "hakmar",
+    "depot": "Valide  Üsküdar",
+    "price": 57.5,
+    "unit_price": "287,50 ₺/Kg",
+    "index_time": "16.10.2026 08:27"
+   }
+  ],
+  "esmer şeker": [
+   {
+    "external_id": "0KAB",
+    "title": "Kayseri Şeker Kahverengi Şeker 500 Gr",
+    "brand": "Kayseri Şeker",
+    "pack_label": "500 GR",
+    "chain": "migros",
+    "depot": "Kadıköy Çarşı M Migros",
+    "price": 49.95,
+    "unit_price": "99,90 ₺/Kg",
+    "index_time": "16.10.2026 08:23"
+   },
+   {
+    "external_id": "0HE8",
+    "title": "Carrefour Kahverengi Toz Şeker 500 Gr",
+    "brand": "Carrefour",
+    "pack_label": "500 GR",
+    "chain": "carrefour",
+    "depot": "Istanbul Acıbadem Hıper",
+    "price": 69.95,
+    "unit_price": "139,90 ₺/Kg",
+    "index_time": "16.10.2026 08:28"
+   }
+  ],
+  "pirzola": [
+   {
+    "external_id": "0ICK",
+    "title": "Banvit Pirzola 1 Kg",
+    "brand": "Banvit",
+    "pack_label": "1 KG",
+    "chain": "carrefour",
+    "depot": "Istanbul Moda Caddesı Mını",
+    "price": 149.9,
+    "unit_price": "149,90 ₺/Kg",
+    "index_time": "16.10.2026 08:28"
+   },
+   {
+    "external_id": "19KJ",
+    "title": "Gedik Piliç But Pirzola 1 Kg",
+    "brand": "Gedik",
+    "pack_label": "1 KG",
+    "chain": "sok",
+    "depot": "Rıhtım Cdkadıköy",
+    "price": 249.0,
+    "unit_price": "249,00 ₺/Kg",
+    "index_time": "16.10.2026 08:21"
+   },
+   {
+    "external_id": "06M5",
+    "title": "Tazem Piliç Pirzola 1 Kg",
+    "brand": "Tazem",
+    "pack_label": "1 KG",
+    "chain": "bim",
+    "depot": "Selimiye  Üsküdar",
+    "price": 249.0,
+    "unit_price": "249,00 ₺/Kg",
+    "index_time": "16.10.2026 08:26"
+   },
+   {
+    "external_id": "09LN",
+    "title": "Şenpiliç Tavuk Pirzola 1 Kg",
+    "brand": "Şenpiliç",
+    "pack_label": "1 KG",
+    "chain": "hakmar",
+    "depot": "Valide  Üsküdar",
+    "price": 249.0,
+    "unit_price": "249,00 ₺/Kg",
+    "index_time": "16.10.2026 08:27"
+   },
+   {
+    "external_id": "0HHN",
+    "title": "Erpiliç Taze Ekonomik Tabak Derili But Pirzola 1 Kg",
+    "brand": "Erpiliç",
+    "pack_label": "1 KG",
+    "chain": "tarim_kredi",
+    "depot": "Istanbul Kadıköy Kızıltoprak",
+    "price": 249.0,
+    "unit_price": "249,00 ₺/Kg",
+    "index_time": "16.10.2026 08:28"
+   }
+  ],
+  "but ızgara": [
+   {
+    "external_id": "186C",
+    "title": "Gedik Piliç But Izgara Tava 1 Kg",
+    "brand": "Gedik Piliç",
+    "pack_label": "1 KG",
+    "chain": "sok",
+    "depot": "Rıhtım Cdkadıköy",
+    "price": 359.0,
+    "unit_price": "359,00 ₺/Kg",
+    "index_time": "16.10.2026 08:28"
+   },
+   {
+    "external_id": "0GOL",
+    "title": "Lezita Tabaklı Derisiz But Izgara 1 Kg",
+    "brand": "Lezita",
+    "pack_label": "1 KG",
+    "chain": "carrefour",
+    "depot": "Istanbul Acıbadem Hıper",
+    "price": 239.9,
+    "unit_price": "239,90 ₺/Kg",
+    "index_time": "16.10.2026 08:28"
+   },
+   {
+    "external_id": "1B82",
+    "title": "Uzman Kasap Piliç But Izgara 1 Kg",
+    "brand": "Uzman Kasap",
+    "pack_label": "1 KG",
+    "chain": "migros",
+    "depot": "Mjet Üsküdar Paşakapısı",
+    "price": 359.95,
+    "unit_price": "359,95 ₺/Kg",
+    "index_time": "16.10.2026 08:23"
+   },
+   {
+    "external_id": "184X",
+    "title": "Keskinoğlu Tavuk But Izgara Tava 1 Kg",
+    "brand": "Keskinoğlu",
+    "pack_label": "1 KG",
+    "chain": "a101",
+    "depot": "Şahap Gürler Kadıköy Istanbul",
+    "price": 359.0,
+    "unit_price": "359,00 ₺/Kg",
+    "index_time": "16.10.2026 08:25"
+   }
+  ],
+  "mor soğan": [
+   {
+    "external_id": "0PVW",
+    "title": "Mor Soğan 1 Kg",
+    "brand": "Markasız",
+    "pack_label": "1 KG",
+    "chain": "hakmar",
+    "depot": "Valide  Üsküdar",
+    "price": 39.95,
+    "unit_price": "39,95 ₺/Kg",
+    "index_time": "16.10.2026 08:28"
+   },
+   {
+    "external_id": "0PVW",
+    "title": "Mor Soğan 1 Kg",
+    "brand": "Markasız",
+    "pack_label": "1 KG",
+    "chain": "a101",
+    "depot": "Şahap Gürler Kadıköy Istanbul",
+    "price": 49.5,
+    "unit_price": "49,50 ₺/Kg",
+    "index_time": "16.10.2026 08:28"
+   },
+   {
+    "external_id": "0PVW",
+    "title": "Mor Soğan 1 Kg",
+    "brand": "Markasız",
+    "pack_label": "1 KG",
+    "chain": "carrefour",
+    "depot": "Istanbul Acıbadem Hıper",
+    "price": 49.9,
+    "unit_price": "49,90 ₺/Kg",
+    "index_time": "16.10.2026 08:28"
+   }
+  ],
+  "kabak": [
+   {
+    "external_id": "102P",
+    "title": "Kabak 1 Kg",
+    "brand": "Markasız",
+    "pack_label": "1 KG",
+    "chain": "a101",
+    "depot": "Rıhtım Kadıköy Istanbul",
+    "price": 52.9,
+    "unit_price": "52,90 ₺/Kg",
+    "index_time": "16.10.2026 08:27"
+   },
+   {
+    "external_id": "102P",
+    "title": "Kabak 1 Kg",
+    "brand": "Markasız",
+    "pack_label": "1 KG",
+    "chain": "hakmar",
+    "depot": "Valide  Üsküdar",
+    "price": 59.95,
+    "unit_price": "59,95 ₺/Kg",
+    "index_time": "16.10.2026 08:27"
+   },
+   {
+    "external_id": "0B2C",
+    "title": "Sakız Kabak 1 Kg",
+    "brand": "Markasız",
+    "pack_label": "1 KG",
+    "chain": "carrefour",
+    "depot": "Istanbul Moda Caddesı Mını",
+    "price": 59.9,
+    "unit_price": "59,90 ₺/Kg",
+    "index_time": "16.10.2026 08:28"
+   },
+   {
+    "external_id": "0B2C",
+    "title": "Sakız Kabak 1 Kg",
+    "brand": "Markasız",
+    "pack_label": "1 KG",
+    "chain": "migros",
+    "depot": "Mjet Kadıköy Rasımpaşa Istanbu",
+    "price": 69.95,
+    "unit_price": "69,95 ₺/Kg",
+    "index_time": "16.10.2026 08:28"
+   }
+  ]
+ },
+ "note": "15 eski malzeme: 2026-10-16T00:25:02; 19 yeni malzeme: 2026-10-16T13:15:33 (sucuk yeniden: 2026-10-16T13:16:30); maya ve domates püresi: 2026-10-16T13:21:16; 8 yeni malzeme (mantar, kavurma, esmer şeker, tavuk but, mor soğan, kabak): 2026-10-16T18:28:52; krema: 2026-10-16T18:29:25"
+}

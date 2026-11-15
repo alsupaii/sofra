@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org" th:lang="${lang.code()}" th:data-theme="${theme == 'sistem'} ? null : ${theme}">
+<head th:replace="~{fragments/chrome :: head(#{pye.title})}"></head>
+<body class="page-credits">
+<th:block th:replace="~{fragments/chrome :: topbar('')}"></th:block>
+
+<main class="credits legal" lang="tr">
+  <p class="eyebrow">Programlamada Yeni Eğilimler</p>
+  <h1>Sofra nasıl yapıldı?</h1>
+  <p>Bu sayfa, dersin konularını Sofra'daki gerçek ekranlara bağlar. Her bölümün altındaki bağlantı, o konunun çalışan örneğini açar.</p>
+  <p class="demo" role="note" th:if="${lang.name() == 'EN'}" lang="en">This page is in Turkish.</p>
+
+  <section class="card">
+    <h2>1. Modern web: PWA (aşamalı web uygulaması)</h2>
+    <ul class="plain">
+      <li>Sofra kurulabilir bir web uygulamasıdır. Tarayıcı, adres çubuğundaki "Yükle" düğmesiyle onu ayrı bir uygulama penceresi olarak kurar.</li>
+      <li>Bunu iki dosya sağlar: <code>manifest.json</code> (uygulamanın adı, rengi, simgesi) ve <code>sw.js</code> (service worker).</li>
+      <li>Service worker yalnız değişmeyen parçaları (stil, betik, simge) saklar. Sayfaları ve fiyatları saklamaz. Eski bir fiyat yanlış bir sayıdır.</li>
+      <li>İnternet yoksa eski sayfa yerine dürüst bir "çevrimdışı" ekranı çıkar.</li>
+      <li>Mimari: sayfaları sunucu üretir (Java, Spring Boot, Thymeleaf). Bu bir SPA (tek sayfa uygulaması) değildir. SPA bir sonraki adımdır: fiyat hesabı sunucuda kalır, ekran JSON ile beslenir.</li>
+    </ul>
+    <p><a href="/manifest.json">manifest.json</a> · <a href="/sw.js">sw.js</a> · <a href="/offline.html">Çevrimdışı ekranı</a></p>
+  </section>
+
+  <section class="card">
+    <h2>2. İnsan-bilgisayar etkileşimi: Gestalt ve Mayer</h2>
+    <ul class="plain">
+      <li><strong>Yakınlık (Gestalt):</strong> Malzeme, alınacak ürün ve fiyatı aynı satırda durur. Göz onları tek bir şey olarak okur.</li>
+      <li><strong>Benzerlik (Gestalt):</strong> Bütün tarif kartları aynı biçimdedir: fotoğraf, ad, süre, fiyat. Kart değişmez, yalnız içerik değişir.</li>
+      <li><strong>İşaretleme (Mayer):</strong> Toplam fiyat en büyük yazıdır. Markette olmayan malzeme ayrı bir satırda, adıyla yazar.</li>
+      <li><strong>Gereksizi atma (Mayer):</strong> Ödeme formu, adres ve kart alanı yoktur. Ekranda yalnız karar için gereken bilgi kalır.</li>
+      <li><strong>Erişilebilirlik:</strong> Açık ve koyu tema, Türkçe ve İngilizce, "hareketi azalt" ayarına uyan animasyonlar.</li>
+    </ul>
+    <p><a href="/sepet">Sepet (yakınlık)</a> · <a href="/tarifler">Tarifler (benzerlik)</a> · <a href="/tarif/etli-kuru-fasulye">Tarif sayfası (işaretleme)</a> · <a href="/ayarlar">Ayarlar (tema ve dil)</a></p>
+  </section>
+
+  <section class="card">
+    <h2>3. Üretken yapay zekâ ile programlama</h2>
+    <ul class="plain">
+      <li>Kodun çoğunu bir yapay zekâ ajanı (Claude Code) yazdı. Ekip ne yapılacağına karar verdi, ekranları denedi ve hataları bildirdi.</li>
+      <li>Ajanın yazdığı kodu 120'den fazla otomatik test denetler. Testler geçmeden yeni sürüm yayınlanmaz.</li>
+      <li>Yemek görsellerini yapay zekâ ajanının yazdığı bir Python programı çizdi. 58 yemeğin her biri kap, zemin ve malzeme şekillerinden oluşan küçük bir tariften çizilir (çağdaş soyut, kesik kâğıt tarzı).</li>
+      <li>Renkleri seçmek için önce serbest lisanslı gerçek fotoğraflar toplandı. Bir görüntü modeli (CLIP) onları sıraladı. Örnek istem (prompt): <code>a centered photograph of a "menemen" drawn from above</code>.</li>
+      <li>Önce iki farklı tarz denendi, ekip birini seçti. Çizimler bizim eserimiz; lisans sorunu yoktur.</li>
+    </ul>
+    <p><a href="/gorseller">Görseller ve lisansları</a></p>
+  </section>
+
+  <section class="card">
+    <h2>4. Uç bilişim: kendi sunucumuz eski bir telefon</h2>
+    <ul class="plain">
+      <li>Sofra, bir Redmi Note 8 telefonda da çalışır. Telefonda Linux ortamı (Termux), Java 21 ve MariaDB veritabanı var.</li>
+      <li>Bulut sunucusu kiralanmadı. Veri evden çıkmaz. Elektrik tüketimi bir telefon şarjı kadardır.</li>
+      <li>Aynı Java çekirdeği üç yerde çalışır: bu web sitesi, masaüstü market otomasyonu (Java Swing) ve telefon sunucusu.</li>
+    </ul>
+    <p><a href="/health">Sunucu durumu (canlı)</a></p>
+  </section>
+</main>
+
+<footer th:replace="~{fragments/chrome :: foot}"></footer>
+<nav th:replace="~{fragments/chrome :: tabs('')}"></nav>
+</body>
+</html>

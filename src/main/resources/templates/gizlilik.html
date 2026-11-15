@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org" th:lang="${lang.code()}" th:data-theme="${theme == 'sistem'} ? null : ${theme}">
+<head th:replace="~{fragments/chrome :: head(#{legal.privacy})}"></head>
+<body class="page-credits">
+<th:block th:replace="~{fragments/chrome :: topbar('')}"></th:block>
+
+<!-- KVKK md.10 aydınlatma metni. İçerik koddan doğrulandı (2026-11-09): users, orders (V16), çerezler. -->
+<main class="credits legal" lang="tr">
+  <p class="eyebrow">KVKK</p>
+  <h1>Kişisel Verilerin Korunması Aydınlatma Metni</h1>
+  <p class="legal__date">Son güncelleme: 09.11.2026</p>
+  <p class="demo" role="note" th:if="${lang.name() == 'EN'}" lang="en" th:text="#{legal.enNote}">This page is in Turkish.</p>
+
+  <section class="card">
+    <h2>1. Veri sorumlusu</h2>
+    <p>Sofra, bir öğrencinin ders projesidir. Ticari bir site değildir.</p>
+    <p>Veri sorumlusu: Samet Can Oruç (gerçek kişi).</p>
+    <p>İletişim: <a th:href="'mailto:' + ${contactEmail}" th:text="${contactEmail}">e-posta</a></p>
+  </section>
+
+  <section class="card">
+    <h2>2. Hangi verileri işliyoruz?</h2>
+    <ul class="plain">
+      <li><b>Hesap açarsan:</b> e-posta adresin, görünen adın, şifrenin özeti, varsayılan kişi sayın ve hesabı açtığın tarih. Şifrenin kendisini saklamayız. Yalnız geri çevrilemeyen özetini (BCrypt) saklarız.</li>
+      <li><b>Demo sipariş verirsen:</b> seçtiğin tarifler, kişi sayıları, ürünler, tutar, market adı ve seçtiğin saat.</li>
+      <li><b>Çerezler:</b> oturum, dil, tema ve kişi sayısı tercihi. Ayrıntı: <a th:href="@{/cerezler}">Çerez bilgisi</a>.</li>
+    </ul>
+    <p>Adres, telefon ve kart bilgisi istemeyiz ve saklamayız. Sofra'da ödeme yoktur.</p>
+    <p>Reklam, analiz ya da izleme aracı kullanmayız. Uygulama, ziyaret kaydı (IP adresi) tutmaz.</p>
+  </section>
+
+  <section class="card">
+    <h2>3. Amaç ve hukuki sebep</h2>
+    <ul class="plain">
+      <li><b>Hesabı açmak ve çalıştırmak</b> (giriş, siparişlerim, kişi sayısı): KVKK md.5/2-c, sözleşmenin kurulması ve ifası.</li>
+      <li><b>Hesabı korumak</b> (şifre özeti, oturum güvenliği): KVKK md.5/2-f, meşru menfaat.</li>
+    </ul>
+    <p>Verileri satmayız. Pazarlama için kullanmayız.</p>
+  </section>
+
+  <section class="card">
+    <h2>4. Toplama yöntemi</h2>
+    <p>Verileri, kayıt ve sipariş formlarına senin yazdığın bilgilerden alırız. Çerezleri tarayıcın saklar.</p>
+  </section>
+
+  <section class="card">
+    <h2>5. Aktarım</h2>
+    <p>Verileri kimseye aktarmayız. Veriler, Türkiye'deki tek bir sunucuda saklanır.</p>
+    <p>Siteye internetten erişim, Cloudflare'in tünel hizmeti (Cloudflare, Inc., ABD) üzerinden sağlanır. Bağlantı Cloudflare'den geçer. Cloudflare, bağlantının teknik bilgilerini (IP adresi gibi) kendi gizlilik politikasına göre işleyebilir. Bu bilgiler yurt dışına çıkabilir. Siteyi kullanmasan da bu durum değişmez; istemiyorsan siteyi açma.</p>
+  </section>
+
+  <section class="card">
+    <h2>6. Saklama süresi</h2>
+    <p>Hesabın açık olduğu sürece saklarız. Hesabını silersen, hesabın ve tüm siparişlerin hemen silinir.</p>
+    <p>Hesabını silmek için: Hesap sayfası → "Hesabımı sil". Bu sürümde otomatik yedek yoktur.</p>
+  </section>
+
+  <section class="card">
+    <h2>7. Hakların (KVKK md.11)</h2>
+    <p>Şu hakların var:</p>
+    <ul class="plain">
+      <li>Verilerinin işlenip işlenmediğini öğrenmek ve bilgi istemek.</li>
+      <li>İşleme amacını ve amaca uygun kullanılıp kullanılmadığını öğrenmek.</li>
+      <li>Verilerin aktarıldığı üçüncü kişileri bilmek.</li>
+      <li>Eksik ya da yanlış verinin düzeltilmesini istemek.</li>
+      <li>Verilerin silinmesini ya da yok edilmesini istemek.</li>
+      <li>Düzeltme ve silme işleminin, aktarılan kişilere bildirilmesini istemek.</li>
+      <li>Otomatik analiz sonucu aleyhine bir sonuca itiraz etmek.</li>
+      <li>Kanuna aykırı işleme yüzünden zarara uğrarsan, zararın giderilmesini istemek.</li>
+    </ul>
+    <p>Başvurmak için <a th:href="'mailto:' + ${contactEmail}" th:text="${contactEmail}">e-posta</a> adresine yaz. Başvurunu en geç 30 gün içinde ücretsiz yanıtlarız.</p>
+  </section>
+  <footer th:replace="~{fragments/chrome :: foot}"></footer>
+</main>
+<nav th:replace="~{fragments/chrome :: tabs('')}"></nav>
+</body>
+</html>

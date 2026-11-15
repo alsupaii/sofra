@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org" th:lang="${lang.code()}" th:data-theme="${theme == 'sistem'} ? null : ${theme}">
+<head th:replace="~{fragments/chrome :: head(#{nav.explore})}"></head>
+<body class="page-explore">
+<th:block th:replace="~{fragments/chrome :: topbar('kesfet')}"></th:block>
+
+<main>
+  <section class="hello">
+    <p class="eyebrow" th:text="#{explore.eyebrow}">Bu akşam</p>
+    <h1 th:text="#{explore.title}">Ne pişirsek?</h1>
+    <p class="lede" th:text="#{explore.lede(${storeName})}">Tabağı kaydır, birini seç. Malzemeler CarrefourSA fiyatıyla sepete gelir.</p>
+  </section>
+
+  <section class="carousel" th:aria-label="#{nav.recipes}" th:if="${!cards.isEmpty()}">
+    <button class="carousel__nav carousel__nav--prev" type="button" data-carousel-prev th:aria-label="#{explore.prev}"><svg class="icon" aria-hidden="true"><use href="/icons.svg#arrow-left"/></svg></button>
+    <ol class="plates" data-carousel>
+      <li class="plate-card" th:each="c : ${cards}">
+        <a class="plate-card__link" th:href="@{/tarif/{slug}(slug=${c.recipe().slug()})}">
+          <span class="plate" th:attr="data-vt=${c.recipe().slug()}"><img th:src="@{${c.recipe().photoPath()}}" alt="" width="720" height="720" draggable="false"></span>
+          <span class="plate-card__name" th:text="${c.recipe().title()}">Tarif adı</span>
+          <span class="plate-card__meta"><span th:text="#{common.minutes(${c.recipe().cookMinutes()})}">80 dk</span><span th:text="#{common.serves(${c.recipe().servings()})}">6 kişilik</span></span>
+          <span class="tag tag--small" th:if="${c.priced() != null}"><span class="tag__p" th:text="${c.priced().total().format(lang)}">0,00 ₺</span><span class="tag__s" th:text="${c.priced().chain().name()}">CarrefourSA</span></span>
+        </a>
+      </li>
+    </ol>
+    <button class="carousel__nav carousel__nav--next" type="button" data-carousel-next th:aria-label="#{explore.next}"><svg class="icon" aria-hidden="true"><use href="/icons.svg#arrow-right"/></svg></button>
+  </section>
+
+  <p class="to-all" th:if="${!cards.isEmpty()}"><a class="btn btn--ghost" th:href="@{/tarifler}"><svg class="icon" aria-hidden="true"><use href="/icons.svg#book-open-text"/></svg><span th:text="#{explore.all(${total})}">Tüm tarifler</span></a></p>
+
+  <section class="empty" th:if="${cards.isEmpty()}">
+    <h2 th:text="#{empty.title}">Henüz tarif yok.</h2>
+    <p class="muted" th:text="#{empty.text}">Tarifler eklenince burada görünür.</p>
+  </section>
+  <footer th:replace="~{fragments/chrome :: foot}"></footer>
+</main>
+
+<nav th:replace="~{fragments/chrome :: tabs('kesfet')}"></nav>
+</body>
+</html>

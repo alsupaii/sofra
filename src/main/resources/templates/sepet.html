@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org" th:lang="${lang.code()}" th:data-theme="${theme == 'sistem'} ? null : ${theme}">
+<head th:replace="~{fragments/chrome :: head(#{nav.cart})}"></head>
+<body class="page-cart">
+<th:block th:replace="~{fragments/chrome :: topbar('sepet')}"></th:block>
+
+<main class="cart" data-region="body">
+
+  <section class="empty" th:if="${empty}">
+    <span class="plate plate--empty" aria-hidden="true"></span>
+    <h1 th:text="#{cart.empty}">Sepetin boş</h1>
+    <p class="muted" th:text="#{cart.emptyText}">Bir tarif seç, malzemeleri buraya ekle.</p>
+    <a class="btn" th:href="@{/}" th:text="#{common.browse}">Tariflere bak</a>
+  </section>
+
+  <th:block th:unless="${empty}">
+    <header class="cart__head">
+      <p class="eyebrow" th:text="#{cart.eyebrow}">Alışveriş</p>
+      <h1 th:if="${priced}" th:text="#{cart.ready}">Sepetin hazır</h1>
+      <h1 th:if="${notInStore}" th:text="#{cart.notInStore}">Bu ürünler mağazada yok</h1>
+      <h1 th:if="${nothingToBuy}" th:text="#{cart.nothing}">Alınacak bir şey kalmadı</h1>
+      <p th:if="${priced}" th:text="#{cart.summary(${priced.lines().size()}, ${priced.chain().name()}, ${priceDate})}">5 ürün, CarrefourSA fiyatlarıyla. Fiyatlar 15.10.2026 tarihli.</p>
+      <p class="stores" th:if="${shares != null and shares.size() > 1}"><svg class="icon" aria-hidden="true"><use href="/icons.svg#storefront"/></svg><th:block th:text="#{store.label}">Mağazalar:</th:block> <th:block th:each="s, st : ${shares}"><b th:text="#{store.share(${s.chain().name()}, ${s.items()})}">CarrefourSA: 7 ürün</b><th:block th:unless="${st.last}"> · </th:block></th:block></p>
+      <p class="warn" th:if="${priced != null and !priced.missing().isEmpty()}" th:text="#{cart.missing(${#strings.listJoin(priced.missingNames(), ', ')})}">Mağazada yok: Taze soğan. Toplama girmedi.</p>
+      <p class="warn" th:if="${notInStore}" th:text="#{cart.missingAll(${#strings.listJoin(notInStore.missingNames(), ', ')})}">Mağazada yok: Taze soğan.</p>
+      <p class="muted" th:if="${nothingToBuy}" th:text="#{cart.allHome}">Tüm malzemeleri "evde var" olarak işaretledin.</p>
+    </header>
+
+    <section class="card">
+      <h2 th:text="#{cart.recipes}">Sepetteki tarifler</h2>
+      <p class="hint" th:text="#{cart.recipesHint}">Tarifin yanındaki oka dokun: malzemeleri açılır. Aynı malzeme iki tarifte varsa miktarlar toplanır.</p>
+      <div class="groups">
+        <details class="group" th:each="g : ${groups}" th:with="r=${g.recipe()}" th:attr="data-key='r-' + ${r.slug()}">
+          <summary class="group__sum">
+            <span class="plate plate--mini"><img th:src="@{${r.photoPath()}}" alt="" width="720" height="720"></span>
+            <span class="group__text">
+              <b class="group__name" th:text="${r.title()}">Tarif</b>
+              <small class="group__meta" th:text="#{cart.groupMeta(${r.servings()}, ${g.items().size()})}">6 kişi, 5 malzeme</small>
+            </span>
+            <span class="item__caret" aria-hidden="true"><svg class="icon"><use href="/icons.svg#caret-down"/></svg></span>
+          </summary>
+          <div class="group__panel">
+            <div class="group__tools">
+              <div class="stepper stepper--small" role="group" th:aria-label="#{cart.servingsFor(${r.title()})}">
+                <form method="post" th:action="@{/sepet/kisi/{slug}(slug=${r.slug()})}" data-swap>
+                  <input type="hidden" name="kisi" th:value="${fewer.get(r.slug())}">
+                  <button class="stepper__btn" type="submit" data-sound="down" th:aria-label="#{common.lessPerson}" th:disabled="${fewer.get(r.slug()) == r.servings()}"><svg class="icon" aria-hidden="true"><use href="/icons.svg#minus"/></svg></button>
+                </form>
+                <span class="stepper__val" th:utext="#{common.people(${r.servings()})}"><b>6</b> kişi</span>
+                <form method="post" th:action="@{/sepet/kisi/{slug}(slug=${r.slug()})}" data-swap>
+                  <input type="hidden" name="kisi" th:value="${more.get(r.slug())}">
+                  <button class="stepper__btn" type="submit" data-sound="up" th:aria-label="#{common.morePerson}" th:disabled="${more.get(r.slug()) == r.servings()}"><svg class="icon" aria-hidden="true"><use href="/icons.svg#plus"/></svg></button>
+                </form>
+              </div>
+              <a class="linkbtn" th:href="@{/tarif/{slug}(slug=${r.slug()},kisi=${r.servings()})}" th:text="#{cart.toRecipe}">Tarife git</a>
+              <form method="post" th:action="@{/sepet/cikar/{slug}(slug=${r.slug()})}" data-swap data-leave=".group">
+                <button class="linkbtn linkbtn--tomato" type="submit" data-sound="remove" th:text="#{cart.remove}">Sepetten çıkar</button>
+              </form>
+            </div>
+            <ul th:replace="~{fragments/items :: list(${g.items()}, ${back})}"></ul>
+            <p class="pantry" th:if="${!g.pantry().isEmpty()}"><b th:text="#{recipe.pantry}">Evde olması beklenenler:</b>
+              <th:block th:each="l, st : ${g.pantry()}"><span th:text="${l.ingredient().name().toLowerCase(lang.locale())} + ' (' + ${l.quantityText(lang)} + ')'">tuz (1 çay kaşığı)</span><th:block th:unless="${st.last}">, </th:block></th:block>.
+            </p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <p class="note" th:text="#{cart.note(${storeName}, ${priceDate ?: footerPriceDate})}">Toplam tahminidir.</p>
+    <a class="btn btn--ghost" th:href="@{/}" th:text="#{cart.addMore}">Başka tarif ekle</a>
+  </th:block>
+  <footer th:replace="~{fragments/chrome :: foot}"></footer>
+</main>
+
+<div class="bar" data-region="bar" th:if="${priced}">
+  <div class="bar__in">
+    <div class="bar__sum">
+      <span class="bar__t" th:text="${priced.total().format(lang)}">0,00 ₺</span>
+      <small th:text="#{common.estimate(${priced.chain().name()})}">CarrefourSA, tahmini</small>
+    </div>
+    <a class="add" th:href="@{/odeme}" data-sound="add"><svg class="icon" aria-hidden="true"><use href="/icons.svg#credit-card"/></svg><th:block th:text="#{cart.checkout}">Siparişe geç</th:block></a>
+  </div>
+</div>
+<nav th:replace="~{fragments/chrome :: tabs('sepet')}"></nav>
+</body>
+</html>

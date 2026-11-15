@@ -1,0 +1,388 @@
+{
+ "fetched_at": "2026-10-15T20:29:42",
+ "source": "https://api.marketfiyati.org.tr/api/v2/search",
+ "location": {
+  "lat": 41.0165,
+  "lon": 29.1245,
+  "distance_km": 5
+ },
+ "ingredients": {
+  "kuru fasulye": [
+   {
+    "external_id": "3WCC",
+    "title": "Kuru Fasulye 1 Kg",
+    "brand": "Markasız",
+    "pack_label": "1 KG",
+    "chain": "carrefour",
+    "depot": "Istanbul Acıbadem Hıper",
+    "price": 89.9,
+    "unit_price": "89,90 ₺/Kg",
+    "index_time": "15.10.2026 08:14"
+   },
+   {
+    "external_id": "1YA7",
+    "title": "Yurt Kuru Fasulye 400 Gr",
+    "brand": "Yurt",
+    "pack_label": "400 GR",
+    "chain": "migros",
+    "depot": "Kadıköy Çarşı M Migros",
+    "price": 82.95,
+    "unit_price": "207,37 ₺/Kg",
+    "index_time": "15.10.2026 08:11"
+   },
+   {
+    "external_id": "034U",
+    "title": "Saban Kuru Fasulye 1 Kg",
+    "brand": "Saban",
+    "pack_label": "1 KG",
+    "chain": "bim",
+    "depot": "Selimiye  Üsküdar",
+    "price": 89.0,
+    "unit_price": "89,00 ₺/Kg",
+    "index_time": "15.10.2026 08:15"
+   },
+   {
+    "external_id": "1YA7",
+    "title": "Yurt Kuru Fasulye 400 Gr",
+    "brand": "Yurt",
+    "pack_label": "400 GR",
+    "chain": "a101",
+    "depot": "Şahap Gürler Kadıköy Istanbul",
+    "price": 71.5,
+    "unit_price": "178,75 ₺/Kg",
+    "index_time": "15.10.2026 08:11"
+   },
+   {
+    "external_id": "0WV5",
+    "title": "Anadolu Mutfağı Kuru Fasulye 1 Kg",
+    "brand": "Anadolu Mutfağı",
+    "pack_label": "1 KG",
+    "chain": "sok",
+    "depot": "Rıhtım Cdkadıköy",
+    "price": 89.0,
+    "unit_price": "89,00 ₺/Kg",
+    "index_time": "15.10.2026 08:08"
+   },
+   {
+    "external_id": "0A83",
+    "title": "Rençber Dermason Fasulye 1 Kg",
+    "brand": "Rençber",
+    "pack_label": "1 KG",
+    "chain": "hakmar",
+    "depot": "Valide  Üsküdar",
+    "price": 99.5,
+    "unit_price": "99,50 ₺/Kg",
+    "index_time": "15.10.2026 08:13"
+   }
+  ],
+  "kuru soğan": [
+   {
+    "external_id": "1YYM",
+    "title": "Kuru Soğan Dökme 1 Kg",
+    "brand": "Markasız",
+    "pack_label": "1 KG",
+    "chain": "tarim_kredi",
+    "depot": "Istanbul Kadıköy Market",
+    "price": 29.9,
+    "unit_price": "29,90 ₺/Kg",
+    "index_time": "15.10.2026 08:15"
+   },
+   {
+    "external_id": "1YYM",
+    "title": "Kuru Soğan Dökme 1 Kg",
+    "brand": "Markasız",
+    "pack_label": "1 KG",
+    "chain": "carrefour",
+    "depot": "Istanbul Acıbadem Hıper",
+    "price": 29.9,
+    "unit_price": "29,90 ₺/Kg",
+    "index_time": "15.10.2026 08:15"
+   },
+   {
+    "external_id": "1YYM",
+    "title": "Kuru Soğan Dökme 1 Kg",
+    "brand": "Markasız",
+    "pack_label": "1 KG",
+    "chain": "migros",
+    "depot": "Kadıköy Çarşı M Migros",
+    "price": 34.95,
+    "unit_price": "34,95 ₺/Kg",
+    "index_time": "15.10.2026 08:15"
+   },
+   {
+    "external_id": "1YYM",
+    "title": "Kuru Soğan Dökme 1 Kg",
+    "brand": "Markasız",
+    "pack_label": "1 KG",
+    "chain": "sok",
+    "depot": "Rıhtım Cdkadıköy",
+    "price": 35.0,
+    "unit_price": "35,00 ₺/Kg",
+    "index_time": "15.10.2026 08:15"
+   }
+  ],
+  "dana kuşbaşı": [
+   {
+    "external_id": "0I1A",
+    "title": "Donuk Dana Kuşbaşı 400 Gr",
+    "brand": "Tarım Kredi",
+    "pack_label": "400 GR",
+    "chain": "tarim_kredi",
+    "depot": "Istanbul Kadıköy Market",
+    "price": 260.0,
+    "unit_price": "650,00 ₺/Kg",
+    "index_time": "15.10.2026 08:13"
+   },
+   {
+    "external_id": "0WL0",
+    "title": "Lezzetlim Dana Kuşbaşı 400 Gr",
+    "brand": "Lezzetlim",
+    "pack_label": "400 GR",
+    "chain": "sok",
+    "depot": "Rıhtım Cdkadıköy",
+    "price": 399.0,
+    "unit_price": "997,50 ₺/Kg",
+    "index_time": "15.10.2026 08:07"
+   },
+   {
+    "external_id": "01RG",
+    "title": "Emin Dana Kuşbaşı Et 400 Gr",
+    "brand": "Emin",
+    "pack_label": "400 GR",
+    "chain": "bim",
+    "depot": "Selimiye  Üsküdar",
+    "price": 350.0,
+    "unit_price": "875,00 ₺/Kg",
+    "index_time": "15.10.2026 08:12"
+   },
+   {
+    "external_id": "0PB2",
+    "title": "Uzman Kasap Dana Kuşbaşı 300 Gr",
+    "brand": "Uzman Kasap",
+    "pack_label": "300 GR",
+    "chain": "migros",
+    "depot": "Kadıköy Çarşı M Migros",
+    "price": 325.0,
+    "unit_price": "1.083,33 ₺/Kg",
+    "index_time": "15.10.2026 08:10"
+   },
+   {
+    "external_id": "0ZWJ",
+    "title": "Kombinet Dana Kuşbaşı 400 Gr",
+    "brand": "Kombinet",
+    "pack_label": "400 GR",
+    "chain": "a101",
+    "depot": "Şahap Gürler Kadıköy Istanbul",
+    "price": 299.0,
+    "unit_price": "747,50 ₺/Kg",
+    "index_time": "15.10.2026 08:12"
+   },
+   {
+    "external_id": "2ACU",
+    "title": "Haket Yemeklik Dana Kuşbaşı 1 Kg",
+    "brand": "Haket",
+    "pack_label": "1 KG",
+    "chain": "hakmar",
+    "depot": "Selimpaşa  Üsküdar",
+    "price": 875.0,
+    "unit_price": "875,00 ₺/Kg",
+    "index_time": "15.10.2026 08:13"
+   }
+  ],
+  "tereyağı": [
+   {
+    "external_id": "1TFP",
+    "title": "Pınar Tereyağı 125 Gr",
+    "brand": "Pınar",
+    "pack_label": "125 GR",
+    "chain": "migros",
+    "depot": "Mjet Kadıköy Rasımpaşa Istanbu",
+    "price": 136.9,
+    "unit_price": "1.095,20 ₺/Kg",
+    "index_time": "15.10.2026 08:15"
+   },
+   {
+    "external_id": "1TFP",
+    "title": "Pınar Tereyağı 125 Gr",
+    "brand": "Pınar",
+    "pack_label": "125 GR",
+    "chain": "carrefour",
+    "depot": "Istanbul Kadıköy Moda Bademalt",
+    "price": 137.95,
+    "unit_price": "1.103,60 ₺/Kg",
+    "index_time": "15.10.2026 08:15"
+   }
+  ],
+  "biber salçası": [
+   {
+    "external_id": "0YWX",
+    "title": "Çokça Acı Biber Salçası 650 Gr",
+    "brand": "Çokça",
+    "pack_label": "650 GR",
+    "chain": "a101",
+    "depot": "Şahap Gürler Kadıköy Istanbul",
+    "price": 89.5,
+    "unit_price": "137,69 ₺/Kg",
+    "index_time": "15.10.2026 08:12"
+   },
+   {
+    "external_id": "04ZW",
+    "title": "Yurdum Tatlı Biber Salçası 650 Gr",
+    "brand": "Yurdum",
+    "pack_label": "650 GR",
+    "chain": "bim",
+    "depot": "Selimiye  Üsküdar",
+    "price": 89.5,
+    "unit_price": "137,69 ₺/Kg",
+    "index_time": "15.10.2026 08:13"
+   },
+   {
+    "external_id": "1OAX",
+    "title": "Tat Tatlı Biber Salçası Cam 550 Gr",
+    "brand": "Tat",
+    "pack_label": "550 GR",
+    "chain": "carrefour",
+    "depot": "Istanbul Acıbadem Hıper",
+    "price": 99.95,
+    "unit_price": "181,73 ₺/Kg",
+    "index_time": "15.10.2026 08:15"
+   },
+   {
+    "external_id": "0RIJ",
+    "title": "Migros Acı Biber Salçası 700 Gr",
+    "brand": "Migros",
+    "pack_label": "700 GR",
+    "chain": "migros",
+    "depot": "Mjet Kadıköy Rasımpaşa Istanbu",
+    "price": 97.95,
+    "unit_price": "139,93 ₺/Kg",
+    "index_time": "15.10.2026 08:10"
+   },
+   {
+    "external_id": "2BYM",
+    "title": "Burcu Ev Tipi Tatlı Biber Salçası 600 Gr",
+    "brand": "Burcu",
+    "pack_label": "600 GR",
+    "chain": "hakmar",
+    "depot": "Valide  Üsküdar",
+    "price": 89.0,
+    "unit_price": "148,33 ₺/Kg",
+    "index_time": "15.10.2026 08:13"
+   },
+   {
+    "external_id": "0YSO",
+    "title": "Bizim Vatan Acı Biber Salçası 650 Gr",
+    "brand": "Bizim Vatan",
+    "pack_label": "650 GR",
+    "chain": "sok",
+    "depot": "Rıhtım Cdkadıköy",
+    "price": 72.5,
+    "unit_price": "111,54 ₺/Kg",
+    "index_time": "15.10.2026 08:08"
+   }
+  ],
+  "domates salçası": [
+   {
+    "external_id": "1ZKZ",
+    "title": "Tat Domates Salçası 170 Gr",
+    "brand": "Tat",
+    "pack_label": "170 GR",
+    "chain": "carrefour",
+    "depot": "Istanbul Acıbadem Hıper",
+    "price": 39.95,
+    "unit_price": "235,00 ₺/Kg",
+    "index_time": "15.10.2026 08:14"
+   },
+   {
+    "external_id": "0TO8",
+    "title": "Migros Domates Salçası 830 Gr",
+    "brand": "Migros",
+    "pack_label": "830 GR",
+    "chain": "migros",
+    "depot": "Mjet Kadıköy Rasımpaşa Istanbu",
+    "price": 68.95,
+    "unit_price": "83,07 ₺/Kg",
+    "index_time": "15.10.2026 08:15"
+   },
+   {
+    "external_id": "02YV",
+    "title": "Yurda Domates Salçası 830 Gr",
+    "brand": "Yurda",
+    "pack_label": "830 GR",
+    "chain": "hakmar",
+    "depot": "Valide  Üsküdar",
+    "price": 67.5,
+    "unit_price": "81,33 ₺/Kg",
+    "index_time": "15.10.2026 08:13"
+   },
+   {
+    "external_id": "1I61",
+    "title": "Tat Domates Salçası 830 Gr",
+    "brand": "Tat",
+    "pack_label": "830 GR",
+    "chain": "bim",
+    "depot": "Selimiye  Üsküdar",
+    "price": 69.0,
+    "unit_price": "83,13 ₺/Kg",
+    "index_time": "15.10.2026 08:15"
+   },
+   {
+    "external_id": "0X7M",
+    "title": "Bizim Vatan Domates Salçası 830 Gr",
+    "brand": "Bizim Vatan",
+    "pack_label": "830 GR",
+    "chain": "sok",
+    "depot": "Rıhtım Cdkadıköy",
+    "price": 67.5,
+    "unit_price": "81,33 ₺/Kg",
+    "index_time": "15.10.2026 08:08"
+   },
+   {
+    "external_id": "035J",
+    "title": "Çokça Domates Salçası 28-30 Brix 830 Gr",
+    "brand": "Çokça",
+    "pack_label": "830 GR",
+    "chain": "a101",
+    "depot": "Şahap Gürler Kadıköy Istanbul",
+    "price": 67.5,
+    "unit_price": "81,33 ₺/Kg",
+    "index_time": "15.10.2026 08:12"
+   }
+  ],
+  "süt": [
+   {
+    "external_id": "1T9S",
+    "title": "İçim Süt 1 Lt",
+    "brand": "İçim",
+    "pack_label": "1 LT",
+    "chain": "carrefour",
+    "depot": "Istanbul Acıbadem Hıper",
+    "price": 65.95,
+    "unit_price": "65,95 ₺/Lt",
+    "index_time": "15.10.2026 08:14"
+   },
+   {
+    "external_id": "1T9S",
+    "title": "İçim Süt 1 Lt",
+    "brand": "İçim",
+    "pack_label": "1 LT",
+    "chain": "migros",
+    "depot": "Mjet Kadıköy Rasımpaşa Istanbu",
+    "price": 69.5,
+    "unit_price": "69,50 ₺/Lt",
+    "index_time": "15.10.2026 08:14"
+   },
+   {
+    "external_id": "1H2F",
+    "title": "Dost %0.5 Yağlı Süt 1 Lt",
+    "brand": "Dost",
+    "pack_label": "1 LT",
+    "chain": "bim",
+    "depot": "Selimiye  Üsküdar",
+    "price": 32.5,
+    "unit_price": "32,50 ₺/Lt",
+    "index_time": "15.10.2026 08:13"
+   }
+  ]
+ }
+}

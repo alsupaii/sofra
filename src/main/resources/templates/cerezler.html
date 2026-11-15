@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org" th:lang="${lang.code()}" th:data-theme="${theme == 'sistem'} ? null : ${theme}">
+<head th:replace="~{fragments/chrome :: head(#{legal.cookies})}"></head>
+<body class="page-credits">
+<th:block th:replace="~{fragments/chrome :: topbar('')}"></th:block>
+
+<!-- Çerez listesi koddan: JSESSIONID (Spring), IntroController, SettingsController, WebConfig, sofra.js (2026-11-09). -->
+<main class="credits legal" lang="tr">
+  <p class="eyebrow">Çerezler</p>
+  <h1>Çerez bilgisi</h1>
+  <p class="legal__date">Son güncelleme: 09.11.2026</p>
+  <p class="demo" role="note" th:if="${lang.name() == 'EN'}" lang="en" th:text="#{legal.enNote}">This page is in Turkish.</p>
+
+  <section class="card">
+    <h2>Kısaca</h2>
+    <p>Sofra yalnız sitenin çalışması için gereken çerezleri kullanır. Reklam, analiz ya da izleme çerezi yoktur. Başka bir siteye ait çerez yoktur.</p>
+    <p>Bu çerezler zorunlu olduğu için izin kutusu (çerez afişi) göstermeyiz. Bu kararın dayanağı, KVK Kurumu'nun "Çerez Uygulamaları Hakkında Rehber"idir.</p>
+  </section>
+
+  <section class="card">
+    <h2>Çerez listesi</h2>
+    <table class="legal__table">
+      <thead><tr><th>Ad</th><th>Ne işe yarar</th><th>Süre</th></tr></thead>
+      <tbody>
+        <tr><td><code>JSESSIONID</code></td><td>Oturum. Girişini ve sepetini hatırlar.</td><td>Tarayıcı kapanınca silinir</td></tr>
+        <tr><td><code>sofra_tanitim</code></td><td>Tanıtım ekranını gördüğünü hatırlar.</td><td>Tarayıcı kapanınca silinir</td></tr>
+        <tr><td><code>sofra_kisi</code></td><td>Seçtiğin kişi sayısını hatırlar.</td><td>1 yıl</td></tr>
+        <tr><td><code>sofra_tema</code></td><td>Açık ya da koyu tema seçimini hatırlar.</td><td>1 yıl</td></tr>
+        <tr><td><code>sofra_dil</code></td><td>Türkçe ya da İngilizce seçimini hatırlar.</td><td>1 yıl</td></tr>
+        <tr><td><code>sofra-ses</code></td><td>Seslerin açık ya da kapalı olduğunu hatırlar. Çerez değil, tarayıcı deposudur (localStorage). Sunucuya gönderilmez.</td><td>Sen silene kadar</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="card">
+    <h2>Çerezleri silmek</h2>
+    <p>Çerezleri tarayıcının ayarlarından silebilirsin. Silersen oturumun kapanır ve tercihlerin varsayılana döner.</p>
+    <p>Sorun için: <a th:href="'mailto:' + ${contactEmail}" th:text="${contactEmail}">e-posta</a>. Kişisel veriler: <a th:href="@{/gizlilik}">Aydınlatma metni</a>.</p>
+  </section>
+  <footer th:replace="~{fragments/chrome :: foot}"></footer>
+</main>
+<nav th:replace="~{fragments/chrome :: tabs('')}"></nav>
+</body>
+</html>

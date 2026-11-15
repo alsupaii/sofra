@@ -1,0 +1,27 @@
+server:
+  port: ${SOFRA_PORT:8090}
+  address: ${SOFRA_ADDRESS:127.0.0.1}  # yalnız bu bilgisayardan açılır
+  # Cloudflare tüneli (yayın) aynı makineden bağlanır ve "X-Forwarded-Proto: https" gönderir.
+  # Tomcat yalnız yerel vekile güvenir; dışarıdan gelen sahte başlık etkisizdir.
+  forward-headers-strategy: native
+  servlet:
+    session:
+      tracking-modes: cookie  # adreslere ;jsessionid eklenmesin
+spring:
+  application:
+    name: sofra
+  messages:
+    basename: messages  # messages.properties (Türkçe), messages_en.properties
+    fallback-to-system-locale: false
+  datasource:
+    url: ${SOFRA_DB_URL:jdbc:mysql://127.0.0.1:3407/sofra?useUnicode=true&characterEncoding=utf8&allowPublicKeyRetrieval=true&useSSL=false}
+    username: ${SOFRA_DB_USER:sofra}
+    password: CHANGE_ME
+  flyway:
+    locations: classpath:db/migration
+sofra:
+  # Yasal sayfalardaki ve altbilgideki iletişim adresi (KVKK başvurusu, içerik kaldırma)
+  contact-email: ${SOFRA_CONTACT_EMAIL:sametcannoruc@gmail.com}
+  photos:
+    # Lisansı kayıtlı olmayan fotoğraf gösterilmez (konsey kararı, 2026-11-09). Kapatmak için: SOFRA_LICENSED_PHOTOS_ONLY=false
+    licensed-only: ${SOFRA_LICENSED_PHOTOS_ONLY:true}

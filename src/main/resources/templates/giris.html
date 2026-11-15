@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org" th:lang="${lang.code()}" th:data-theme="${theme == 'sistem'} ? null : ${theme}">
+<head th:replace="~{fragments/chrome :: head(#{nav.login})}"></head>
+<body class="page-auth">
+<th:block th:replace="~{fragments/chrome :: topbar('hesap')}"></th:block>
+
+<main class="auth">
+  <span class="plate plate--auth" aria-hidden="true"><img src="/img/recipes/menemen.jpg" alt="" width="720" height="720"></span>
+  <header class="auth__head">
+    <p class="eyebrow" th:text="#{login.eyebrow}">Tekrar hoş geldin</p>
+    <h1 th:text="#{nav.login}">Giriş yap</h1>
+  </header>
+  <form class="form card" method="post" th:action="@{/giris}" novalidate>
+    <input type="hidden" name="geri" th:value="${back}">
+    <p class="form__error" role="alert" th:if="${error}" th:text="#{${error}}">E-posta ya da şifre yanlış.</p>
+    <label class="field">
+      <span class="field__l" th:text="#{field.email}">E-posta</span>
+      <input type="email" name="eposta" autocomplete="email" required th:value="${email}" inputmode="email">
+    </label>
+    <label class="field">
+      <span class="field__l" th:text="#{field.password}">Şifre</span>
+      <input type="password" name="sifre" autocomplete="current-password" required>
+    </label>
+    <button class="add add--block" type="submit" data-sound="add" th:text="#{nav.login}">Giriş yap</button>
+  </form>
+  <p class="auth__alt"><th:block th:text="#{login.noAccount}">Hesabın yok mu?</th:block> <a th:href="@{/kayit(geri=${back})}" th:text="#{register.title}">Hesap aç</a></p>
+  <footer th:replace="~{fragments/chrome :: foot}"></footer>
+</main>
+
+<nav th:replace="~{fragments/chrome :: tabs('hesap')}"></nav>
+</body>
+</html>

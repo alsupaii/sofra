@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sofra: Ses denemesi</title>
+<style>
+  body { margin: 0; padding: 24px 16px; font: 16px/1.5 system-ui, "Segoe UI", sans-serif; background: #f4f6f5; color: #15201b; }
+  main { max-width: 480px; margin: 0 auto; display: grid; gap: 12px; }
+  h1 { margin: 0 0 4px; font-size: 1.75rem; }
+  p { margin: 0 0 8px; color: #55635d; }
+  button { min-height: 56px; border: 2px solid #15201b; border-radius: 999px; background: transparent; color: #15201b; font: 600 1rem system-ui, sans-serif; cursor: pointer; }
+  button:active { background: #c2410c; color: #fff; border-color: #c2410c; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Ses denemesi</h1>
+  <p>Her düğmeye bas. Sesler koddan üretilir, en uzunu 450 ms. Telefonda sesi aç.</p>
+  <button data-sound="tap">tap: dokunuş</button>
+  <button data-sound="add">add: sepete ekle</button>
+  <button data-sound="remove">remove: sepetten çıkar</button>
+  <button data-sound="step_next">step_next: sonraki adım</button>
+  <button data-sound="order_done">order_done: sipariş tamam</button>
+  <button data-sound="error">error: hata</button>
+</main>
+<script>
+(function () {
+  'use strict';
+  var ctx = null, master = null;
+  function open() {
+    if (!ctx) {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) { return null; }
+      ctx = new AC(); master = ctx.createGain(); master.gain.value = 0.6; master.connect(ctx.destination);
+    }
+    if (ctx.state === 'suspended') { ctx.resume(); }
+    return ctx;
+  }
+  function tone(freq, start, dur, type, peak, glideTo) {
+    var osc = ctx.createOscillator(), gain = ctx.createGain();
+    osc.type = type || 'sine';
+    osc.frequency.setValueAtTime(freq, start);
+    if (glideTo) { osc.frequency.exponentialRampToValueAtTime(glideTo, start + dur); }
+    gain.gain.setValueAtTime(0.0001, start);
+    gain.gain.exponentialRampToValueAtTime(peak || 0.3, start + 0.008);
+    gain.gain.exponentialRampToValueAtTime(0.0001, start + dur);
+    osc.connect(gain); gain.connect(master); osc.start(start); osc.stop(start + dur + 0.02);
+  }
+  var S = {
+    tap: function (t) { tone(1800, t, 0.025, 'sine', 0.12); },
+    add: function (t) { tone(660, t, 0.07, 'sine', 0.3); tone(990, t + 0.07, 0.12, 'sine', 0.3); },
+    remove: function (t) { tone(440, t, 0.14, 'triangle', 0.25, 300); },
+    step_next: function (t) { tone(720, t, 0.05, 'sine', 0.22); tone(1080, t + 0.05, 0.07, 'sine', 0.16); },
+    order_done: function (t) { tone(523.25, t, 0.09, 'sine', 0.28); tone(659.25, t + 0.09, 0.09, 'sine', 0.28); tone(783.99, t + 0.18, 0.09, 'sine', 0.28); tone(1046.5, t + 0.27, 0.22, 'sine', 0.3); },
+    error: function (t) { tone(240, t, 0.2, 'triangle', 0.28, 170); }
+  };
+  document.addEventListener('click', function (e) {
+    var el = e.target.closest('[data-sound]');
+    if (!el) { return; }
+    var c = open();
+    if (!c) { return; }
+    var n = el.getAttribute('data-sound');
+    S[n](c.currentTime + 0.01);
+    if (navigator.vibrate && (n === 'add' || n === 'order_done')) { navigator.vibrate(n === 'add' ? 12 : [18, 40, 18]); }
+  });
+})();
+</script>
+</body>
+</html>

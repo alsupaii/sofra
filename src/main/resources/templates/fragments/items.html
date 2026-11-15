@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org">
+<body>
+<!-- Alışveriş listesi satırı. "Evde var, çıkar" ve miktar düğmeleri ürünün hemen yanında durur (Samet 16.10).
+     Tarif ve sepet aynı satırı kullanır. back: işlemden sonra dönülecek sayfa. -->
+<ul class="items" th:fragment="list(items, back)">
+  <li class="item" th:each="it : ${items}" th:attr="data-item=${it.id()}"
+      th:classappend="${it.home()} ? 'item--home' : (${it.missing()} ? 'item--missing' : '')">
+    <div class="item__top">
+      <span class="item__text">
+        <b class="item__n" th:text="${it.line().ingredient().name()}">Malzeme</b>
+        <span class="item__store" th:if="${!it.home() and it.otherStore() != null}" th:text="'(' + ${it.otherStore()} + ')'" th:title="#{item.otherStore(${it.otherStore()})}">(A101)</span>
+        <small class="item__u" th:if="${it.home()}" th:text="#{item.home}">Evde var dedin. Fiyata girmedi.</small>
+        <small class="item__u" th:if="${!it.home() and it.priced() != null}" th:text="${it.priced().buyText(lang)}">Yurt Kuru Fasulye 400 Gr x2, 2 su bardağı kullanılır</small>
+        <small class="item__u" th:if="${!it.home() and it.priced() == null}" th:text="#{item.notSold(${it.line().quantityText(lang)})}">2 su bardağı kullanılır. Bu mağazada satılmıyor.</small>
+        <small class="item__shared" th:if="${!it.sharedWith().isEmpty()}">
+          <svg class="icon" aria-hidden="true"><use href="/icons.svg#link-simple"/></svg>
+          <span th:text="#{item.shared(${#strings.listJoin(it.sharedWith(), ', ')})}">Menemen ile ortak. Miktarlar toplandı, bir kez alınır.</span>
+        </small>
+      </span>
+      <span class="price-box" th:if="${!it.home() and it.priced() != null}" th:text="${it.priced().lineTotal().format(lang)}">0,00 ₺</span>
+      <span class="badge badge--line" th:if="${!it.home() and it.missing()}" th:text="#{common.notInStore}">Mağazada yok</span>
+    </div>
+    <div class="item__acts" th:unless="${it.missing() and !it.home()}">
+      <div class="stepper stepper--small" role="group" th:if="${!it.home() and it.priced() != null}" th:aria-label="#{item.amountFor(${it.line().ingredient().name()})}">
+        <form method="post" th:action="@{/sepet/fazla/{id}(id=${it.id()})}" data-swap>
+          <input type="hidden" name="yon" value="-1"><input type="hidden" name="geri" th:value="${back}">
+          <button class="stepper__btn" type="submit" data-sound="down" th:aria-label="#{item.less}" th:disabled="${!it.canLess()}"><svg class="icon" aria-hidden="true"><use href="/icons.svg#minus"/></svg></button>
+        </form>
+        <span class="stepper__val" aria-live="polite"><b th:text="${it.priced().amountText(lang)}">1 paket</b></span>
+        <form method="post" th:action="@{/sepet/fazla/{id}(id=${it.id()})}" data-swap>
+          <input type="hidden" name="yon" value="1"><input type="hidden" name="geri" th:value="${back}">
+          <button class="stepper__btn" type="submit" data-sound="up" th:aria-label="#{item.more}" th:disabled="${!it.canMore()}"><svg class="icon" aria-hidden="true"><use href="/icons.svg#plus"/></svg></button>
+        </form>
+      </div>
+      <form th:unless="${it.home()}" method="post" th:action="@{/sepet/evde-var/{id}(id=${it.id()})}" data-swap>
+        <input type="hidden" name="geri" th:value="${back}">
+        <button class="pill pill--tomato" type="submit" data-sound="remove"><svg class="icon" aria-hidden="true"><use href="/icons.svg#x-circle"/></svg><th:block th:text="#{item.atHome}">Evde var, çıkar</th:block></button>
+      </form>
+      <form th:if="${it.home()}" method="post" th:action="@{/sepet/geri-al/{id}(id=${it.id()})}" data-swap>
+        <input type="hidden" name="geri" th:value="${back}">
+        <button class="pill" type="submit" data-sound="up"><svg class="icon" aria-hidden="true"><use href="/icons.svg#plus"/></svg><th:block th:text="#{item.undo}">Listeye geri al</th:block></button>
+      </form>
+    </div>
+  </li>
+</ul>
+</body>
+</html>

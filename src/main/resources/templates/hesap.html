@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org" th:lang="${lang.code()}" th:data-theme="${theme == 'sistem'} ? null : ${theme}">
+<head th:replace="~{fragments/chrome :: head(#{nav.account})}"></head>
+<body class="page-account">
+<th:block th:replace="~{fragments/chrome :: topbar('hesap')}"></th:block>
+
+<main class="account">
+  <header class="account__head">
+    <p class="eyebrow" th:text="#{nav.account}">Hesap</p>
+    <h1 th:text="#{account.hello(${me.displayName()})}">Merhaba Samet</h1>
+    <p class="muted" th:text="${me.email()}">samet@ornek.com</p>
+  </header>
+
+  <section class="card">
+    <h2 th:text="#{account.servingsTitle}">Kaç kişilik pişiriyorsun?</h2>
+    <p class="hint" th:text="#{account.servingsHint}">Tarifler ve fiyatlar bu kişi sayısıyla açılır.</p>
+    <div class="stepper" role="group" th:aria-label="#{settings.servings}">
+      <form method="post" th:action="@{/hesap/kisi}"><input type="hidden" name="kisi" th:value="${me.defaultServings() - 1}">
+        <button class="stepper__btn" type="submit" data-sound="down" th:aria-label="#{common.lessPerson}" th:disabled="${me.defaultServings() <= 1}"><svg class="icon" aria-hidden="true"><use href="/icons.svg#minus"/></svg></button></form>
+      <span class="stepper__val" th:utext="#{common.people(${me.defaultServings()})}"><b>4</b> kişi</span>
+      <form method="post" th:action="@{/hesap/kisi}"><input type="hidden" name="kisi" th:value="${me.defaultServings() + 1}">
+        <button class="stepper__btn" type="submit" data-sound="up" th:aria-label="#{common.morePerson}" th:disabled="${me.defaultServings() >= 12}"><svg class="icon" aria-hidden="true"><use href="/icons.svg#plus"/></svg></button></form>
+    </div>
+  </section>
+
+  <section class="orders" aria-labelledby="orders-title">
+    <h2 id="orders-title" th:text="#{account.orders}">Siparişlerim</h2>
+    <div class="empty empty--small" th:if="${orders.isEmpty()}">
+      <svg class="icon icon--big" aria-hidden="true"><use href="/icons.svg#receipt"/></svg>
+      <p class="muted" th:text="#{account.noOrders}">Henüz sipariş yok. Bir tarif seç, sepete ekle, siparişe geç.</p>
+      <a class="btn" th:href="@{/tarifler}" th:text="#{common.browse}">Tariflere bak</a>
+    </div>
+    <ul class="receipts" th:unless="${orders.isEmpty()}">
+      <li th:each="o : ${orders}">
+        <a class="receipt" th:href="@{/siparis/{id}(id=${o.id()})}" th:classappend="${o.cancelled()} ? 'receipt--off'">
+          <span class="receipt__top">
+            <b th:text="#{order.number(${o.id()})}">Sipariş #1</b>
+            <span class="status" th:classappend="${o.cancelled()} ? 'status--off'" th:text="${o.statusText(lang)}">Sipariş alındı</span>
+          </span>
+          <span class="receipt__what" th:text="${o.recipes()}">Menemen (2 kişi)</span>
+          <span class="receipt__bottom">
+            <small th:text="${o.chainName()} + ', ' + ${#temporals.format(o.createdAt(), 'dd.MM.yyyy HH:mm')}">Migros, 16.10.2026 18:40</small>
+            <span class="price-box" th:text="${o.total().format(lang)}">0,00 ₺</span>
+          </span>
+        </a>
+      </li>
+    </ul>
+  </section>
+
+  <a class="btn btn--ghost" th:href="@{/ayarlar}"><svg class="icon" aria-hidden="true"><use href="/icons.svg#gear-six"/></svg><th:block th:text="#{nav.settings}">Ayarlar</th:block></a>
+  <form method="post" th:action="@{/cikis}">
+    <button class="btn btn--ghost" type="submit"><svg class="icon" aria-hidden="true"><use href="/icons.svg#sign-out"/></svg><th:block th:text="#{account.logout}">Çıkış yap</th:block></button>
+  </form>
+  <details class="cancel">
+    <summary class="linkbtn linkbtn--tomato" th:text="#{account.delete}">Hesabımı sil</summary>
+    <form method="post" th:action="@{/hesap/sil}">
+      <p class="muted" th:text="#{account.deleteSure}">Hesabın ve tüm siparişlerin kalıcı olarak silinir. Geri alınamaz.</p>
+      <button class="pill pill--tomato" type="submit" data-sound="remove"><svg class="icon" aria-hidden="true"><use href="/icons.svg#x-circle"/></svg><th:block th:text="#{account.deleteYes}">Evet, hesabımı sil</th:block></button>
+    </form>
+  </details>
+  <footer th:replace="~{fragments/chrome :: foot}"></footer>
+</main>
+
+<nav th:replace="~{fragments/chrome :: tabs('hesap')}"></nav>
+</body>
+</html>

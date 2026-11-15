@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org" th:lang="${lang.code()}" th:data-theme="${theme == 'sistem'} ? null : ${theme}">
+<head th:replace="~{fragments/chrome :: head(#{nav.settings})}"></head>
+<!-- Ayarlar (Samet 17.10): dil, tema, kişi sayısı, ses, tanıtım. Her seçim kendi formuyla gönderilir; betik gerekmez.
+     Ses düğmesi üst çubuktaki düğmeyle aynı ayarı değiştirir (sofra.js, tarayıcıda saklanır). -->
+<body class="page-settings">
+<th:block th:replace="~{fragments/chrome :: topbar('ayarlar')}"></th:block>
+
+<main class="settings">
+  <header class="settings__head">
+    <p class="eyebrow" th:text="#{settings.eyebrow}">Tercihler</p>
+    <h1 th:text="#{nav.settings}">Ayarlar</h1>
+  </header>
+
+  <ul class="setlist">
+    <li class="set">
+      <span class="set__icon" aria-hidden="true"><svg class="icon"><use href="/icons.svg#translate"/></svg></span>
+      <div class="set__text">
+        <h2 class="set__title" id="set-lang" th:text="#{settings.language}">Dil</h2>
+        <p class="set__hint" th:text="#{settings.languageHint}">Ekran, tarifler ve malzemeler bu dilde görünür.</p>
+      </div>
+      <form class="segctl" method="post" th:action="@{/ayarlar/dil}" role="group" aria-labelledby="set-lang">
+        <button type="submit" name="dil" value="tr" th:aria-pressed="${lang.code() == 'tr'}" lang="tr">Türkçe</button>
+        <button type="submit" name="dil" value="en" th:aria-pressed="${lang.code() == 'en'}" lang="en">English</button>
+      </form>
+    </li>
+
+    <li class="set">
+      <span class="set__icon" aria-hidden="true"><svg class="icon"><use href="/icons.svg#circle-half"/></svg></span>
+      <div class="set__text">
+        <h2 class="set__title" id="set-theme" th:text="#{settings.theme}">Tema</h2>
+        <p class="set__hint" th:text="#{settings.themeHint}">Sistem: cihazın açık ya da koyu ayarını izler.</p>
+      </div>
+      <form class="segctl" method="post" th:action="@{/ayarlar/tema}" role="group" aria-labelledby="set-theme">
+        <button type="submit" name="tema" th:each="t : ${themes}" th:value="${t}" th:aria-pressed="${theme == t}">
+          <svg class="icon" aria-hidden="true"><use th:href="${t == 'sistem'} ? '/icons.svg#circle-half' : (${t == 'acik'} ? '/icons.svg#sun' : '/icons.svg#moon')" href="/icons.svg#sun"/></svg><th:block th:text="#{${'settings.theme.' + t}}">Sistem</th:block>
+        </button>
+      </form>
+    </li>
+
+    <li class="set">
+      <span class="set__icon" aria-hidden="true"><svg class="icon"><use href="/icons.svg#users"/></svg></span>
+      <div class="set__text">
+        <h2 class="set__title" id="set-servings" th:text="#{settings.servings}">Varsayılan kişi sayısı</h2>
+        <p class="set__hint" th:text="#{account.servingsHint}">Tarifler ve fiyatlar bu kişi sayısıyla açılır.</p>
+      </div>
+      <div class="stepper" role="group" aria-labelledby="set-servings">
+        <form method="post" th:action="@{/ayarlar/kisi}"><input type="hidden" name="kisi" th:value="${servings - 1}">
+          <button class="stepper__btn" type="submit" data-sound="down" th:aria-label="#{common.lessPerson}" th:disabled="${servings <= min}"><svg class="icon" aria-hidden="true"><use href="/icons.svg#minus"/></svg></button></form>
+        <span class="stepper__val" aria-live="polite" th:utext="#{common.people(${servings})}"><b>2</b> kişi</span>
+        <form method="post" th:action="@{/ayarlar/kisi}"><input type="hidden" name="kisi" th:value="${servings + 1}">
+          <button class="stepper__btn" type="submit" data-sound="up" th:aria-label="#{common.morePerson}" th:disabled="${servings >= max}"><svg class="icon" aria-hidden="true"><use href="/icons.svg#plus"/></svg></button></form>
+      </div>
+    </li>
+
+    <li class="set">
+      <span class="set__icon" aria-hidden="true"><svg class="icon"><use href="/icons.svg#speaker-high"/></svg></span>
+      <div class="set__text">
+        <h2 class="set__title" id="set-sound" th:text="#{settings.sound}">Ses efektleri</h2>
+        <p class="set__hint" th:text="#{settings.soundHint}">Sepete ekleme, adım bitirme gibi kısa mutfak sesleri.</p>
+      </div>
+      <button class="switch" type="button" data-sound-toggle aria-pressed="true" aria-labelledby="set-sound"
+              th:data-label-on="#{sound.on}" th:data-label-off="#{sound.off}">
+        <span class="switch__track" aria-hidden="true"><span class="switch__knob"></span></span>
+        <span class="switch__on" th:text="#{settings.on}">Açık</span><span class="switch__off" th:text="#{settings.off}">Kapalı</span>
+      </button>
+    </li>
+
+    <li class="set set--link">
+      <a class="set__row" th:href="@{/tanitim}">
+        <span class="set__icon" aria-hidden="true"><svg class="icon"><use href="/icons.svg#play"/></svg></span>
+        <span class="set__text">
+          <b class="set__title" th:text="#{settings.intro}">Tanıtımı yeniden göster</b>
+          <span class="set__hint" th:text="#{settings.introHint}">Üç ekranlık açılış tanıtımı.</span>
+        </span>
+        <svg class="icon set__go" aria-hidden="true"><use href="/icons.svg#caret-right"/></svg>
+      </a>
+    </li>
+  </ul>
+  <footer th:replace="~{fragments/chrome :: foot}"></footer>
+</main>
+
+<nav th:replace="~{fragments/chrome :: tabs('')}"></nav>
+</body>
+</html>

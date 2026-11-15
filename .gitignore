@@ -1,0 +1,12 @@
+# derleme çıktıları ve yerel araçlar
+target/
+node_modules/
+.playwright-cli/
+.superpowers/
+Yeni klasör/
+# gizli yapılandırma: gerçek şifreler repoya girmez (örnek: application.yml.example)
+src/main/resources/application.yml
+src/test/resources/application-test.yml
+*.env
+# lisansı belirsiz kişisel fotoğraflar
+gelen-foto/

@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org" th:lang="${lang.code()}" th:data-theme="${theme == 'sistem'} ? null : ${theme}">
+<head th:replace="~{fragments/chrome :: head(#{nav.account})}"></head>
+<body class="page-auth">
+<th:block th:replace="~{fragments/chrome :: topbar('hesap')}"></th:block>
+
+<main class="auth">
+  <span class="plate plate--auth" aria-hidden="true"><img src="/img/recipes/sucuklu-pizza.jpg" alt="" width="720" height="720"></span>
+  <header class="auth__head">
+    <p class="eyebrow" th:text="#{nav.account}">Hesap</p>
+    <h1 th:text="#{account.guestTitle}">Siparişlerin burada</h1>
+    <p class="lede" th:text="#{account.guestText}">Sipariş vermek için giriş yap ya da hesap aç. Sepetin kaybolmaz.</p>
+  </header>
+  <div class="auth__actions">
+    <a class="add add--block" th:href="@{/kayit}" th:text="#{register.title}">Hesap aç</a>
+    <a class="btn btn--ghost btn--block" th:href="@{/giris}" th:text="#{nav.login}">Giriş yap</a>
+    <a class="btn btn--ghost btn--block" th:href="@{/ayarlar}"><svg class="icon" aria-hidden="true"><use href="/icons.svg#gear-six"/></svg><th:block th:text="#{nav.settings}">Ayarlar</th:block></a>
+  </div>
+  <footer th:replace="~{fragments/chrome :: foot}"></footer>
+</main>
+
+<nav th:replace="~{fragments/chrome :: tabs('hesap')}"></nav>
+</body>
+</html>

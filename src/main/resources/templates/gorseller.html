@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org" th:lang="${lang.code()}" th:data-theme="${theme == 'sistem'} ? null : ${theme}">
+<head th:replace="~{fragments/chrome :: head(#{credits.title})}"></head>
+<body class="page-credits">
+<th:block th:replace="~{fragments/chrome :: topbar('')}"></th:block>
+
+<main class="credits">
+  <p class="eyebrow" th:text="#{credits.eyebrow}">Teşekkürler</p>
+  <h1 th:text="#{credits.title}">Görseller ve kaynaklar</h1>
+  <p class="lede" th:text="#{credits.lede}">Yemek fotoğraflarını Samet seçti.</p>
+
+  <ul class="credit-list">
+    <li class="credit-row" th:each="r : ${recipes}">
+      <span class="plate plate--mini"><img th:src="@{${r.photoPath()}}" alt="" width="720" height="720" loading="lazy"></span>
+      <span class="credit-row__text">
+        <b th:text="${r.title()}">Tarif</b>
+        <span th:if="${r.isDrawing()}" th:text="#{credits.drawing}">Çizim: Sofra.</span>
+        <span th:if="${!r.isDrawing() and !#strings.isEmpty(r.photoLicense())}"><th:block th:text="#{credits.photo}">Fotoğraf:</th:block> <a th:href="${r.photoSourceUrl()}" th:text="${r.photoAuthor()}">Yazar</a>, <a th:if="${r.photoLicenseUrl() != null}" th:href="${r.photoLicenseUrl()}" th:text="${r.photoLicense()}">Lisans</a><span th:if="${r.photoLicenseUrl() == null}" th:text="${r.photoLicense()}">Lisans</span>. <th:block th:text="#{credits.changed}">Kırpıldı.</th:block></span>
+        <span th:if="${r.hasPhoto() and #strings.isEmpty(r.photoLicense())}" th:text="#{credits.unverified}">Bu fotoğrafın lisansı doğrulanmadı.</span>
+        <span th:unless="${r.hasPhoto()}" th:text="#{credits.waiting}">Fotoğraf bekleniyor.</span>
+        <span><th:block th:text="#{credits.recipe}">Tarif:</th:block> <a th:href="${r.sourceUrl()}" th:text="${r.sourceName()}">yemek.com</a>. <th:block th:text="#{credits.ownWords}">Yapılış kendi cümlelerimizle yazıldı.</th:block></span>
+      </span>
+    </li>
+  </ul>
+
+  <section class="card">
+    <h2 th:text="#{credits.other}">Diğer kaynaklar</h2>
+    <ul class="plain">
+      <li th:text="#{credits.prices}">Fiyatlar: marketfiyati.org.tr (TÜBİTAK BİLGEM).</li>
+      <li th:text="#{credits.measures}">Bardak ölçüleri: yemek.com.</li>
+      <li th:text="#{credits.fonts}">Yazı tipleri: Bricolage Grotesque ve Manrope, SIL Open Font License 1.1.</li>
+      <li th:text="#{credits.icons}">Simgeler: Phosphor Icons, MIT lisansı.</li>
+      <li th:text="#{credits.sounds}">Sesler kodla üretilir; ses dosyası yoktur.</li>
+    </ul>
+  </section>
+  <footer th:replace="~{fragments/chrome :: foot}"></footer>
+</main>
+<nav th:replace="~{fragments/chrome :: tabs('')}"></nav>
+</body>
+</html>

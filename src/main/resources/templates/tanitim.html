@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org" th:lang="${lang.code()}" th:data-theme="${theme == 'sistem'} ? null : ${theme}">
+<head th:replace="~{fragments/chrome :: head(#{intro.welcome})}"></head>
+<!-- İlk açılış tanıtımı (Samet 16.10). Görünüm "Pazar": yeşil tente, uçuşan tabaklar. Samet 17.10 bunu seçti; taslak B silindi. -->
+<body class="page-intro intro--a">
+<form class="intro" method="post" th:action="@{/tanitim}" data-intro>
+  <div class="intro__bar">
+    <span class="intro__brand">Sofra</span>
+    <ol class="intro__dots" aria-hidden="true"><li class="is-on"></li><li></li><li></li></ol>
+    <button class="intro__skip" type="submit" name="atla" value="1" th:text="#{intro.skip}">Atla</button>
+  </div>
+
+  <div class="intro__track" data-intro-track>
+    <section class="slide slide--1" id="tanitim-1" aria-labelledby="t1">
+      <div class="slide__art" aria-hidden="true">
+        <span class="plate plate--intro" th:each="r, st : ${hero}" th:classappend="'plate--i' + ${st.count}"><img th:src="@{${r.photoPath()}}" alt="" width="720" height="720" draggable="false"></span>
+      </div>
+      <div class="slide__text">
+        <p class="eyebrow" th:text="#{intro.s1.eyebrow}">Bu akşam ne yesek?</p>
+        <h1 id="t1" th:text="#{intro.s1.title}">Acıktın mı?</h1>
+        <p class="slide__lede" th:utext="#{intro.s1.lede(${storeName})}">Tabağı kaydır, canının çektiğini seç.</p>
+        <ul class="perks">
+          <li><svg class="icon" aria-hidden="true"><use href="/icons.svg#book-open-text"/></svg><span th:text="#{intro.perk.recipes(${recipeCount})}">16 tarif, adım adım</span></li>
+          <li><svg class="icon" aria-hidden="true"><use href="/icons.svg#x-circle"/></svg><span th:text="#{intro.perk.home}">Evinde olanı tek dokunuşla çıkar</span></li>
+          <li><svg class="icon" aria-hidden="true"><use href="/icons.svg#users"/></svg><span th:text="#{intro.perk.grams}">Kişi sayısına göre gram gram hesap</span></li>
+        </ul>
+        <a class="add intro__next" href="#tanitim-2" data-intro-next data-sound="up"><th:block th:text="#{intro.start}">Başlayalım</th:block><svg class="icon" aria-hidden="true"><use href="/icons.svg#arrow-right"/></svg></a>
+      </div>
+    </section>
+
+    <section class="slide slide--2" id="tanitim-2" aria-labelledby="t2">
+      <div class="slide__text">
+        <p class="eyebrow" th:text="#{intro.question(1)}">Soru 1 / 2</p>
+        <h1 id="t2" th:text="#{intro.s2.title}">Sağlıklı mı olsun?</h1>
+        <p class="slide__lede" th:text="#{intro.s2.lede}">Ne istediğini seç. Tarifleri ona göre dizelim.</p>
+      </div>
+      <fieldset class="goals">
+        <legend class="sr-only" th:text="#{intro.s2.legend}">Nasıl bir yemek olsun?</legend>
+        <label class="goal" th:each="o : ${goals}">
+          <input type="radio" name="hedef" th:value="${o.goal().code()}" data-intro-pick>
+          <span class="plate plate--goal" aria-hidden="true"><img th:src="@{${o.example().photoPath()}}" alt="" width="720" height="720" loading="lazy"></span>
+          <span class="goal__text"><b th:text="${o.goal().label(lang)}">Sporcu</b><small th:text="#{${o.hint()}}">Yüksek protein</small></span>
+          <svg class="icon goal__icon" aria-hidden="true"><use th:href="${o.goal().code() == 'sporcu'} ? '/icons.svg#barbell' : (${o.goal().code() == 'saglikli'} ? '/icons.svg#leaf' : '/icons.svg#bowl-food')" href="/icons.svg#bowl-food"/></svg>
+        </label>
+        <label class="goal goal--any">
+          <input type="radio" name="hedef" value="" checked data-intro-pick>
+          <span class="plate plate--goal plate--shuffle" aria-hidden="true"><svg class="icon"><use href="/icons.svg#shuffle"/></svg></span>
+          <span class="goal__text"><b th:text="#{intro.any}">Fark etmez</b><small th:text="#{intro.anyHint}">Hepsini göster</small></span>
+          <svg class="icon goal__icon" aria-hidden="true"><use href="/icons.svg#sparkle"/></svg>
+        </label>
+      </fieldset>
+      <a class="add intro__next" href="#tanitim-3" data-intro-next data-sound="up"><th:block th:text="#{intro.next}">Devam</th:block><svg class="icon" aria-hidden="true"><use href="/icons.svg#arrow-right"/></svg></a>
+    </section>
+
+    <section class="slide slide--3" id="tanitim-3" aria-labelledby="t3">
+      <div class="slide__text">
+        <p class="eyebrow" th:text="#{intro.question(2)}">Soru 2 / 2</p>
+        <h1 id="t3" th:text="#{intro.s3.title}">Ne yapacağını bilmiyor musun?</h1>
+        <p class="slide__lede" th:text="#{intro.s3.lede}">Kaç kişi yiyeceğini söyle. Miktarı ve fiyatı biz ayarlayalım.</p>
+      </div>
+      <fieldset class="servings">
+        <legend th:text="#{intro.s3.legend}">Kaç kişi?</legend>
+        <label th:each="n : ${#numbers.sequence(1, 6)}"><input type="radio" name="kisi" th:value="${n}" th:checked="${n == 2}"><span th:text="${n}">2</span></label>
+      </fieldset>
+      <button class="add intro__go" type="submit" data-sound="done"><th:block th:text="#{intro.go}">Tarifleri göster</th:block><svg class="icon" aria-hidden="true"><use href="/icons.svg#arrow-right"/></svg></button>
+    </section>
+  </div>
+</form>
+</body>
+</html>

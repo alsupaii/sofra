@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="head(title)">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1F6B43">
+  <title th:text="'Sofra: ' + ${title}">Sofra</title>
+  <link rel="manifest" href="/manifest.json">
+  <link rel="apple-touch-icon" href="/img/app/sofra-192.png">
+  <link rel="stylesheet" th:href="@{/css/sofra.css}">
+  <script th:src="@{/js/sofra.js}" defer></script>
+</head>
+<body>
+<th:block th:fragment="topbar(active)">
+<header class="top">
+  <div class="top__in">
+    <a class="brand" th:href="@{/}">Sofra</a>
+    <nav class="topnav" th:aria-label="#{nav.main}">
+      <a th:href="@{/}" th:attr="aria-current=${active == 'kesfet' ? 'page' : null}" th:text="#{nav.explore}">Keşfet</a>
+      <a th:href="@{/tarifler}" th:attr="aria-current=${active == 'tarifler' ? 'page' : null}" th:text="#{nav.recipes}">Tarifler</a>
+      <a class="cartlink" th:href="@{/sepet}" th:attr="aria-current=${active == 'sepet' ? 'page' : null}"><th:block th:text="#{nav.cart}">Sepet</th:block> <b class="count" data-count th:text="${cartCount}" th:hidden="${cartCount == 0}">0</b></a>
+      <a th:href="@{/hesap}" th:attr="aria-current=${active == 'hesap' ? 'page' : null}" th:text="${currentUser != null} ? ${currentUser.displayName()} : #{nav.login}">Giriş yap</a>
+      <button class="soundbtn" type="button" data-sound-toggle aria-pressed="true" th:aria-label="#{sound.on}"
+              th:data-label-on="#{sound.on}" th:data-label-off="#{sound.off}">
+        <svg class="icon icon--on" aria-hidden="true"><use href="/icons.svg#speaker-high"/></svg>
+        <svg class="icon icon--off" aria-hidden="true"><use href="/icons.svg#speaker-slash"/></svg>
+      </button>
+      <a class="soundbtn gearbtn" th:href="@{/ayarlar}" th:attr="aria-current=${active == 'ayarlar' ? 'page' : null}" th:aria-label="#{nav.settings}" th:title="#{nav.settings}">
+        <svg class="icon" aria-hidden="true"><use href="/icons.svg#gear-six"/></svg>
+      </a>
+    </nav>
+  </div>
+</header>
+<div class="fringe" aria-hidden="true"></div>
+</th:block>
+<footer class="foot" th:fragment="foot">
+  <p><span th:text="#{footer.text(${appVersion}, ${footerPriceDate})}">Sürüm 0.2.0. Fiyat tarihi: 15.10.2026.</span>
+    <a th:href="@{/gorseller}" th:text="#{credits.title}">Görseller ve kaynaklar</a></p>
+  <p class="foot__legal">
+    <a th:href="@{/gizlilik}" th:text="#{legal.privacy}">Gizlilik (KVKK)</a>
+    <a th:href="@{/cerezler}" th:text="#{legal.cookies}">Çerezler</a>
+    <a th:href="@{/kosullar}" th:text="#{legal.terms}">Kullanım koşulları</a>
+    <a th:href="'mailto:' + ${contactEmail}" th:text="#{legal.contact}">İletişim</a>
+    <a th:href="@{/pye}" th:text="#{pye.link}">Nasıl yapıldı</a></p>
+</footer>
+<nav class="tabs" th:aria-label="#{nav.bottom}" th:fragment="tabs(active)">
+  <a th:href="@{/}" th:attr="aria-current=${active == 'kesfet' ? 'page' : null}"><svg class="icon" aria-hidden="true"><use href="/icons.svg#compass"/></svg><th:block th:text="#{nav.explore}">Keşfet</th:block></a>
+  <a th:href="@{/tarifler}" th:attr="aria-current=${active == 'tarifler' ? 'page' : null}"><svg class="icon" aria-hidden="true"><use href="/icons.svg#book-open-text"/></svg><th:block th:text="#{nav.recipes}">Tarifler</th:block></a>
+  <a th:href="@{/sepet}" th:attr="aria-current=${active == 'sepet' ? 'page' : null}"><svg class="icon" aria-hidden="true"><use href="/icons.svg#shopping-cart-simple"/></svg><th:block th:text="#{nav.cart}">Sepet</th:block><b class="count" data-count th:text="${cartCount}" th:hidden="${cartCount == 0}">0</b></a>
+  <a th:href="@{/hesap}" th:attr="aria-current=${active == 'hesap' ? 'page' : null}"><svg class="icon" aria-hidden="true"><use href="/icons.svg#user"/></svg><th:block th:text="#{nav.account}">Hesap</th:block></a>
+</nav>
+</body>
+</html>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 720" role="img" aria-label="Fotoğraf yakında">
+  <!-- Fotoğrafı henüz gelmeyen tarif: boş tabak. Renkler sofra.css ile aynı (leaf, line, muted). -->
+  <circle cx="360" cy="360" r="360" fill="#EDF2E6"/>
+  <circle cx="360" cy="360" r="262" fill="none" stroke="#D3DECD" stroke-width="10" stroke-dasharray="26 22" stroke-linecap="round"/>
+  <g transform="translate(290 196) scale(.547)" fill="#4B5E50" opacity=".6">
+    <path d="M224,104h-8.37a88,88,0,0,0-175.26,0H32a8,8,0,0,0-8,8,104.35,104.35,0,0,0,56,92.28V208a16,16,0,0,0,16,16h64a16,16,0,0,0,16-16v-3.72A104.35,104.35,0,0,0,232,112,8,8,0,0,0,224,104Zm-24.46,0H148.12a71.840,71.840,0,0,1,41.27-29.57A71.45,71.45,0,0,1,199.54,104ZM173.48,56.23q2.750,2.250,5.27,4.75a87.920,87.920,0,0,0-49.15,43H100.1A72.260,72.260,0,0,1,168,56C169.83,56,171.66,56.09,173.48,56.23ZM128,40a71.870,71.870,0,0,1,19,2.57A88.360,88.360,0,0,0,83.33,104H56.46A72.080,72.080,0,0,1,128,40Zm36.660,152A8,8,0,0,0,160,199.3V208H96v-8.7A8,8,0,0,0,91.34,192a88.290,88.290,0,0,1-51-72H215.63A88.290,88.290,0,0,1,164.66,192Z"/>
+  </g>
+  <text x="360" y="470" text-anchor="middle" font-family="Manrope, system-ui, sans-serif" font-size="58" font-weight="800" fill="#4B5E50">Fotoğraf yakında</text>
+</svg>

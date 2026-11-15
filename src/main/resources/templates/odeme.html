@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org" th:lang="${lang.code()}" th:data-theme="${theme == 'sistem'} ? null : ${theme}">
+<head th:replace="~{fragments/chrome :: head(#{pay.title})}"></head>
+<body class="page-pay">
+<th:block th:replace="~{fragments/chrome :: topbar('sepet')}"></th:block>
+
+<main class="pay">
+  <a class="back" th:href="@{/sepet}"><svg class="icon" aria-hidden="true"><use href="/icons.svg#arrow-left"/></svg><th:block th:text="#{pay.back}">Sepete dön</th:block></a>
+  <header class="pay__head">
+    <p class="eyebrow" th:text="#{pay.eyebrow}">Son adım</p>
+    <h1 th:text="#{pay.title}">Ödeme</h1>
+  </header>
+  <p class="demo" role="note"><svg class="icon" aria-hidden="true"><use href="/icons.svg#lock-simple"/></svg>
+    <span th:utext="#{pay.demo}"><b>Demo: ödeme yok.</b></span></p>
+  <p class="form__error" role="alert" th:if="${!errors.isEmpty()}" th:text="#{pay.errors}">Bazı alanlar eksik ya da hatalı. Kırmızı yazılara bak.</p>
+
+  <div class="pay__grid">
+    <form id="pay" class="pay__form" method="post" th:action="@{/odeme}" novalidate>
+      <section class="card form">
+        <fieldset class="field" th:classappend="${errors.containsKey('teslimat')} ? 'field--bad'">
+          <legend class="field__l" th:text="#{pay.slot}">Saat</legend>
+          <div class="slots">
+            <label th:each="s, st : ${slots}"><input type="radio" name="teslimat" th:value="${s}" th:checked="${s == form.slot()} or (${form.slot() == ''} and ${st.first})"><span th:text="${T(com.sofra.order.OrderForm).slotText(s, lang)}">Bugün 18:00-20:00</span></label>
+          </div>
+          <small class="field__e" th:if="${errors.containsKey('teslimat')}" th:text="#{${errors.get('teslimat')}}">Hata</small>
+        </fieldset>
+      </section>
+    </form>
+
+    <aside class="card summary" aria-labelledby="sum-title">
+      <h2 id="sum-title" th:text="#{pay.summary}">Sipariş özeti</h2>
+      <p class="summary__chain"><svg class="icon" aria-hidden="true"><use href="/icons.svg#storefront"/></svg><span th:text="${priced.chain().name()}">Migros</span></p>
+      <ul class="summary__dishes">
+        <li th:each="r : ${recipes}"><span class="plate plate--mini"><img th:src="@{${r.photoPath()}}" alt="" width="720" height="720"></span><span th:text="${r.title()} + ', ' + #{common.peoplePlain(${r.servings()})}">Menemen, 2 kişi</span></li>
+      </ul>
+      <ul class="summary__lines">
+        <li th:each="pl : ${priced.lines()}"><span th:text="${pl.offer().product().displayTitle()}">Ürün</span><span th:text="${pl.lineTotal().format(lang)}">0,00 ₺</span></li>
+      </ul>
+      <p class="summary__total"><span th:text="#{common.total}">Toplam</span><b th:text="${priced.total().format(lang)}">0,00 ₺</b></p>
+      <p class="note" th:text="#{pay.note(${priceDate})}">Teslimat ücreti yok (demo).</p>
+    </aside>
+  </div>
+  <footer th:replace="~{fragments/chrome :: foot}"></footer>
+</main>
+
+<div class="bar">
+  <div class="bar__in">
+    <div class="bar__sum">
+      <span class="bar__t" th:text="${priced.total().format(lang)}">0,00 ₺</span>
+      <small th:text="#{pay.barNote(${priced.chain().name()})}">Migros, demo ödeme</small>
+    </div>
+    <button class="add" type="submit" form="pay" data-sound="add"><svg class="icon" aria-hidden="true"><use href="/icons.svg#check"/></svg><th:block th:text="#{pay.submit}">Siparişi ver</th:block></button>
+  </div>
+</div>
+</body>
+</html>

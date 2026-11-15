@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org" th:lang="${lang.code()}" th:data-theme="${theme == 'sistem'} ? null : ${theme}">
+<head th:replace="~{fragments/chrome :: head(${recipe.title()})}"></head>
+<body class="page-recipe">
+<th:block th:replace="~{fragments/chrome :: topbar('kesfet')}"></th:block>
+
+<main class="recipe">
+  <a class="back" th:href="@{/tarifler}"><svg class="icon" aria-hidden="true"><use href="/icons.svg#arrow-left"/></svg><th:block th:text="#{list.all}">Tüm tarifler</th:block></a>
+  <div class="recipe__grid">
+    <div class="hero">
+      <span class="plate plate--hero" th:attr="data-vt=${recipe.slug()}"><img th:src="@{${recipe.photoPath()}}" th:alt="#{recipe.photoAlt(${recipe.title()})}" width="720" height="720"></span>
+      <div class="tag tag--hero" data-region="tag" th:if="${priced != null}">
+        <span class="tag__p" th:text="${priced.total().format(lang)}">0,00 ₺</span>
+        <span class="tag__s" th:text="${priced.chain().name()} + ', ' + #{common.serves(${recipe.servings()})}">CarrefourSA, 6 kişilik</span>
+      </div>
+    </div>
+
+    <div class="recipe__body" data-region="body">
+      <h1 th:text="${recipe.title()}">Tarif adı</h1>
+      <div class="meta">
+        <span class="meta__time"><svg class="icon" aria-hidden="true"><use href="/icons.svg#clock"/></svg><span th:text="#{common.minutes(${recipe.cookMinutes()})}">80 dk</span></span>
+        <div class="stepper" role="group" th:aria-label="#{common.servings}">
+          <a class="stepper__btn" data-swap data-sound="down" th:href="@{/tarif/{slug}(slug=${recipe.slug()},kisi=${fewer})}"
+             th:classappend="${fewer == recipe.servings()} ? 'is-off'" th:aria-label="#{common.lessPerson}"><svg class="icon" aria-hidden="true"><use href="/icons.svg#minus"/></svg></a>
+          <span class="stepper__val" aria-live="polite" th:utext="#{common.people(${recipe.servings()})}"><b>6</b> kişi</span>
+          <a class="stepper__btn" data-swap data-sound="up" th:href="@{/tarif/{slug}(slug=${recipe.slug()},kisi=${more})}"
+             th:classappend="${more == recipe.servings()} ? 'is-off'" th:aria-label="#{common.morePerson}"><svg class="icon" aria-hidden="true"><use href="/icons.svg#plus"/></svg></a>
+        </div>
+      </div>
+
+      <p class="stores" th:if="${shares != null and shares.size() > 1}"><svg class="icon" aria-hidden="true"><use href="/icons.svg#storefront"/></svg><th:block th:text="#{store.label}">Mağazalar:</th:block> <th:block th:each="s, st : ${shares}"><b th:text="#{store.share(${s.chain().name()}, ${s.items()})}">CarrefourSA: 7 ürün</b><th:block th:unless="${st.last}"> · </th:block></th:block></p>
+      <p class="warn" th:if="${priced != null and !priced.missing().isEmpty()}" th:text="#{recipe.missing(${#strings.listJoin(priced.missingNames(), ', ')})}">Mağazada yok: Taze soğan. Fiyata girmedi.</p>
+      <p class="warn" th:if="${notInStore != null}" th:text="#{recipe.noneInStore}">Bu tarifin malzemeleri mağazada yok.</p>
+
+      <section class="card">
+        <h2 th:text="#{recipe.shopping}">Alışveriş listesi</h2>
+        <p class="hint" th:text="#{recipe.shoppingHint}">Evinde olanı "Evde var, çıkar" ile listeden düşür. Fazlası lazımsa + bas.</p>
+        <ul th:replace="~{fragments/items :: list(${items}, ${back})}"></ul>
+        <p class="pantry" th:if="${!pantry.isEmpty()}"><b th:text="#{recipe.pantry}">Evde olması beklenenler:</b>
+          <th:block th:each="l, st : ${pantry}"><span th:text="${l.ingredient().name().toLowerCase(lang.locale())} + ' (' + ${l.quantityText(lang)} + ')'">tuz (1 çay kaşığı)</span><th:block th:unless="${st.last}">, </th:block></th:block>.
+        </p>
+      </section>
+
+      <section class="card card--steps">
+        <h2 th:text="#{recipe.method}">Yapılışı</h2>
+        <p class="hint" th:text="#{recipe.methodHint}">Bitirdiğin adıma dokun.</p>
+        <ol class="steps" data-steps>
+          <li th:each="s, st : ${recipe.steps()}"><button class="step" type="button" aria-pressed="false"><span class="step__n" th:text="${st.count}">1</span><span class="step__t" th:text="${s}">Adım</span></button></li>
+        </ol>
+        <p class="done" data-steps-done hidden th:text="#{recipe.done}">Afiyet olsun! Tüm adımlar bitti.</p>
+        <a class="source" th:href="${recipe.sourceUrl()}"><svg class="icon" aria-hidden="true"><use href="/icons.svg#link-simple"/></svg><span th:text="#{recipe.source(${recipe.sourceName()})}">Tarifin aslı: yemek.com</span></a>
+      </section>
+    </div>
+  </div>
+  <footer th:replace="~{fragments/chrome :: foot}"></footer>
+</main>
+
+<form class="bar" method="post" data-region="bar" th:action="@{/sepet/ekle/{slug}(slug=${recipe.slug()})}">
+  <input type="hidden" name="kisi" th:value="${recipe.servings()}">
+  <div class="bar__in">
+    <div class="bar__sum">
+      <span class="bar__t" th:text="${priced != null} ? ${priced.total().format(lang)} : #{recipe.noPrice}">0,00 ₺</span>
+      <small th:text="${priced != null} ? #{common.estimate(${priced.chain().name()})} : #{common.notInStore}">Tahmini</small>
+    </div>
+    <button class="add" type="submit" data-sound="add">
+      <svg class="icon" aria-hidden="true"><use href="/icons.svg#shopping-cart-simple"/></svg>
+      <span th:text="${inCart} ? #{recipe.updateCart} : #{recipe.addToCart}">Sepete ekle</span>
+    </button>
+  </div>
+</form>
+</body>
+</html>

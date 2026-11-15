@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org" th:lang="${lang.code()}" th:data-theme="${theme == 'sistem'} ? null : ${theme}">
+<head th:replace="~{fragments/chrome :: head(#{order.number(${order.id()})})}"></head>
+<body class="page-order">
+<th:block th:replace="~{fragments/chrome :: topbar('hesap')}"></th:block>
+
+<main class="order">
+  <a class="back" th:href="@{/hesap}"><svg class="icon" aria-hidden="true"><use href="/icons.svg#arrow-left"/></svg><th:block th:text="#{account.orders}">Siparişlerim</th:block></a>
+
+  <header class="order__head" th:classappend="${fresh and !order.cancelled()} ? 'order__head--fresh'" th:attr="data-celebrate=${fresh and !order.cancelled()} ? 'evet' : null">
+    <span class="order__seal" aria-hidden="true"><svg class="icon"><use th:href="${order.cancelled()} ? '/icons.svg#x-circle' : '/icons.svg#check-circle'" href="/icons.svg#check-circle"/></svg></span>
+    <p class="eyebrow" th:text="#{order.number(${order.id()})}">Sipariş #1</p>
+    <h1 th:text="${order.cancelled()} ? #{order.cancelled} : (${fresh} ? #{order.fresh} : #{order.received})">Siparişin alındı!</h1>
+    <p class="lede" th:unless="${order.cancelled()}" th:text="#{order.arrives(${T(com.sofra.order.OrderForm).slotText(delivery.slot(), lang)})}">Seçtiğin saat: Bugün 18:00-20:00.</p>
+    <p class="demo demo--small"><svg class="icon" aria-hidden="true"><use href="/icons.svg#lock-simple"/></svg><span th:text="#{order.demo}">Demo sipariş: ödeme alınmadı, markete gönderilmedi.</span></p>
+  </header>
+
+  <section class="card">
+    <h2 th:text="#{order.details}">Sipariş bilgisi</h2>
+    <dl class="facts">
+      <div><dt th:text="#{order.store}">Market</dt><dd th:text="${order.chainName()}">Migros</dd></div>
+      <div><dt th:text="#{order.time}">Saat</dt><dd th:text="${T(com.sofra.order.OrderForm).slotText(delivery.slot(), lang)}">Bugün 18:00-20:00</dd></div>
+      <div><dt th:text="#{nav.recipes}">Tarifler</dt><dd th:text="${order.recipes()}">Menemen (2 kişi)</dd></div>
+    </dl>
+  </section>
+
+  <section class="card">
+    <h2 th:text="#{order.items(${order.itemCount()})}">5 ürün</h2>
+    <ul class="rows">
+      <li class="row" th:each="i : ${items}">
+        <span class="row__n" th:text="${i.productTitle()}">Ürün</span>
+        <span class="row__u" th:text="${i.ingredientName()} + ', ' + ${i.amountText()}">Soğan, 240 g</span>
+        <span class="price-box" th:text="${i.lineTotal().format(lang)}">0,00 ₺</span>
+      </li>
+    </ul>
+    <p class="summary__total"><span th:text="#{common.total}">Toplam</span><b th:text="${order.total().format(lang)}">0,00 ₺</b></p>
+  </section>
+
+  <details class="cancel" th:unless="${order.cancelled()}">
+    <summary class="linkbtn linkbtn--tomato" th:text="#{order.cancel}">Siparişi iptal et</summary>
+    <form method="post" th:action="@{/siparis/{id}/iptal(id=${order.id()})}">
+      <p class="muted" th:text="#{order.cancelSure}">Emin misin? İptal geri alınamaz.</p>
+      <button class="pill pill--tomato" type="submit" data-sound="remove"><svg class="icon" aria-hidden="true"><use href="/icons.svg#x-circle"/></svg><th:block th:text="#{order.cancelYes}">Evet, iptal et</th:block></button>
+    </form>
+  </details>
+  <a class="btn btn--ghost" th:href="@{/tarifler}" th:text="#{order.newRecipe}">Yeni tarif seç</a>
+  <footer th:replace="~{fragments/chrome :: foot}"></footer>
+</main>
+
+<nav th:replace="~{fragments/chrome :: tabs('hesap')}"></nav>
+</body>
+</html>

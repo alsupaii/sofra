@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org" th:lang="${lang.code()}" th:data-theme="${theme == 'sistem'} ? null : ${theme}">
+<head th:replace="~{fragments/chrome :: head(#{register.title})}"></head>
+<body class="page-auth">
+<th:block th:replace="~{fragments/chrome :: topbar('hesap')}"></th:block>
+
+<main class="auth">
+  <span class="plate plate--auth" aria-hidden="true"><img src="/img/recipes/firin-sutlac.jpg" alt="" width="720" height="720"></span>
+  <header class="auth__head">
+    <p class="eyebrow" th:text="#{register.eyebrow}">Sofraya katıl</p>
+    <h1 th:text="#{register.title}">Hesap aç</h1>
+    <p class="lede" th:text="#{register.lede}">Siparişlerin ve kişi sayın hesabında kalır.</p>
+  </header>
+  <form class="form card" method="post" th:action="@{/kayit}" novalidate>
+    <input type="hidden" name="geri" th:value="${back}">
+    <label class="field" th:classappend="${errors.containsKey('ad')} ? 'field--bad'">
+      <span class="field__l" th:text="#{field.name}">Adın</span>
+      <input type="text" name="ad" autocomplete="given-name" maxlength="60" required th:value="${name}" aria-describedby="e-ad">
+      <small class="field__e" id="e-ad" th:if="${errors.containsKey('ad')}" th:text="#{${errors.get('ad')}}">Hata</small>
+    </label>
+    <label class="field" th:classappend="${errors.containsKey('eposta')} ? 'field--bad'">
+      <span class="field__l" th:text="#{field.email}">E-posta</span>
+      <input type="email" name="eposta" autocomplete="email" inputmode="email" required th:value="${email}" aria-describedby="e-eposta">
+      <small class="field__e" id="e-eposta" th:if="${errors.containsKey('eposta')}" th:text="#{${errors.get('eposta')}}">Hata</small>
+    </label>
+    <label class="field" th:classappend="${errors.containsKey('sifre')} ? 'field--bad'">
+      <span class="field__l" th:text="#{field.password}">Şifre</span>
+      <input type="password" name="sifre" autocomplete="new-password" minlength="8" required aria-describedby="e-sifre">
+      <small class="field__h" th:unless="${errors.containsKey('sifre')}" th:text="#{register.passwordHint}">En az 8 karakter.</small>
+      <small class="field__e" id="e-sifre" th:if="${errors.containsKey('sifre')}" th:text="#{${errors.get('sifre')}}">Hata</small>
+    </label>
+    <fieldset class="field">
+      <legend class="field__l" th:text="#{register.servings}">Genelde kaç kişilik pişirirsin?</legend>
+      <div class="seg" role="radiogroup">
+        <label th:each="n : ${ {1, 2, 3, 4, 5, 6} }"><input type="radio" name="kisi" th:value="${n}" th:checked="${n == servings}"><span th:text="${n}">2</span></label>
+      </div>
+      <small class="field__h" th:text="#{register.servingsHint}">Tarifler bu kişi sayısıyla açılır. Sonra değiştirebilirsin.</small>
+    </fieldset>
+    <button class="add add--block" type="submit" data-sound="add" th:text="#{register.title}">Hesap aç</button>
+  </form>
+  <p class="auth__alt"><th:block th:text="#{register.haveAccount}">Hesabın var mı?</th:block> <a th:href="@{/giris(geri=${back})}" th:text="#{nav.login}">Giriş yap</a></p>
+  <footer th:replace="~{fragments/chrome :: foot}"></footer>
+</main>
+
+<nav th:replace="~{fragments/chrome :: tabs('hesap')}"></nav>
+</body>
+</html>
