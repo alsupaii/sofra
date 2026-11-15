@@ -3,6 +3,19 @@
 Türkçe tarif → market uygulaması. Üç ders için tek proje: Nesne Tabanlı Programlama (Java), Veri Tabanları (MySQL), Programlamada Yeni Eğilimler.
 Tabağı seç, kişi sayısını ayarla, malzemelerin gerçek market fiyatını gör, sepete ekle. 58 tarif, 7 kategori (etli, tavuklu, balık, sporcu, tatlı, sağlıklı, vegan). Türkçe ve İngilizce, açık ve koyu tema. Fiyatlar marketfiyati.org.tr verisinden (tarihli anlık görüntü). Tarifler kaynak linkli. Ödeme yok.
 
+## Bir bakışta
+
+```mermaid
+flowchart LR
+  T[Tarif seç] --> M[Malzeme ve miktar]
+  M --> F[Market fiyatı<br/>marketfiyati.org.tr anlık görüntü]
+  F --> S[Sepet ve toplam]
+```
+
+Veri modeli: [docs/er.md](docs/er.md) (`tools/make_er.py` ile üretilir).
+
+**Durum:** Yerelde çalışır. Ödeme yok. Fotoğraflar lisansı netleşene kadar bu depoda gizli tutulur.
+
 ## Uygulama olarak aç (Samet için)
 
 - Masaüstünde **Sofra** kısayoluna çift tıkla. MySQL ve uygulama arka planda açılır, pencere uygulama gibi gelir.
