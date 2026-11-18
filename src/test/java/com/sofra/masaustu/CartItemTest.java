@@ -18,7 +18,7 @@ import java.util.List;
 import java.util.Set;
 import org.junit.jupiter.api.Test;
 
-/** Samet 10.11: tavuk şişte zeytinyağı "evde var" sayılıyordu ve işaretlenemiyordu. Evde yoksa alınabilmeli. */
+/** tavuk şişte zeytinyağı "evde var" sayılıyordu ve işaretlenemiyordu. Evde yoksa alınabilmeli. */
 class CartItemTest {
 
     static final StoreChain STORE = new StoreChain(1, "carrefour", "CarrefourSA");

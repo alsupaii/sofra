@@ -18,7 +18,7 @@ import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.request.MockHttpServletRequestBuilder;
 import org.springframework.transaction.annotation.Transactional;
 
-/** Samet 16.10: giriş, hesap açma, ödeme, sipariş; tarifte ürünü açıp çıkarma ve çoğaltma; ayrı Tarifler sayfası. */
+/** giriş, hesap açma, ödeme, sipariş; tarifte ürünü açıp çıkarma ve çoğaltma; ayrı Tarifler sayfası. */
 @Transactional
 class AccountOrderTest extends IntegrationTest {
 

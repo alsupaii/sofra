@@ -17,7 +17,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.LocaleResolver;
 
 /**
- * Ayarlar (Samet 17.10): dil, tema, varsayılan kişi sayısı, ses ve tanıtımı yeniden göster.
+ * Ayarlar : dil, tema, varsayılan kişi sayısı, ses ve tanıtımı yeniden göster.
  * Dil ve tema çerezde durur, bir yıl kalır. Kişi sayısı giriş varsa hesaba da yazılır.
  * Ses tercihi tarayıcıda durur (sofra.js); bu sayfa yalnız düğmesini gösterir.
  */

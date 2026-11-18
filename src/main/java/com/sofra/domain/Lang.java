@@ -3,7 +3,7 @@ package com.sofra.domain;
 import java.util.Locale;
 
 /**
- * Ekran dili (Samet 17.10: Ayarlar'da Türkçe / English). Türkçe varsayılandır.
+ * Ekran dili . Türkçe varsayılandır.
  * Tarif içeriği veritabanında iki dilde durur; birim ve fiyat metinlerini domain sınıfları bu değere göre yazar.
  */
 public enum Lang {

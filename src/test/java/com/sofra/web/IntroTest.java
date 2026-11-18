@@ -15,7 +15,7 @@ import org.springframework.mock.web.MockHttpSession;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.transaction.annotation.Transactional;
 
-/** Samet 16.10: uygulama ilk açılışta kendini tanıtsın; sporcu tarifleri olsun; fiyat tek mağazadan gelsin. */
+/** uygulama ilk açılışta kendini tanıtsın; sporcu tarifleri olsun; fiyat tek mağazadan gelsin. */
 @Transactional
 class IntroTest extends IntegrationTest {
 
@@ -28,7 +28,7 @@ class IntroTest extends IntegrationTest {
         mvc.perform(get("/").cookie(new Cookie(IntroController.SEEN, "1"))).andExpect(status().isOk());
     }
 
-    /** Samet 17.10: giriş yapılmadıysa uygulama her açılışta tanıtımla başlasın. */
+ /** giriş yapılmadıysa uygulama her açılışta tanıtımla başlasın. */
     @Test
     void everyAppOpenWithoutLoginStartsWithTheIntro() throws Exception {
         // tanıtım çerezi oturum çerezi: pencere kapanınca silinir (Max-Age yok)

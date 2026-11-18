@@ -1,4 +1,4 @@
--- Tartıyla satılan ürün (Samet, 16.10.2026: kişi azalınca soğanın, patatesin fiyatı düşmeli).
+-- Tartıyla satılan ürün .
 -- Dökme sebze markasız ve "1 KG" etiketli gelir; fiyatı kilo fiyatıdır. Uygulama kullanılan gramı fiyatlar.
 -- Paketli ürünler (mercimek, salça, "Havuç Paket 350 Gr"...) tam paket kalır.
 ALTER TABLE product ADD COLUMN sold_by_weight BOOLEAN NOT NULL DEFAULT FALSE;

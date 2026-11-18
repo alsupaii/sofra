@@ -105,7 +105,7 @@ class PagesTest extends IntegrationTest {
         String html = mvc.perform(get("/sepet").session(session)).andExpect(status().isOk())
                 .andReturn().getResponse().getContentAsString();
         // 2 + 2 su bardağı = 760 g: 1 kg paket yeter. Tereyağı 1 + 5 kaşık = 90 g: 100 g paket 1 tane yeter.
-        // Samet 16.10: aynı malzeme iki tarifte geçerse miktarlar toplanır ve iki tarifte de toplam yazar.
+ // aynı malzeme iki tarifte geçerse miktarlar toplanır ve iki tarifte de toplam yazar.
         assertThat(html).contains("CarrefourSA", "Kuru Fasulye 1 Kg, 4 su bardağı kullanılır",
                 "6 yemek kaşığı kullanılır", "396,85 ₺", "Etsiz kuru fasulye ile ortak. Miktarlar toplandı, bir kez alınır.");
         assertThat(html).doesNotContain("Kuru Fasulye 1 Kg x2");
@@ -128,7 +128,7 @@ class PagesTest extends IntegrationTest {
 
     @Test
     void cartNamesWhatTheStoreDoesNotSellAndShowsNoOtherChain() throws Exception {
-        // Samet 16.10: uygulama tek mağazanın programına girer; market karşılaştırması yok.
+ // uygulama tek mağazanın programına girer; market karşılaştırması yok.
         MockHttpSession session = new MockHttpSession();
         mvc.perform(post("/sepet/ekle/etli-kuru-fasulye").session(session));
 
@@ -140,7 +140,7 @@ class PagesTest extends IntegrationTest {
 
     @Test
     void cartRecipeOpensWithTheArrowNextToIt() throws Exception {
-        // Samet 16.10: ok tarifin yanında; basınca malzemeler aşağı açılır.
+ // ok tarifin yanında; basınca malzemeler aşağı açılır.
         MockHttpSession session = new MockHttpSession();
         mvc.perform(post("/sepet/ekle/etsiz-kuru-fasulye").session(session));
 

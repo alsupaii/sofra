@@ -21,7 +21,7 @@ spring:
     locations: classpath:db/migration
 sofra:
   # Yasal sayfalardaki ve altbilgideki iletişim adresi (KVKK başvurusu, içerik kaldırma)
-  contact-email: ${SOFRA_CONTACT_EMAIL:sametcannoruc@gmail.com}
+  contact-email: ${SOFRA_CONTACT_EMAIL:iletisim@example.com}
   photos:
     # Lisansı kayıtlı olmayan fotoğraf gösterilmez (konsey kararı, 2026-11-09). Kapatmak için: SOFRA_LICENSED_PHOTOS_ONLY=false
     licensed-only: ${SOFRA_LICENSED_PHOTOS_ONLY:true}

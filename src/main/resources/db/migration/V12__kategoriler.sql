@@ -1,6 +1,6 @@
 -- Üretildi: tools/make_v12.py. Kaynak: data/snapshot/2026-10-17-5-kategoriler.json (marketfiyati.org.tr, 2026-10-17T00:00:57).
--- Samet 17.10: etli, tavuklu, balık, sporcu, tatlı, sağlıklı, vegan; her birinde en az 10 tarif.
--- Yeni tariflerin fotoğrafı yok (photo_file boş): Samet gönderecek. Liste: docs/foto-listesi.md.
+-- etli, tavuklu, balık, sporcu, tatlı, sağlıklı, vegan; her birinde en az 10 tarif.
+-- Yeni tariflerin fotoğrafı yok (photo_file boş): Ürün sahibi gönderecek. Liste: docs/foto-listesi.md.
 
 -- Etiketler baştan: 'doyurucu' kalktı, 4 yeni etiket geldi. recipe_tag siparişe bağlı değil.
 DELETE FROM recipe_tag;

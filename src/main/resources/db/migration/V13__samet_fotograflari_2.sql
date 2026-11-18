@@ -1,5 +1,5 @@
--- 17.10: Samet 44 tarifin fotoğrafını verdi (gelen-foto/). Kırpma: kare 720, tabak ortada (tools/foto_kirp.py).
--- bulgurlu-tavuk, fit-nugget ve protein-dolu-puding'in Commons fotoğrafı yerine Samet'inki geldi; dosya adı aynı.
--- Samet'in fotoğraflarında kaynak ve lisans satırı yazılmaz. ciger-sote'nin fotoğrafı henüz yok.
+-- 17.10: Ürün sahibi 44 tarifin fotoğrafını verdi (gelen-foto/). Kırpma: kare 720, tabak ortada (tools/foto_kirp.py).
+-- bulgurlu-tavuk, fit-nugget ve protein-dolu-puding'in Commons fotoğrafı yerine ürün sahibininki geldi; dosya adı aynı.
+-- ürün sahibinin fotoğraflarında kaynak ve lisans satırı yazılmaz. ciger-sote'nin fotoğrafı henüz yok.
 UPDATE recipe SET photo_file = CONCAT(slug, '.jpg'), photo_author = 'Samet', photo_license = '', photo_source_url = ''
 WHERE slug IN ('sucuklu-yumurta', 'arnavut-cigeri', 'kavurmali-yumurta', 'sucuklu-makarna', 'sucuklu-pide', 'pastirmali-kuru-fasulye', 'tavuk-sis', 'firinda-patatesli-tavuk', 'tavuklu-pilav', 'tavuklu-makarna', 'tavuklu-nohut-salatasi', 'bulgurlu-tavuk', 'fit-nugget', 'ton-balikli-makarna', 'firinda-somon', 'hamsi-tava', 'cipura-bugulama', 'firinda-levrek', 'karides-guvec', 'karides-tava', 'mezgit-tava', 'firinda-mezgit', 'firinda-uskumru', 'yulafli-omlet', 'fit-pankek', 'ispanakli-omlet', 'protein-dolu-puding', 'irmik-helvasi', 'revani', 'islak-kek', 'muhallebi', 'brownie', 'un-helvasi', 'elmali-kurabiye', 'vegan-brownie', 'humus', 'zeytinyagli-taze-fasulye', 'imam-bayildi', 'ispanak-yemegi', 'patates-yemegi', 'yesil-mercimek-yemegi', 'etsiz-nohut-yemegi', 'mercimek-koftesi', 'kisir');

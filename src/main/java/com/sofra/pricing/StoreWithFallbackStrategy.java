@@ -8,7 +8,7 @@ import java.util.Set;
 
 /**
  * Önce seçili mağaza. Seçili mağazada olmayan malzeme başka bir mağazadan alınır
- * (Samet 10.11: "bu mağazada yok" demek yerine "(A101)" yazıp oradan sepete eklesin).
+ * " yazıp oradan sepete eklesin).
  * Konsey 10.11: sepette zaten ikinci bir mağaza varsa ve malzemeyi satıyorsa ona gidilir; yoksa en ucuz mağaza.
  * Böylece kullanıcı birkaç kuruş için üçüncü bir mağazaya gönderilmez.
  * Hangi satırın hangi mağazadan geldiği {@code PricedLine.offer().chain()} içinde yazar.

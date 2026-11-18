@@ -1,5 +1,5 @@
 -- Üretildi: tools/make_v11.py. Kaynak: data/snapshot/2026-10-16-4-sporcu.json (marketfiyati.org.tr, 2026-10-16T21:20:51).
--- Samet 16.10 (4. tur): sporcu tarifleri ve tanıtımdaki "ne olsun?" sorusu için tarif etiketleri.
+-- (4. tur): sporcu tarifleri ve tanıtımdaki "ne olsun?" sorusu için tarif etiketleri.
 -- Yalnız ekleme: V10'dan sonra siparişler tarif ve ürüne bağlı.
 
 CREATE TABLE recipe_tag (

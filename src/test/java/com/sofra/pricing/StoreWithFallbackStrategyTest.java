@@ -15,7 +15,7 @@ import com.sofra.pricing.SingleStoreStrategyTest.FakeSource;
 import java.util.List;
 import org.junit.jupiter.api.Test;
 
-/** Samet 10.11: seçili mağazada olmayan malzeme başka mağazadan alınır ve mağazanın adı yazar. */
+/** seçili mağazada olmayan malzeme başka mağazadan alınır ve mağazanın adı yazar. */
 class StoreWithFallbackStrategyTest {
 
     static final StoreChain THIRD = new StoreChain(3, "a101", "A101");

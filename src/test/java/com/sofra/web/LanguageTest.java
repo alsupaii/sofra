@@ -27,7 +27,7 @@ import org.springframework.mock.web.MockHttpSession;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.transaction.annotation.Transactional;
 
-/** Samet 17.10: Ayarlar ekranı; İngilizcede her şey çevrilir; koyu tema; varsayılan kişi sayısı. */
+/** Ayarlar ekranı; İngilizcede her şey çevrilir; koyu tema; varsayılan kişi sayısı. */
 @Transactional
 class LanguageTest extends IntegrationTest {
 

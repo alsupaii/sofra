@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="tr" xmlns:th="http://www.thymeleaf.org" th:lang="${lang.code()}" th:data-theme="${theme == 'sistem'} ? null : ${theme}">
 <head th:replace="~{fragments/chrome :: head(#{intro.welcome})}"></head>
-<!-- İlk açılış tanıtımı (Samet 16.10). Görünüm "Pazar": yeşil tente, uçuşan tabaklar. Samet 17.10 bunu seçti; taslak B silindi. -->
+<!-- İlk açılış tanıtımı . Görünüm "Pazar": yeşil tente, uçuşan tabaklar. bunu seçti; taslak B silindi. -->
 <body class="page-intro intro--a">
 <form class="intro" method="post" th:action="@{/tanitim}" data-intro>
   <div class="intro__bar">

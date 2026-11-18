@@ -23,7 +23,7 @@ public record Recipe(
     /** Fotoğrafı henüz gelmeyen tarifte gösterilen boş tabak. */
     public static final String NO_PHOTO = "/img/recipes/bekliyor.svg";
 
-    /** Fotoğraf Samet'ten gelmediyse dosya adı boştur (V12). */
+ /** Fotoğraf ürün sahibinden gelmediyse dosya adı boştur (V12). */
     public boolean hasPhoto() {
         return photoFile != null && !photoFile.isBlank();
     }

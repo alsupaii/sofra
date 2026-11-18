@@ -14,7 +14,7 @@ import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.Test;
 
-/** Samet 16.10: uygulama tek mağazanın programına girer; fiyat yalnız o mağazadan gelir, market karşılaştırması yok. */
+/** uygulama tek mağazanın programına girer; fiyat yalnız o mağazadan gelir, market karşılaştırması yok. */
 class SingleStoreStrategyTest {
 
     static final StoreChain STORE = new StoreChain(1, "carrefour", "CarrefourSA");

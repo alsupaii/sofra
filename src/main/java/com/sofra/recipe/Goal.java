@@ -6,7 +6,7 @@ import java.util.Optional;
 
 /**
  * Tarif etiketi. Tanıtımdaki "Ne olsun?" sorusu ve Tarifler sayfasındaki süzgeç bunu kullanır (recipe_tag).
- * Sıra Samet'in 17.10 isteğindeki sıradır; süzgeç düğmeleri bu sırayla dizilir (V12).
+ * Sıra isteğindeki sıradır; süzgeç düğmeleri bu sırayla dizilir (V12).
  */
 public enum Goal {
     ETLI("etli", "Etli", "Meat"),

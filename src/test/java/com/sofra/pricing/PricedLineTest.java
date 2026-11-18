@@ -37,7 +37,7 @@ class PricedLineTest {
 
     @Test
     void looseProduceIsPricedByUsedGramsNotByWholeKilo() {
-        // Samet 16.10: kişi azalınca soğanın fiyatı düşmeli. 240 g x 29,90 ₺/kg = 7,18 ₺ (1 kg değil)
+ // kişi azalınca soğanın fiyatı düşmeli. 240 g x 29,90 ₺/kg = 7,18 ₺ (1 kg değil)
         var line = weighedOnion(240);
         assertThat(line.weighed()).isTrue();
         assertThat(line.lineTotal()).isEqualTo(Money.ofKurus(718));
@@ -58,7 +58,7 @@ class PricedLineTest {
 
     @Test
     void extraPackagesAreAddedToWhatTheRecipeNeeds() {
-        // Samet 16.10: ürünü açıp çoğaltabilmeli. Tarif 1 paket ister, kullanıcı 2 fazla der: 3 paket.
+ // ürünü açıp çoğaltabilmeli. Tarif 1 paket ister, kullanıcı 2 fazla der: 3 paket.
         var ing = new Ingredient(1, "Kuru fasulye", false);
         var offer = new Offer(1, new Product(1, "Yurt Kuru Fasulye", "400 GR"), new StoreChain(1, "migros", "Migros"),
                 Money.ofKurus(8295), LocalDateTime.of(2026, 10, 15, 8, 11));

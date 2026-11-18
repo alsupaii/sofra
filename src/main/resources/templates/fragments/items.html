@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="tr" xmlns:th="http://www.thymeleaf.org">
 <body>
-<!-- Alışveriş listesi satırı. "Evde var, çıkar" ve miktar düğmeleri ürünün hemen yanında durur (Samet 16.10).
+<!-- Alışveriş listesi satırı. "Evde var, çıkar" ve miktar düğmeleri ürünün hemen yanında durur .
      Tarif ve sepet aynı satırı kullanır. back: işlemden sonra dönülecek sayfa. -->
 <ul class="items" th:fragment="list(items, back)">
   <li class="item" th:each="it : ${items}" th:attr="data-item=${it.id()}"

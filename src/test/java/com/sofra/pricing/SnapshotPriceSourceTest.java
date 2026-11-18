@@ -110,7 +110,7 @@ class SnapshotPriceSourceTest extends IntegrationTest {
 
     @Test
     void ramenHasAPriceAndOnlySpringOnionIsMissing() {
-        // Samet 16.10: "ramende fiyat yazmıyor". Taze soğan demetle satılır; fiyat endeksinde hiçbir zincirde yok.
+ // "ramende fiyat yazmıyor". Taze soğan demetle satılır; fiyat endeksinde hiçbir zincirde yok.
         var result = (PricingResult.Priced) strategy.price(CartLines.merge(List.of(recipe("ramen"))));
         assertThat(result.missingNames()).containsExactly("Taze soğan");
         assertThat(result.total().kurus()).isPositive();
@@ -118,7 +118,7 @@ class SnapshotPriceSourceTest extends IntegrationTest {
 
     @Test
     void onionPriceFallsWithServingsBecauseItIsWeighed() {
-        // Samet 16.10: kişi azalınca soğanın fiyatı düşmeli; mercimek gibi paketli ürün tam paket kalır.
+ // kişi azalınca soğanın fiyatı düşmeli; mercimek gibi paketli ürün tam paket kalır.
         var six = (PricingResult.Priced) strategy.price(CartLines.merge(List.of(recipe("etli-kuru-fasulye"))));
         var one = (PricingResult.Priced) strategy.price(CartLines.merge(List.of(recipe("etli-kuru-fasulye").scaledTo(1))));
         var onionSix = six.lines().stream().filter(l -> l.line().ingredient().name().equals("Soğan")).findFirst().orElseThrow();

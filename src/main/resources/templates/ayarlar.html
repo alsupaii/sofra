@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="tr" xmlns:th="http://www.thymeleaf.org" th:lang="${lang.code()}" th:data-theme="${theme == 'sistem'} ? null : ${theme}">
 <head th:replace="~{fragments/chrome :: head(#{nav.settings})}"></head>
-<!-- Ayarlar (Samet 17.10): dil, tema, kişi sayısı, ses, tanıtım. Her seçim kendi formuyla gönderilir; betik gerekmez.
+<!-- Ayarlar : dil, tema, kişi sayısı, ses, tanıtım. Her seçim kendi formuyla gönderilir; betik gerekmez.
      Ses düğmesi üst çubuktaki düğmeyle aynı ayarı değiştirir (sofra.js, tarayıcıda saklanır). -->
 <body class="page-settings">
 <th:block th:replace="~{fragments/chrome :: topbar('ayarlar')}"></th:block>

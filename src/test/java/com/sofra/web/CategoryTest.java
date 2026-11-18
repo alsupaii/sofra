@@ -16,7 +16,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.transaction.annotation.Transactional;
 
-/** Samet 17.10: etli, tavuklu, balık, sporcu, tatlı, sağlıklı, vegan; her birinde en az 10 tarif. Fotoğrafı Samet verir. */
+/** etli, tavuklu, balık, sporcu, tatlı, sağlıklı, vegan; her birinde en az 10 tarif. Fotoğrafı Ürün sahibi verir. */
 @Transactional
 class CategoryTest extends IntegrationTest {
 

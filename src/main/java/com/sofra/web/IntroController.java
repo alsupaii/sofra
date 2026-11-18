@@ -19,8 +19,8 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
 /**
- * İlk açılışta 3 ekranlı tanıtım (Samet 16.10): "Acıktın mı?", "Sağlıklı mı olsun?", "Ne yapacağını bilmiyor musun?".
- * Samet 17.10: giriş yapılmadıysa her açılışta tanıtım gelir. Tanıtım çerezi oturum çerezidir (pencere kapanınca silinir);
+ * İlk açılışta 3 ekranlı tanıtım : "Acıktın mı?", "Sağlıklı mı olsun?", "Ne yapacağını bilmiyor musun?".
+ * giriş yapılmadıysa her açılışta tanıtım gelir. Tanıtım çerezi oturum çerezidir (pencere kapanınca silinir);
  * kişi sayısı bir yıl kalır.
  */
 @Controller

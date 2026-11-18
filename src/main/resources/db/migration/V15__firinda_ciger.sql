@@ -1,4 +1,4 @@
--- 17.10: Samet'in ciğer fotoğrafı fırında ciğer. Tarif fotoğrafa uyar: yemek.com "Fırında Ciğer Sote".
+-- 17.10: ürün sahibinin ciğer fotoğrafı fırında ciğer. Tarif fotoğrafa uyar: yemek.com "Fırında Ciğer Sote".
 -- Adres (slug) aynı kalır; malzemeler kaynaktaki gibi (400 g ciğer, 3 yk zeytinyağı, 1/2 çk pul biber, 1 çk kekik, 1 çk tuz).
 -- Süre: 1 saat buzdolabında dinlenme + 20 dakika fırın. Kaynak fırın sıcaklığı vermiyor; uydurulmadı.
 UPDATE recipe SET title = 'Fırında ciğer sote', title_en = 'Oven-Baked Liver Saute', cook_minutes = 80, servings = 2,
