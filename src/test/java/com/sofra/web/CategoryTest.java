@@ -103,8 +103,8 @@ class CategoryTest extends IntegrationTest {
     }
 
     @Test
-    void herbsSoldByTheBunchShowAsNotInStore() throws Exception {
-        assertThat(page("/tarif/kisir")).contains("Mağazada yok", "Maydanoz", "Taze nane", "Carrefour Köftelik Bulgur 1 Kg");
-        assertThat(page("/tarif/firinda-somon")).contains("Leroy Somon Dilim 500 Gr").doesNotContain("Mağazada yok");
+    void herbsNoStoreSellsShowNoPrice() throws Exception {
+        assertThat(page("/tarif/kisir")).contains("Fiyatı yok", "Maydanoz", "Taze nane", "Carrefour Köftelik Bulgur 1 Kg");
+        assertThat(page("/tarif/firinda-somon")).contains("Leroy Somon Dilim 500 Gr").doesNotContain("Fiyatı yok");
     }
 }

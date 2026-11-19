@@ -7,12 +7,12 @@ import java.util.Optional;
 import java.util.Set;
 
 /**
- * Önce seçili mağaza. Seçili mağazada olmayan malzeme başka bir mağazadan alınır
- * " yazıp oradan sepete eklesin).
+ * Önce seçili mağaza. Seçili mağazada olmayan malzeme başka bir mağazadan alınır; satırda o mağazanın adı yazar
+ * (ör. "(A101)") ve sepet hangi mağazadan kaç ürün alınacağını gösterir ({@link StoreShare}).
  * Konsey 10.11: sepette zaten ikinci bir mağaza varsa ve malzemeyi satıyorsa ona gidilir; yoksa en ucuz mağaza.
  * Böylece kullanıcı birkaç kuruş için üçüncü bir mağazaya gönderilmez.
  * Hangi satırın hangi mağazadan geldiği {@code PricedLine.offer().chain()} içinde yazar.
- * Hiçbir mağazada olmayan malzeme yine "mağazada yok" listesine düşer.
+ * Hiçbir mağazada olmayan malzeme "hiçbir markette fiyatı yok" listesine düşer (pazar, manav).
  */
 public final class StoreWithFallbackStrategy extends AbstractPricingStrategy {
 

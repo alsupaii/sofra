@@ -21,8 +21,8 @@
       <h1 th:if="${nothingToBuy}" th:text="#{cart.nothing}">Alınacak bir şey kalmadı</h1>
       <p th:if="${priced}" th:text="#{cart.summary(${priced.lines().size()}, ${priced.chain().name()}, ${priceDate})}">5 ürün, CarrefourSA fiyatlarıyla. Fiyatlar 15.10.2026 tarihli.</p>
       <p class="stores" th:if="${shares != null and shares.size() > 1}"><svg class="icon" aria-hidden="true"><use href="/icons.svg#storefront"/></svg><th:block th:text="#{store.label}">Mağazalar:</th:block> <th:block th:each="s, st : ${shares}"><b th:text="#{store.share(${s.chain().name()}, ${s.items()})}">CarrefourSA: 7 ürün</b><th:block th:unless="${st.last}"> · </th:block></th:block></p>
-      <p class="warn" th:if="${priced != null and !priced.missing().isEmpty()}" th:text="#{cart.missing(${#strings.listJoin(priced.missingNames(), ', ')})}">Mağazada yok: Taze soğan. Toplama girmedi.</p>
-      <p class="warn" th:if="${notInStore}" th:text="#{cart.missingAll(${#strings.listJoin(notInStore.missingNames(), ', ')})}">Mağazada yok: Taze soğan.</p>
+      <p class="warn" th:if="${priced != null and !priced.missing().isEmpty()}" th:text="#{cart.missing(${#strings.listJoin(priced.missingNames(), ', ')})}">Hiçbir markette fiyatı yok: Safran. Pazardan ya da manavdan al; toplama girmedi.</p>
+      <p class="warn" th:if="${notInStore}" th:text="#{cart.missingAll(${#strings.listJoin(notInStore.missingNames(), ', ')})}">Hiçbir markette fiyatı yok: Safran.</p>
       <p class="muted" th:if="${nothingToBuy}" th:text="#{cart.allHome}">Tüm malzemeleri "evde var" olarak işaretledin.</p>
     </header>
 

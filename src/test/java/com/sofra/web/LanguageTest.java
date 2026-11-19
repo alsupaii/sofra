@@ -48,8 +48,9 @@ class LanguageTest extends IntegrationTest {
     }
 
     /**
-     * Ekranda görünen Türkçe harfler. Görünmeyen HTML yorumu, mağazanın ürün adları (mağaza verisi, çevrilmez)
-     * ve dil seçicideki "Türkçe" düğmesi (dilin kendi adı) sayılmaz.
+     * Ekranda görünen Türkçe harfler. Görünmeyen HTML yorumu, mağazanın ürün adları (mağaza verisi, çevrilmez),
+     * zincirlerin adları (özel ad: "Tarım Kredi", "BİM", "ŞOK"; Konsey 10.11 satırda mağaza adı yazar) ve
+     * dil seçicideki "Türkçe" düğmesi (dilin kendi adı) sayılmaz.
      */
     private List<String> turkishLeft(String html) {
         // value="..." ekranda görünmez: teslimat saati sipariş kaydı için Türkçe gönderilir
@@ -60,6 +61,9 @@ class LanguageTest extends IntegrationTest {
             var p = new Product(rs.getLong(1), rs.getString(2), rs.getString(3), rs.getBoolean(4));
             names.add(p.title());
             names.add(p.displayTitle());
+        });
+        jdbc.query("SELECT name FROM store_chain", rs -> {
+            names.add(rs.getString(1));
         });
         names.sort(java.util.Comparator.comparingInt(String::length).reversed());
         for (String name : names) {
@@ -93,7 +97,7 @@ class LanguageTest extends IntegrationTest {
         assertThat(turkishLeft(page("/tanitim", EN))).isEmpty();
         assertThat(page("/tarifler?hedef=balik", SEEN, EN)).contains("Fish recipes", "Baked Salmon", "Tuna Pasta");
         assertThat(page("/tarif/kisir", SEEN, EN)).contains("Kisir Bulgur Salad", "Fine bulgur", "Parsley",
-                "Not in store", "Have it, remove", "Shopping list", "Method", "Add the paste and olive oil.");
+                "No price", "Have it, remove", "Shopping list", "Method", "Add the paste and olive oil.");
         // Türkçe hâlâ varsayılan
         assertThat(page("/tarif/kisir", SEEN)).contains("<html lang=\"tr\"", "Kısır", "İnce bulgur", "Yapılışı");
     }

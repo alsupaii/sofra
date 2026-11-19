@@ -29,7 +29,7 @@
       </div>
 
       <p class="stores" th:if="${shares != null and shares.size() > 1}"><svg class="icon" aria-hidden="true"><use href="/icons.svg#storefront"/></svg><th:block th:text="#{store.label}">Mağazalar:</th:block> <th:block th:each="s, st : ${shares}"><b th:text="#{store.share(${s.chain().name()}, ${s.items()})}">CarrefourSA: 7 ürün</b><th:block th:unless="${st.last}"> · </th:block></th:block></p>
-      <p class="warn" th:if="${priced != null and !priced.missing().isEmpty()}" th:text="#{recipe.missing(${#strings.listJoin(priced.missingNames(), ', ')})}">Mağazada yok: Taze soğan. Fiyata girmedi.</p>
+      <p class="warn" th:if="${priced != null and !priced.missing().isEmpty()}" th:text="#{recipe.missing(${#strings.listJoin(priced.missingNames(), ', ')})}">Hiçbir markette fiyatı yok: Safran. Pazardan ya da manavdan al; fiyata girmedi.</p>
       <p class="warn" th:if="${notInStore != null}" th:text="#{recipe.noneInStore}">Bu tarifin malzemeleri mağazada yok.</p>
 
       <section class="card">

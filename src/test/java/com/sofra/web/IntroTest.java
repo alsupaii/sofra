@@ -85,7 +85,7 @@ class IntroTest extends IntegrationTest {
         String html = mvc.perform(get("/tarif/protein-dolu-puding")).andExpect(status().isOk())
                 .andReturn().getResponse().getContentAsString();
         assertThat(html).contains("Carrefour Kakao 100 Gr", "Duru Chia Tohumu 80 Gr", "Yerli Muz, tartıyla 200 g",
-                "Tarifin aslı: yemek.com").doesNotContain("Mağazada yok");
+                "Tarifin aslı: yemek.com").doesNotContain("Fiyatı yok");
         assertThat(mvc.perform(get("/tarif/fit-nugget")).andReturn().getResponse().getContentAsString())
                 .contains("Yulaf Ezmesi", "köri");
     }

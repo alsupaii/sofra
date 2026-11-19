@@ -93,7 +93,7 @@ class SnapshotPriceSourceTest extends IntegrationTest {
     }
 
     @Test
-    void pricesComeOnlyFromTheConnectedStore() {
+    void ingredientsTheSelectedStoreSellsArePricedThere() {
         var result = (PricingResult.Priced) strategy.price(CartLines.merge(List.of(recipe("etsiz-kuru-fasulye"))));
         assertThat(result.chain().name()).isEqualTo("CarrefourSA");
         assertThat(result.lines()).allMatch(l -> l.offer().chain().code().equals("carrefour"));
@@ -102,18 +102,29 @@ class SnapshotPriceSourceTest extends IntegrationTest {
     }
 
     @Test
-    void meatTheStoreDoesNotSellIsMissingAndTheRestIsPriced() {
+    void meatTheStoreDoesNotSellIsBoughtFromTarimKrediAndNothingIsMissing() {
+        // Konsey 10.11, madde 2: seçili mağazada olmayan malzeme başka mağazadan fiyatlanır. Dana kuşbaşı yalnız
+        // Tarım Kredi'de var (V2: ürün 0I1A, 260,00 TL); eskiden "mağazada yok" listesine düşerdi.
         var result = (PricingResult.Priced) strategy.price(CartLines.merge(List.of(recipe("etli-kuru-fasulye"))));
-        assertThat(result.missingNames()).containsExactly("Dana kuşbaşı");
-        assertThat(result.lines()).hasSize(4);
+        assertThat(result.missingNames()).isEmpty();
+        assertThat(result.lines()).hasSize(5);
+        var meat = result.lines().stream().filter(l -> l.line().ingredient().name().equals("Dana kuşbaşı")).findFirst()
+                .orElseThrow();
+        assertThat(meat.offer().chain().code()).isEqualTo("tarim_kredi");
+        assertThat(meat.lineTotal()).isEqualTo(Money.ofKurus(26000));
+        assertThat(result.lines().stream().filter(l -> l != meat)).allMatch(l -> l.offer().chain().code().equals("carrefour"));
     }
 
     @Test
-    void ramenHasAPriceAndOnlySpringOnionIsMissing() {
- // "ramende fiyat yazmıyor". Taze soğan demetle satılır; fiyat endeksinde hiçbir zincirde yok.
+    void ramenSpringOnionIsBoughtFromHakmarAndNothingIsMissing() {
+        // Konsey 10.11, madde 2: Taze soğan CarrefourSA'da yok; yalnız Hakmar satıyor (V7: ürün 051R, 29,95 TL).
+        // Eski test "hiçbir zincirde yok" diyordu; V7 sonradan Hakmar fiyatını ekledi, yani eski varsayım bayattı.
         var result = (PricingResult.Priced) strategy.price(CartLines.merge(List.of(recipe("ramen"))));
-        assertThat(result.missingNames()).containsExactly("Taze soğan");
+        assertThat(result.missingNames()).isEmpty();
         assertThat(result.total().kurus()).isPositive();
+        var onion = result.lines().stream().filter(l -> l.line().ingredient().name().equals("Taze soğan")).findFirst()
+                .orElseThrow();
+        assertThat(onion.offer().chain().code()).isEqualTo("hakmar");
     }
 
     @Test
