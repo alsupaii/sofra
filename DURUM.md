@@ -1,5 +1,5 @@
 son_güncelleme: 2026-11-19
-nerede_kaldık: Sofra artık ders projesi değil, şahsi proje (19.11). İyileştirme döngüsü `loop/sofra` dalında 4 tur sürdü. Tamamlanan işler: "başka mağazadan al" kuralı (konsey 10.11) bitti, toplam ve fiş etiketleri çok mağazayı doğru söylüyor, masaüstü ile web aynı fiyat kuralını kullanıyor, GitHub Actions kuruldu (MySQL servisli). Testler: 167/167 yeşil, hem yerelde hem CI'da. Telefondaki canlı sürüm hâlâ V18; dalda V19 migration var (order_item.chain_id, yalnız ekleme).
-sıradaki_adım: Samet'ten karar al: `loop/sofra` dalını main'e birleştir ve telefona yükle (önce mysqldump yedeği al).
-blokaj: Kalan işler ürün kararı ister: (1) fiyat anlık görüntüsü 15-16.10 tarihli; yenilenirse bütün toplamlar ve testler değişir. (2) Temel malzemeler (tuz, su, yağ) tasarım gereği fiyatsız; fiyatlanacaksa kural değişir.
+nerede_kaldık: Sofra şahsi ve YALNIZ YEREL (telefon yok, internete açma yok; KVKK/BTK). 19.11'de `loop/sofra` main'e birleşti ve bilgisayarda canlıya geçti: 8090, şema V20, sürüm 0.2.0. Fiyatlar 19.11.2026 tarihli (V20, `tools/refresh_prices.py`, aynı ürünler). 170/170 test, CI yeşil. Yedek: `~/.sofra/yedek/sofra-20261119-233336.sql` (V15 hâli).
+sıradaki_adım: Hiçbir markette kalmayan 7 malzeme (somon, çipura, mezgit, karaciğer, susam yağı, soya filizi, közlenmiş biber) için bugün satılan gerçek ürünü eşle; tarifler yeniden tam fiyatlansın.
+blokaj: yok
 kararlar: [[beyin/Kararlar/Kararlar]] › `## iyileştirme-döngüsü hedefi` (2026-11-19)
