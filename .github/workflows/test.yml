@@ -62,3 +62,7 @@ jobs:
 
       - name: mvn clean package
         run: mvn -B clean package
+
+      # Fiyat aracı internet kullanmadan denetlenir (sahte arama). Göç kipi V20 satırlarını aynen üretmeli.
+      - name: Fiyat aracı denetimi
+        run: python3 tools/test_refresh_prices.py

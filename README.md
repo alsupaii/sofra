@@ -53,6 +53,17 @@ Gereksinimler: JDK 21, Maven 3.9+, MySQL 8.
 
 Flyway, ilk açılışta şemayı ve tohum verisini oluşturur.
 
+## Fiyatları yenileme
+
+Sürüm çıkarmadan bugünkü fiyatı veritabanına yazar (Windows, PowerShell):
+
+```
+scripts\fiyat-yenile.ps1                         # canlı: sofra
+scripts\fiyat-yenile.ps1 -Veritabani sofra_test  # prova
+```
+
+Betik önce yedek alır (`~/.sofra/yedek`). Ürünlerin %60'ından azı bulunursa durur ve hiçbir şey yazmaz. Bugün satılmayan ürünün eski fiyatı silinir. Araç denetimi: `python tools/test_refresh_prices.py`.
+
 ## Test
 
 Testler yalnızca ayrı bir test veritabanında çalışır (`sofra_test`). Geliştirme veritabanına dokunmazlar.
@@ -64,7 +75,7 @@ mvn test
 ## Durum ve sınırlar
 
 - Tamamlanan: tarif listesi, kişi sayısı ölçeklemesi, zincir fiyatları, sepet, Türkçe/İngilizce arayüz, tema.
-- Sınırlı: fiyatlar tarihli anlık görüntüdür, canlı değildir.
+- Sınırlı: fiyatlar tarihli anlık görüntüdür, canlı değildir. `scripts\fiyat-yenile.ps1` ile yenilenir.
 - Kapsam dışı: ödeme alma ve kargo.
 - Lisansı belirsiz fotoğraflar yayında gösterilmez; bu tarifler çizim görseliyle sunulur.
 

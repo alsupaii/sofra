@@ -39,8 +39,9 @@ Samet'in bulduğu her hata buraya yazılır. Düzeltme zamanını Samet seçer.
 - Toplama betiği konserve, hazır yemek, margarin, çikolata yumurta, kırık pirinç gibi yanlış eşleşmeleri dışlıyor (15.10 ve 16.10'da bulundu). Yeni malzeme eklenince başlıklar elle kontrol edilmeli.
 - Adet ağırlıkları (soğan, domates...) varsayım: `docs/olculer.md`.
 - Fotoğraflar Wikimedia'dan kırpılıp daireye çekildi. Yalnız etsiz fasulye gerçek tepeden çekim. Etli fasulyede perspektif düzeltildi; alttaki taneler hâlâ biraz büyük. Commons'ta tepeden çekilmiş etli kuru fasulye bulunmadı (16.10). Daha iyisi bulunacak ya da Samet çekecek.
-- `scripts/canliya-gec.ps1` hâlâ eski jar adını (0.1.0) arıyor. Uygulama yerelde kaldığı için dokunulmadı; kullanılacaksa önce düzeltilir ve yeniden izin istenir.
-- Tünel adresi her yeniden başlatmada değişir. Bilgisayar uyursa site kapanır.
+- ~~`scripts/canliya-gec.ps1` hâlâ eski jar adını (0.1.0) arıyor~~ → 19.11: jar adını kendisi bulur; tünel yalnız `-Tunel` ile açılır. Sofra yalnız yerelde çalışır (19.11 kararı).
+- ~~Fiyat yenilemek yeni göç, test düzeltmesi ve sürüm ister~~ → 20.11: `scripts/fiyat-yenile.ps1` yalnız veritabanına yazar; sürüm gerekmez. Göçteki tohum fiyatı testler için kalır.
+- Karaciğer (dana), susam yağı ve soya filizi 20.11'de 5 km içinde hiçbir markette yok. Ciğer sote fiyatlanamaz. Piliç ciğeri bağlanmadı: tarif dana ciğeri ister.
 
 ## Fikirler
 
