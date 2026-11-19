@@ -11,8 +11,9 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.test.web.servlet.MockMvc;
 
 /**
- * 19.11.2026 fiyat yenilemesinde somon hiçbir markette kalmadı. Fırında somonun kartı yalnız sarımsağın fiyatını
- * (2,20 ₺) gösteriyordu; kart eksik malzemeyi söylemiyordu. Kart artık fiyatsız malzeme sayısını yazar.
+ * 19.11.2026 fiyat yenilemesinde bazı malzemeler hiçbir markette kalmadı. Fırında somonun kartı yalnız sarımsağın
+ * fiyatını (2,20 ₺) gösteriyordu; kart eksik malzemeyi söylemiyordu. Kart artık fiyatsız malzeme sayısını yazar.
+ * V21 (20.11) somonu yeniden fiyatladı; örnek tarif ramen (susam yağı ve soya filizi hâlâ hiçbir markette yok).
  */
 class UnpricedOnCardTest extends IntegrationTest {
 
@@ -36,19 +37,20 @@ class UnpricedOnCardTest extends IntegrationTest {
     @Test
     void listCardSaysHowManyItemsAreUnpriced() throws Exception {
         String html = page("/tarifler", "tr");
-        assertThat(card(html, "firinda-somon")).contains("1 malzeme fiyatsız, toplama girmedi");
+        assertThat(card(html, "ramen")).contains("2 malzeme fiyatsız, toplama girmedi");
         assertThat(card(html, "hamsi-tava")).doesNotContain("fiyatsız");
+        assertThat(card(html, "firinda-somon")).doesNotContain("fiyatsız");
     }
 
     @Test
     void exploreCardSaysHowManyItemsAreUnpriced() throws Exception {
         String html = page("/", "tr");
-        assertThat(card(html, "firinda-somon")).contains("1 malzeme fiyatsız, toplama girmedi");
+        assertThat(card(html, "ramen")).contains("2 malzeme fiyatsız, toplama girmedi");
         assertThat(card(html, "hamsi-tava")).doesNotContain("fiyatsız");
     }
 
     @Test
     void englishCardSaysItToo() throws Exception {
-        assertThat(card(page("/tarifler", "en"), "firinda-somon")).contains("1 unpriced, not in total");
+        assertThat(card(page("/tarifler", "en"), "ramen")).contains("2 unpriced, not in total");
     }
 }

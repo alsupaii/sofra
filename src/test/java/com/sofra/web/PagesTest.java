@@ -244,7 +244,7 @@ class PagesTest extends IntegrationTest {
         mvc.perform(get("/health")).andExpect(status().isOk())
                 .andExpect(jsonPath("$.status", is("UP")))
                 .andExpect(jsonPath("$.recipes", is(58)))
-                .andExpect(jsonPath("$.prices", is(291)))
+                .andExpect(jsonPath("$.prices", is(295)))
                 .andExpect(jsonPath("$.priceDate", is("19.11.2026")));
     }
 

@@ -10,3 +10,4 @@ src/test/resources/application-test.yml
 *.env
 # lisansı belirsiz kişisel fotoğraflar
 gelen-foto/
+__pycache__/

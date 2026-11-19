@@ -1,6 +1,6 @@
 """Fiyat yenileme: veritabanındaki AYNI ürünlerin bugünkü fiyatını çeker (store_chain zincirlerinin hepsinde). Ürün, tarif ve eşleme değişmez.
 Kullanım: python tools/refresh_prices.py <çıktı.json> <çıktı.sql>
-Kaynak ürün listesi: V8, V11, V12 göçlerindeki price_snapshot satırları (sonrasında fiyat değiştiren göç yok).
+Kaynak ürün listesi: V8, V11, V12 ve V21 göçlerindeki price_snapshot satırları. Yeni ürün bağlayan göç eklenirse FILES'a ekle.
 Kibar: saniyede 1 istek, ürün başına tek arama (ürün adıyla).
 Ürün o zincirde artık 5 km içinde satılmıyorsa satırı yazılmaz: eski fiyat yeni tarihle görünmesin.
 """
@@ -16,7 +16,8 @@ sys.path.insert(0, str(Path(__file__).parent))
 from harvest_prices import HEADERS, LAT, LON, DIST, SOURCE  # noqa: E402
 
 MIG = Path(__file__).parent.parent / "src/main/resources/db/migration"
-FILES = ["V8__tohum_2026_10_16_3.sql", "V11__sporcu_ve_etiket.sql", "V12__kategoriler.sql"]
+FILES = ["V8__tohum_2026_10_16_3.sql", "V11__sporcu_ve_etiket.sql", "V12__kategoriler.sql",
+         "V21__satilan_urune_esleme.sql"]
 PAIR = re.compile(r"INSERT INTO price_snapshot .*?WHERE p\.external_id = '([^']+)' AND c\.code = '([a-z0-9_]+)'")
 # store_chain tablosundaki zincirler. Aynı ürün artık başka zincirde satılıyorsa o fiyat da alınır (gerçek veri).
 CHAINS = {"a101", "bim", "carrefour", "hakmar", "migros", "sok", "tarim_kredi"}

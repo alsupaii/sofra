@@ -96,11 +96,12 @@ class CategoryTest extends IntegrationTest {
         assertThat(recipes.findBySlug("arnavut-cigeri").orElseThrow().lines()).hasSize(11);
         assertThat(recipes.findBySlug("imam-bayildi").orElseThrow().lines()).hasSize(11);
         assertThat(recipes.findBySlug("kisir").orElseThrow().lines()).hasSize(11);
-        // 19.11.2026 yenilemesinden (V20) beri bu malzemelerin hiçbir markette fiyatı yok: bilinen eksik küme.
+        // Bu malzemelerin hiçbir markette fiyatı yok: bilinen eksik küme. V21 (20.11.2026) somon, çipura, mezgit ve
+        // közlenmiş biberi bugün satılan ürüne bağladı; onlar artık kümede değil.
         // Fiyatlanan her tarifte eksik malzeme bu kümenin dışına çıkamaz. Fiyatı olmayan bir malzeme tarif fiyatını
         // bozmaz; yalnız bütün alışveriş malzemeleri bu kümedeyse tarif hiç fiyatlanamaz (ciger-sote: yalnız Karaciğer).
-        var noPriceAnywhere = java.util.Set.of("Susam yağı", "Soya filizi", "Karaciğer", "Somon", "Çipura", "Mezgit",
-                "Közlenmiş biber", "Maydanoz", "Dereotu", "Taze nane");
+        var noPriceAnywhere = java.util.Set.of("Susam yağı", "Soya filizi", "Karaciğer", "Maydanoz", "Dereotu",
+                "Taze nane");
         for (Recipe r : recipes.findAll()) {
             assertThat(r.lines()).as(r.slug()).isNotEmpty();
             var result = strategy.price(r.lines());
@@ -117,7 +118,8 @@ class CategoryTest extends IntegrationTest {
     @Test
     void herbsNoStoreSellsShowNoPrice() throws Exception {
         assertThat(page("/tarif/kisir")).contains("Fiyatı yok", "Maydanoz", "Taze nane", "Carrefour Köftelik Bulgur 1 Kg");
-        // 19.11.2026: Somon artık hiçbir markette fiyatlı değil (Leroy Somon satırı "Fiyatı yok"); fiyatlı örnek hamsi.
         assertThat(page("/tarif/hamsi-tava")).contains("Balık Dünyası Dondurulmuş Hamsi 500 Gr").doesNotContain("Fiyatı yok");
+        // V21 (20.11.2026): somon bugün satılan CarrefourSA ürününe bağlandı; tarif yeniden tam fiyatlı.
+        assertThat(page("/tarif/firinda-somon")).contains("Somon Dilim Hazır, tartıyla 400 g").doesNotContain("Fiyatı yok");
     }
 }
