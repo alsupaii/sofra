@@ -4,8 +4,8 @@ import com.sofra.domain.StoreChain;
 import com.sofra.pricing.AbstractPricingStrategy;
 import com.sofra.pricing.CheapestPerItemStrategy;
 import com.sofra.pricing.PriceSource;
-import com.sofra.pricing.SingleStoreStrategy;
 import com.sofra.pricing.SnapshotPriceSource;
+import com.sofra.pricing.StoreWithFallbackStrategy;
 import com.sofra.recipe.RecipeRepository;
 import java.sql.SQLException;
 import java.util.ArrayList;
@@ -37,10 +37,7 @@ public final class SofraMasaustu {
         List<StoreChain> stores = jdbc.query("SELECT id, code, name FROM store_chain ORDER BY id",
                 (rs, i) -> new StoreChain(rs.getLong("id"), rs.getString("code"), rs.getString("name")));
 
-        // Çok biçimlilik: listede iki farklı alt sınıf yan yana durur, pencere hepsine aynı tipten (üst sınıf) bakar.
-        List<AbstractPricingStrategy> strategies = new ArrayList<>();
-        stores.forEach(s -> strategies.add(new SingleStoreStrategy(prices, s)));
-        strategies.add(new CheapestPerItemStrategy(prices));
+        List<AbstractPricingStrategy> strategies = strategies(prices, stores);
 
         SwingUtilities.invokeLater(() -> {
             try {
@@ -51,6 +48,18 @@ public final class SofraMasaustu {
             }
             new SofraPencere(recipes.findAll(), strategies).setVisible(true);
         });
+    }
+
+    /**
+     * Çok biçimlilik: listede iki farklı alt sınıf yan yana durur, pencere hepsine aynı tipten (üst sınıf) bakar.
+     * Mağaza seçenekleri web sitesindeki kuralla aynıdır (StoreWithFallbackStrategy): seçili mağazada olmayan malzeme
+     * başka mağazadan alınır. Aynı sepet web ve masaüstünde aynı toplamı verir.
+     */
+    static List<AbstractPricingStrategy> strategies(PriceSource prices, List<StoreChain> stores) {
+        List<AbstractPricingStrategy> strategies = new ArrayList<>();
+        stores.forEach(s -> strategies.add(new StoreWithFallbackStrategy(prices, s)));
+        strategies.add(new CheapestPerItemStrategy(prices));
+        return strategies;
     }
 
     private static String env(String name, String fallback) {

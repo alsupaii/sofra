@@ -44,8 +44,10 @@ public class ExploreController {
             return "redirect:/tanitim";
         }
         List<Card> all = cards(servings, Lang.of(locale));
+        List<Card> shown = all.stream().filter(c -> c.recipe().hasPhoto()).toList();
         model.addAttribute("total", all.size());
-        model.addAttribute("cards", all.stream().filter(c -> c.recipe().hasPhoto()).toList());
+        model.addAttribute("cards", shown);
+        addStoreLabel(model, shown);
         return "index";
     }
 
@@ -61,7 +63,22 @@ public class ExploreController {
         List<Card> shown = chosen.map(g -> all.stream().filter(c -> c.tags().contains(g)).toList()).orElse(all);
         model.addAttribute("cards", shown);
         model.addAttribute("total", shown.size());
+        addStoreLabel(model, shown);
         return "tarifler";
+    }
+
+    /**
+     * Girişteki "Fiyatlar ..." cümlesi için mağaza adı. Gösterilen tarifler birden çok mağazadan fiyat alıyorsa
+     * "CarrefourSA + Tarım Kredi" yazılır ve {@code storeMulti} true olur; tek mağazada seçili mağazanın adı kalır.
+     */
+    private void addStoreLabel(Model model, List<Card> shown) {
+        Set<String> names = new java.util.TreeSet<>();
+        shown.stream().filter(c -> c.priced() != null).forEach(c -> c.priced().lines()
+                .forEach(l -> names.add(l.offer().chain().name())));
+        String selected = strategy.store().name();
+        boolean multi = names.size() > 1;
+        model.addAttribute("storeMulti", multi);
+        model.addAttribute("storeLabel", multi ? PricingResult.Priced.joinStoreNames(selected, names) : selected);
     }
 
     /** Kişi sayısı: giriş yapan kullanıcının varsayılanı, yoksa tanıtımda seçilen, yoksa tarifin kendi kişi sayısı. */

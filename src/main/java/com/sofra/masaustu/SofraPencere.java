@@ -5,6 +5,7 @@ import com.sofra.domain.RecipeLine;
 import com.sofra.domain.SofraException;
 import com.sofra.pricing.AbstractPricingStrategy;
 import com.sofra.pricing.PricedLine;
+import com.sofra.pricing.PricingConfig;
 import com.sofra.pricing.PricingResult;
 import java.awt.BorderLayout;
 import java.awt.Color;
@@ -80,7 +81,7 @@ final class SofraPencere extends JFrame {
         super("Sofra · Market Otomasyonu (Java Swing)");
         this.allRecipes = List.copyOf(recipes);
         strategyBox = new JComboBox<>(strategies.toArray(AbstractPricingStrategy[]::new));
-        strategies.stream().filter(s -> s.store().code().equals("carrefour")).findFirst()
+        strategies.stream().filter(s -> s.store().code().equals(PricingConfig.DEFAULT_STORE_CODE)).findFirst()
                 .ifPresent(strategyBox::setSelectedItem);
 
         JSplitPane split = new JSplitPane(JSplitPane.HORIZONTAL_SPLIT, leftPanel(), rightPanel());

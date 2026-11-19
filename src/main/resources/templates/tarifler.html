@@ -8,7 +8,7 @@
   <header class="list__head">
     <p class="eyebrow" th:text="#{list.eyebrow}">Tarif defteri</p>
     <h1 th:text="${chosen != null} ? #{list.titleOf(${chosen.label(lang)})} : #{list.all}">Tüm tarifler</h1>
-    <p class="lede" th:utext="#{list.lede(${total}, ${storeName})}">16 tarif. Fiyatlar CarrefourSA mağazasından.</p>
+    <p class="lede" th:utext="${storeMulti} ? #{list.ledeStores(${total}, ${storeLabel})} : #{list.lede(${total}, ${storeLabel})}">16 tarif. Fiyatlar CarrefourSA mağazasından.</p>
     <nav class="filters" th:aria-label="#{list.filter}">
       <a class="filter" th:href="@{/tarifler}" th:attr="aria-current=${chosen == null} ? 'true' : null" th:text="#{list.everything}">Tümü</a>
       <a class="filter" th:each="g : ${goals}" th:href="@{/tarifler(hedef=${g.code()})}" th:attr="aria-current=${chosen == g} ? 'true' : null" th:text="${g.label(lang)}">Sporcu</a>

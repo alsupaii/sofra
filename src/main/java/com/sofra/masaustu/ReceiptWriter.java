@@ -20,13 +20,21 @@ public final class ReceiptWriter {
     private ReceiptWriter() {
     }
 
+    /** Satırlar birden çok mağazadan geliyorsa "2 market (A + B)"; tek mağazada strateji adı olduğu gibi. */
+    static String storeHeader(PricingResult result, AbstractPricingStrategy strategy) {
+        if (result instanceof PricingResult.Priced p && p.storeCount() > 1) {
+            return p.storeCount() + " market (" + p.storeLabel() + ")";
+        }
+        return strategy.displayName();
+    }
+
     /** Dosya yazılamazsa (disk dolu, izin yok...) IOException yakalanır, ReceiptSaveException olarak iletilir. */
     public static void write(Path file, ShoppingCart cart, AbstractPricingStrategy strategy) {
         PricingResult result = strategy.price(cart.lines());
         try (BufferedWriter out = Files.newBufferedWriter(file, StandardCharsets.UTF_8)) {
             out.write("SOFRA · ALIŞVERİŞ FİŞİ\n");
             out.write("Tarih: " + LocalDateTime.now().format(WHEN) + "\n");
-            out.write("Mağaza: " + strategy.displayName() + "\n\n");
+            out.write("Mağaza: " + storeHeader(result, strategy) + "\n\n");
             out.write("Tarifler:\n");
             for (CartItem item : cart.getItems()) {
                 out.write("  - " + item + "\n");

@@ -25,6 +25,21 @@ public sealed interface PricingResult {
         public String singleStoreName() {
             return storeCount() == 1 ? lines.get(0).offer().chain().name() : chain.name();
         }
+
+        /** Toplamın geldiği mağazalar "A + B" olarak: seçili mağaza önce, gerisi ada göre. Tek mağazada tek ad. */
+        public String storeLabel() {
+            return joinStoreNames(chain.name(), lines.stream().map(l -> l.offer().chain().name()).toList());
+        }
+
+        /** Mağaza adlarını tekrarsız "A + B" yapar: {@code primary} listede varsa önce gelir, gerisi ada göre sıralanır. */
+        public static String joinStoreNames(String primary, java.util.Collection<String> names) {
+            java.util.List<String> rest = new java.util.ArrayList<>(new java.util.TreeSet<>(names));
+            boolean hasPrimary = rest.remove(primary);
+            if (hasPrimary) {
+                rest.add(0, primary);
+            }
+            return String.join(" + ", rest);
+        }
     }
 
     /** Alınacak malzemelerin hiçbiri mağazada yok. */
