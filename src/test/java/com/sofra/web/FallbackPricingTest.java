@@ -102,11 +102,11 @@ class FallbackPricingTest extends IntegrationTest {
 
         String cart = cartPage(session);
         assertThat(cart).contains("Hiçbir markette fiyatı yok: Safran. Pazardan ya da manavdan al; toplama girmedi.",
-                "Hiçbir markette fiyatı yok (pazar, manav).", "Fiyatı yok", "556,98 ₺");
+                "Hiçbir markette fiyatı yok (pazar, manav).", "Fiyatı yok", "575,39 ₺");
         assertThat(cart).doesNotContain("Mağazada yok", "Dana kuşbaşı, Safran");
 
         assertThat(recipePage()).contains(
-                "Hiçbir markette fiyatı yok: Safran. Pazardan ya da manavdan al; fiyata girmedi.", "556,98 ₺");
+                "Hiçbir markette fiyatı yok: Safran. Pazardan ya da manavdan al; fiyata girmedi.", "575,39 ₺");
     }
 
     // (c) toplam
@@ -122,16 +122,17 @@ class FallbackPricingTest extends IntegrationTest {
         assertThat(priced.total()).isEqualTo(linesSum).isEqualTo(sharesSum);
         assertThat(priced.lines()).extracting(l -> l.offer().chain().code()).contains("carrefour", "tarim_kredi");
         assertThat(StoreShare.of(priced)).hasSize(2);
-        // 556,98 TL (etli, bkz. yukarı) + 289,73 TL (etsiz) - ortak malzemelerin tek kez alınmasıyla düşen 189,86 TL
-        assertThat(priced.total()).isEqualTo(Money.ofKurus(65685));
+        // 575,39 TL (etli, bkz. yukarı) + 298,09 TL (etsiz) - ortak malzemelerin tek kez alınmasıyla düşen 194,86 TL
+        // = 678,62 TL (CarrefourSA 418,62 + Tarım Kredi 260,00)
+        assertThat(priced.total()).isEqualTo(Money.ofKurus(67862));
     }
 
     @Test
     void cartPageShowsTheStoreSharesThatAddUpToTheTotal() throws Exception {
         String html = cartPage(cartWith("etli-kuru-fasulye"));
-        // 296,98 TL CarrefourSA + 260,00 TL Tarım Kredi = 556,98 TL
-        assertThat(html).contains("Mağazalar:", "CarrefourSA: 4 ürün", "Tarım Kredi: 1 ürün", "556,98 ₺");
-        assertThat(29698L + 26000L).isEqualTo(55698L);
+        // 315,39 TL CarrefourSA + 260,00 TL Tarım Kredi = 575,39 TL
+        assertThat(html).contains("Mağazalar:", "CarrefourSA: 4 ürün", "Tarım Kredi: 1 ürün", "575,39 ₺");
+        assertThat(31539L + 26000L).isEqualTo(57539L);
     }
 
     // (d) İngilizce

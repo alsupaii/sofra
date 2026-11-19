@@ -71,7 +71,7 @@ class StoreLabelTest extends IntegrationTest {
     @Test
     void multiStoreRecipeDoesNotAttributeTheTotalToCarrefourSaOnly() throws Exception {
         String html = recipe("etli-kuru-fasulye", TR);
-        assertThat(html).contains("556,98 ₺", "2 market, 6 kişilik", "2 market, tahmini",
+        assertThat(html).contains("575,39 ₺", "2 market, 6 kişilik", "2 market, tahmini",
                 "CarrefourSA: 4 ürün", "Tarım Kredi: 1 ürün");
         assertThat(html).doesNotContain("CarrefourSA, 6 kişilik", "CarrefourSA, tahmini");
     }
@@ -113,7 +113,7 @@ class StoreLabelTest extends IntegrationTest {
     @Test
     void cartBarAndNoteForMultiStoreCartDoNotNameOnlyCarrefourSa() throws Exception {
         String html = cart("etli-kuru-fasulye", TR);
-        assertThat(html).contains("556,98 ₺", "2 market, tahmini", "Fiyatlar marketfiyati.org.tr kaydından");
+        assertThat(html).contains("575,39 ₺", "2 market, tahmini", "Fiyatlar marketfiyati.org.tr kaydından");
         assertThat(html).doesNotContain("CarrefourSA, tahmini", "Fiyatlar CarrefourSA için");
         String en = cart("etli-kuru-fasulye", EN);
         assertThat(en).contains("2 stores, estimate", "Prices come from marketfiyati.org.tr");
@@ -153,7 +153,7 @@ class StoreLabelTest extends IntegrationTest {
         assertThat(pay).doesNotContain("CarrefourSA, demo sipariş");
 
         String order = placeOrder(session, TR);
-        assertThat(order).contains("556,98 ₺", "CarrefourSA + Tarım Kredi");
+        assertThat(order).contains("575,39 ₺", "CarrefourSA + Tarım Kredi");
         assertThat(body(get("/hesap").session(session).cookie(TR))).contains("CarrefourSA + Tarım Kredi, ");
     }
 

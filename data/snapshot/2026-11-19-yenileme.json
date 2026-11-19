@@ -1,0 +1,2340 @@
+{
+ "fetched_at": "2026-11-19T23:20:07",
+ "source": "https://api.marketfiyati.org.tr/api/v2/search",
+ "location": {
+  "lat": 41.0165,
+  "lon": 29.1245,
+  "distance_km": 5
+ },
+ "old_pairs": 265,
+ "refreshed": [
+  {
+   "external_id": "0009",
+   "chain": "a101",
+   "depot": "Doğanevler Ümraniye Istanbul",
+   "price": 79.5,
+   "unit_price": "79,50 ₺/Kg",
+   "index_time": "19.11.2026 11:29"
+  },
+  {
+   "external_id": "0009",
+   "chain": "bim",
+   "depot": "Selimiye  Üsküdar",
+   "price": 69.0,
+   "unit_price": "69,00 ₺/Kg",
+   "index_time": "19.11.2026 11:29"
+  },
+  {
+   "external_id": "0009",
+   "chain": "migros",
+   "depot": "Mjet Kadıköy Rasımpaşa Istanbu",
+   "price": 79.9,
+   "unit_price": "79,90 ₺/Kg",
+   "index_time": "19.11.2026 11:29"
+  },
+  {
+   "external_id": "0009",
+   "chain": "tarim_kredi",
+   "depot": "Istanbul Kadıköy Market",
+   "price": 69.9,
+   "unit_price": "69,90 ₺/Kg",
+   "index_time": "19.11.2026 11:29"
+  },
+  {
+   "external_id": "003P",
+   "chain": "hakmar",
+   "depot": "Valide  Üsküdar",
+   "price": 89.5,
+   "unit_price": "89,50 ₺/Kg",
+   "index_time": "19.11.2026 11:29"
+  },
+  {
+   "external_id": "009U",
+   "chain": "carrefour",
+   "depot": "Istanbul Moda Caddesı Mını",
+   "price": 80.0,
+   "unit_price": "160,00 ₺/Kg",
+   "index_time": "19.11.2026 11:30"
+  },
+  {
+   "external_id": "009U",
+   "chain": "migros",
+   "depot": "Kadıköy Çarşı M Migros",
+   "price": 103.57,
+   "unit_price": "207,14 ₺/Kg",
+   "index_time": "19.11.2026 11:30"
+  },
+  {
+   "external_id": "00P7",
+   "chain": "tarim_kredi",
+   "depot": "Istanbul Kadıköy Market",
+   "price": 74.9,
+   "unit_price": "90,24 ₺/Kg",
+   "index_time": "19.11.2026 11:29"
+  },
+  {
+   "external_id": "00RM",
+   "chain": "hakmar",
+   "depot": "Valide  Üsküdar",
+   "price": 57.5,
+   "unit_price": "57,50 ₺/Kg",
+   "index_time": "19.11.2026 11:29"
+  },
+  {
+   "external_id": "0149",
+   "chain": "a101",
+   "depot": "Şahap Gürler Kadıköy Istanbul",
+   "price": 49.5,
+   "unit_price": "247,50 ₺/Kg",
+   "index_time": "19.11.2026 11:27"
+  },
+  {
+   "external_id": "01N9",
+   "chain": "bim",
+   "depot": "Selimiye  Üsküdar",
+   "price": 209.0,
+   "unit_price": "418,00 ₺/Kg",
+   "index_time": "19.11.2026 11:28"
+  },
+  {
+   "external_id": "01QX",
+   "chain": "bim",
+   "depot": "Selimiye  Üsküdar",
+   "price": 59.0,
+   "unit_price": "59,00 ₺/Kg",
+   "index_time": "19.11.2026 11:31"
+  },
+  {
+   "external_id": "01R0",
+   "chain": "bim",
+   "depot": "Selimiye  Üsküdar",
+   "price": 53.0,
+   "unit_price": "155,88 ₺/Kg",
+   "index_time": "19.11.2026 11:31"
+  },
+  {
+   "external_id": "01RG",
+   "chain": "bim",
+   "depot": "Selimiye  Üsküdar",
+   "price": 350.0,
+   "unit_price": "875,00 ₺/Kg",
+   "index_time": "19.11.2026 11:28"
+  },
+  {
+   "external_id": "01T4",
+   "chain": "a101",
+   "depot": "Adem Yavuz Ümraniye Istanbul",
+   "price": 28.9,
+   "unit_price": "82,57 ₺/Kg",
+   "index_time": "19.11.2026 11:27"
+  },
+  {
+   "external_id": "01W3",
+   "chain": "bim",
+   "depot": "Selimiye  Üsküdar",
+   "price": 209.0,
+   "unit_price": "836,00 ₺/Kg",
+   "index_time": "19.11.2026 11:28"
+  },
+  {
+   "external_id": "02FV",
+   "chain": "tarim_kredi",
+   "depot": "Istanbul Kadıköy Market",
+   "price": 56.0,
+   "unit_price": "280,00 ₺/Lt",
+   "index_time": "19.11.2026 11:29"
+  },
+  {
+   "external_id": "02HU",
+   "chain": "tarim_kredi",
+   "depot": "Istanbul Kadıköy Market",
+   "price": 68.5,
+   "unit_price": "34,25 ₺/Kg",
+   "index_time": "19.11.2026 11:29"
+  },
+  {
+   "external_id": "02IM",
+   "chain": "hakmar",
+   "depot": "Valide  Üsküdar",
+   "price": 44.5,
+   "unit_price": "89,00 ₺/Kg",
+   "index_time": "19.11.2026 11:29"
+  },
+  {
+   "external_id": "02PB",
+   "chain": "hakmar",
+   "depot": "Valide  Üsküdar",
+   "price": 169.0,
+   "unit_price": "676,00 ₺/Kg",
+   "index_time": "19.11.2026 11:29"
+  },
+  {
+   "external_id": "02VH",
+   "chain": "bim",
+   "depot": "Selimiye  Üsküdar",
+   "price": 67.5,
+   "unit_price": "33,75 ₺/Kg",
+   "index_time": "19.11.2026 11:28"
+  },
+  {
+   "external_id": "02YV",
+   "chain": "hakmar",
+   "depot": "Valide  Üsküdar",
+   "price": 67.5,
+   "unit_price": "81,33 ₺/Kg",
+   "index_time": "19.11.2026 11:29"
+  },
+  {
+   "external_id": "0343",
+   "chain": "carrefour",
+   "depot": "Istanbul Acıbadem Hıper",
+   "price": 49.95,
+   "unit_price": "49,95 ₺/Kg",
+   "index_time": "19.11.2026 11:31"
+  },
+  {
+   "external_id": "034U",
+   "chain": "bim",
+   "depot": "Selimiye  Üsküdar",
+   "price": 79.0,
+   "unit_price": "79,00 ₺/Kg",
+   "index_time": "19.11.2026 11:31"
+  },
+  {
+   "external_id": "035D",
+   "chain": "sok",
+   "depot": "Rıhtım Cdkadıköy",
+   "price": 163.0,
+   "unit_price": "652,00 ₺/Kg",
+   "index_time": "19.11.2026 11:24"
+  },
+  {
+   "external_id": "035J",
+   "chain": "a101",
+   "depot": "Şahap Gürler Kadıköy Istanbul",
+   "price": 67.5,
+   "unit_price": "81,33 ₺/Kg",
+   "index_time": "19.11.2026 11:26"
+  },
+  {
+   "external_id": "03U5",
+   "chain": "tarim_kredi",
+   "depot": "Istanbul Kadıköy Market",
+   "price": 19.75,
+   "unit_price": "39,50 ₺/Kg",
+   "index_time": "19.11.2026 11:29"
+  },
+  {
+   "external_id": "03W7",
+   "chain": "hakmar",
+   "depot": "Valide  Üsküdar",
+   "price": 49.5,
+   "unit_price": "49,50 ₺/Kg",
+   "index_time": "19.11.2026 11:29"
+  },
+  {
+   "external_id": "03XV",
+   "chain": "bim",
+   "depot": "Selimiye  Üsküdar",
+   "price": 52.5,
+   "unit_price": "52,50 ₺/Kg",
+   "index_time": "19.11.2026 11:31"
+  },
+  {
+   "external_id": "049D",
+   "chain": "carrefour",
+   "depot": "Istanbul Acıbadem Hıper",
+   "price": 38.95,
+   "unit_price": "38,95 ₺/Kg",
+   "index_time": "19.11.2026 11:31"
+  },
+  {
+   "external_id": "04HR",
+   "chain": "bim",
+   "depot": "Selimiye  Üsküdar",
+   "price": 175.0,
+   "unit_price": "175,00 ₺/Kg",
+   "index_time": "19.11.2026 11:31"
+  },
+  {
+   "external_id": "04QA",
+   "chain": "carrefour",
+   "depot": "Istanbul Acıbadem Hıper",
+   "price": 299.0,
+   "unit_price": "598,00 ₺/Kg",
+   "index_time": "19.11.2026 11:30"
+  },
+  {
+   "external_id": "04ZW",
+   "chain": "bim",
+   "depot": "Selimiye  Üsküdar",
+   "price": 89.5,
+   "unit_price": "137,69 ₺/Kg",
+   "index_time": "19.11.2026 11:28"
+  },
+  {
+   "external_id": "051O",
+   "chain": "carrefour",
+   "depot": "Istanbul Acıbadem Hıper",
+   "price": 279.95,
+   "unit_price": "279,95 ₺/Kg",
+   "index_time": "19.11.2026 11:30"
+  },
+  {
+   "external_id": "051R",
+   "chain": "hakmar",
+   "depot": "Valide  Üsküdar",
+   "price": 29.95,
+   "unit_price": "29,95 ₺/Adet",
+   "index_time": "19.11.2026 11:29"
+  },
+  {
+   "external_id": "052U",
+   "chain": "bim",
+   "depot": "Selimiye  Üsküdar",
+   "price": 44.5,
+   "unit_price": "44,50 ₺/Kg",
+   "index_time": "19.11.2026 11:28"
+  },
+  {
+   "external_id": "054E",
+   "chain": "tarim_kredi",
+   "depot": "Istanbul Kadıköy Market",
+   "price": 155.0,
+   "unit_price": "620,00 ₺/Kg",
+   "index_time": "19.11.2026 11:29"
+  },
+  {
+   "external_id": "05D6",
+   "chain": "carrefour",
+   "depot": "Istanbul Acıbadem Hıper",
+   "price": 529.95,
+   "unit_price": "529,95 ₺/Kg",
+   "index_time": "19.11.2026 11:30"
+  },
+  {
+   "external_id": "05GN",
+   "chain": "bim",
+   "depot": "Selimiye  Üsküdar",
+   "price": 249.0,
+   "unit_price": "1.660,00 ₺/Kg",
+   "index_time": "19.11.2026 11:28"
+  },
+  {
+   "external_id": "05LC",
+   "chain": "bim",
+   "depot": "Selimiye  Üsküdar",
+   "price": 19.75,
+   "unit_price": "39,50 ₺/Kg",
+   "index_time": "19.11.2026 11:28"
+  },
+  {
+   "external_id": "05UZ",
+   "chain": "bim",
+   "depot": "Selimiye  Üsküdar",
+   "price": 57.5,
+   "unit_price": "57,50 ₺/Kg",
+   "index_time": "19.11.2026 11:28"
+  },
+  {
+   "external_id": "06EX",
+   "chain": "hakmar",
+   "depot": "Valide  Üsküdar",
+   "price": 52.5,
+   "unit_price": "52,50 ₺/Lt",
+   "index_time": "19.11.2026 11:29"
+  },
+  {
+   "external_id": "06GC",
+   "chain": "sok",
+   "depot": "Rıhtım Cdkadıköy",
+   "price": 15.5,
+   "unit_price": "221,43 ₺/Kg",
+   "index_time": "19.11.2026 11:23"
+  },
+  {
+   "external_id": "06M5",
+   "chain": "bim",
+   "depot": "Selimiye  Üsküdar",
+   "price": 229.0,
+   "unit_price": "229,00 ₺/Kg",
+   "index_time": "19.11.2026 11:28"
+  },
+  {
+   "external_id": "06MY",
+   "chain": "hakmar",
+   "depot": "Valide  Üsküdar",
+   "price": 115.0,
+   "unit_price": "57,50 ₺/Kg",
+   "index_time": "19.11.2026 11:29"
+  },
+  {
+   "external_id": "06O4",
+   "chain": "carrefour",
+   "depot": "Istanbul Acıbadem Hıper",
+   "price": 43.75,
+   "unit_price": "43,75 ₺/Kg",
+   "index_time": "19.11.2026 11:31"
+  },
+  {
+   "external_id": "06VB",
+   "chain": "hakmar",
+   "depot": "Valide  Üsküdar",
+   "price": 209.0,
+   "unit_price": "836,00 ₺/Kg",
+   "index_time": "19.11.2026 11:29"
+  },
+  {
+   "external_id": "07C8",
+   "chain": "bim",
+   "depot": "Selimiye  Üsküdar",
+   "price": 219.0,
+   "unit_price": "219,00 ₺/Kg",
+   "index_time": "19.11.2026 11:28"
+  },
+  {
+   "external_id": "07XF",
+   "chain": "bim",
+   "depot": "Selimiye  Üsküdar",
+   "price": 89.0,
+   "unit_price": "356,00 ₺/Kg",
+   "index_time": "19.11.2026 11:30"
+  },
+  {
+   "external_id": "0827",
+   "chain": "tarim_kredi",
+   "depot": "Istanbul Kadıköy Market",
+   "price": 54.5,
+   "unit_price": "54,50 ₺/Lt",
+   "index_time": "19.11.2026 11:29"
+  },
+  {
+   "external_id": "082M",
+   "chain": "bim",
+   "depot": "Selimiye  Üsküdar",
+   "price": 79.0,
+   "unit_price": "197,50 ₺/Kg",
+   "index_time": "19.11.2026 11:28"
+  },
+  {
+   "external_id": "087E",
+   "chain": "carrefour",
+   "depot": "Istanbul Acıbadem Hıper",
+   "price": 54.95,
+   "unit_price": "54,95 ₺/Kg",
+   "index_time": "19.11.2026 11:31"
+  },
+  {
+   "external_id": "08IT",
+   "chain": "carrefour",
+   "depot": "Istanbul Acıbadem Hıper",
+   "price": 199.95,
+   "unit_price": "199,95 ₺/Kg",
+   "index_time": "19.11.2026 11:30"
+  },
+  {
+   "external_id": "08J2",
+   "chain": "a101",
+   "depot": "Şahap Gürler Kadıköy Istanbul",
+   "price": 64.9,
+   "unit_price": "216,33 ₺/Kg",
+   "index_time": "19.11.2026 11:31"
+  },
+  {
+   "external_id": "08J2",
+   "chain": "carrefour",
+   "depot": "Istanbul Acıbadem Hıper",
+   "price": 69.9,
+   "unit_price": "233,00 ₺/Kg",
+   "index_time": "19.11.2026 11:31"
+  },
+  {
+   "external_id": "08J2",
+   "chain": "sok",
+   "depot": "Rıhtım Cdkadıköy",
+   "price": 69.9,
+   "unit_price": "233,00 ₺/Kg",
+   "index_time": "19.11.2026 11:31"
+  },
+  {
+   "external_id": "08V1",
+   "chain": "carrefour",
+   "depot": "Istanbul Kadıköy Moda Bademalt",
+   "price": 24.5,
+   "unit_price": "49,00 ₺/Kg",
+   "index_time": "19.11.2026 11:31"
+  },
+  {
+   "external_id": "08ZL",
+   "chain": "carrefour",
+   "depot": "Istanbul Acıbadem Hıper",
+   "price": 30.95,
+   "unit_price": "619,00 ₺/Kg",
+   "index_time": "19.11.2026 11:30"
+  },
+  {
+   "external_id": "096G",
+   "chain": "carrefour",
+   "depot": "Istanbul Acıbadem Hıper",
+   "price": 29.95,
+   "unit_price": "29,95 ₺/Kg",
+   "index_time": "19.11.2026 11:30"
+  },
+  {
+   "external_id": "09AF",
+   "chain": "hakmar",
+   "depot": "Valide  Üsküdar",
+   "price": 189.0,
+   "unit_price": "472,50 ₺/Kg",
+   "index_time": "19.11.2026 11:29"
+  },
+  {
+   "external_id": "09JC",
+   "chain": "carrefour",
+   "depot": "Istanbul Acıbadem Hıper",
+   "price": 199.95,
+   "unit_price": "1.999,50 ₺/Kg",
+   "index_time": "19.11.2026 11:30"
+  },
+  {
+   "external_id": "09LN",
+   "chain": "hakmar",
+   "depot": "Selamlıüsküdar",
+   "price": 249.0,
+   "unit_price": "249,00 ₺/Kg",
+   "index_time": "19.11.2026 11:29"
+  },
+  {
+   "external_id": "09ZB",
+   "chain": "carrefour",
+   "depot": "Istanbul Acıbadem Hıper",
+   "price": 12.5,
+   "unit_price": "50,00 ₺/Kg",
+   "index_time": "19.11.2026 11:30"
+  },
+  {
+   "external_id": "0A0F",
+   "chain": "carrefour",
+   "depot": "Istanbul Acıbadem Hıper",
+   "price": 187.95,
+   "unit_price": "544,78 ₺/Kg",
+   "index_time": "19.11.2026 11:31"
+  },
+  {
+   "external_id": "0A7F",
+   "chain": "tarim_kredi",
+   "depot": "Istanbul Kadıköy Market",
+   "price": 94.5,
+   "unit_price": "94,50 ₺/Kg",
+   "index_time": "19.11.2026 11:31"
+  },
+  {
+   "external_id": "0AC0",
+   "chain": "hakmar",
+   "depot": "Valide  Üsküdar",
+   "price": 67.5,
+   "unit_price": "33,75 ₺/Kg",
+   "index_time": "19.11.2026 11:29"
+  },
+  {
+   "external_id": "0AIR",
+   "chain": "bim",
+   "depot": "Selimiye  Üsküdar",
+   "price": 129.0,
+   "unit_price": "129,00 ₺/Kg",
+   "index_time": "19.11.2026 11:31"
+  },
+  {
+   "external_id": "0AIR",
+   "chain": "carrefour",
+   "depot": "Istanbul Acıbadem Hıper",
+   "price": 139.9,
+   "unit_price": "139,90 ₺/Kg",
+   "index_time": "19.11.2026 11:31"
+  },
+  {
+   "external_id": "0AKI",
+   "chain": "carrefour",
+   "depot": "Istanbul Acıbadem Hıper",
+   "price": 39.5,
+   "unit_price": "39,50 ₺/Kg",
+   "index_time": "19.11.2026 11:31"
+  },
+  {
+   "external_id": "0ASX",
+   "chain": "carrefour",
+   "depot": "Istanbul Acıbadem Hıper",
+   "price": 89.95,
+   "unit_price": "562,19 ₺/Kg",
+   "index_time": "19.11.2026 11:30"
+  },
+  {
+   "external_id": "0AVF",
+   "chain": "carrefour",
+   "depot": "Istanbul Kadıköy Moda Bademalt",
+   "price": 160.0,
+   "unit_price": "347,83 ₺/Kg",
+   "index_time": "19.11.2026 11:30"
+  },
+  {
+   "external_id": "0B2C",
+   "chain": "carrefour",
+   "depot": "Istanbul Acıbadem Hıper",
+   "price": 89.95,
+   "unit_price": "89,95 ₺/Kg",
+   "index_time": "19.11.2026 11:31"
+  },
+  {
+   "external_id": "0B2C",
+   "chain": "migros",
+   "depot": "Kadıköy Çarşı M Migros",
+   "price": 99.95,
+   "unit_price": "99,95 ₺/Kg",
+   "index_time": "19.11.2026 11:31"
+  },
+  {
+   "external_id": "0B2C",
+   "chain": "sok",
+   "depot": "Paşakapısı",
+   "price": 79.9,
+   "unit_price": "79,90 ₺/Kg",
+   "index_time": "19.11.2026 11:31"
+  },
+  {
+   "external_id": "0BAF",
+   "chain": "tarim_kredi",
+   "depot": "Istanbul Kadıköy Kızıltoprak",
+   "price": 149.0,
+   "unit_price": "149,00 ₺/Kg",
+   "index_time": "19.11.2026 11:29"
+  },
+  {
+   "external_id": "0BSH",
+   "chain": "tarim_kredi",
+   "depot": "Istanbul Kadıköy Market",
+   "price": 204.0,
+   "unit_price": "510,00 ₺/Kg",
+   "index_time": "19.11.2026 11:29"
+  },
+  {
+   "external_id": "0C5U",
+   "chain": "tarim_kredi",
+   "depot": "Istanbul Kadıköy Market",
+   "price": 35.0,
+   "unit_price": "175,00 ₺/Kg",
+   "index_time": "19.11.2026 11:29"
+  },
+  {
+   "external_id": "0C7D",
+   "chain": "tarim_kredi",
+   "depot": "Istanbul Kadıköy Market",
+   "price": 189.0,
+   "unit_price": "1.050,00 ₺/Kg",
+   "index_time": "19.11.2026 11:29"
+  },
+  {
+   "external_id": "0CDK",
+   "chain": "carrefour",
+   "depot": "Istanbul Acıbadem Hıper",
+   "price": 415.0,
+   "unit_price": "3.458,33 ₺/Kg",
+   "index_time": "19.11.2026 11:30"
+  },
+  {
+   "external_id": "0D88",
+   "chain": "carrefour",
+   "depot": "Istanbul Moda Caddesı Mını",
+   "price": 50.0,
+   "unit_price": "500,00 ₺/Kg",
+   "index_time": "19.11.2026 11:30"
+  },
+  {
+   "external_id": "0DD2",
+   "chain": "carrefour",
+   "depot": "Istanbul Acıbadem Hıper",
+   "price": 134.9,
+   "unit_price": "599,56 ₺/Kg",
+   "index_time": "19.11.2026 11:30"
+  },
+  {
+   "external_id": "0DEU",
+   "chain": "carrefour",
+   "depot": "Istanbul Acıbadem Hıper",
+   "price": 102.95,
+   "unit_price": "411,80 ₺/Kg",
+   "index_time": "19.11.2026 11:31"
+  },
+  {
+   "external_id": "0DGV",
+   "chain": "tarim_kredi",
+   "depot": "Istanbul Kadıköy Market",
+   "price": 419.0,
+   "unit_price": "1.676,00 ₺/Kg",
+   "index_time": "19.11.2026 11:29"
+  },
+  {
+   "external_id": "0DJX",
+   "chain": "tarim_kredi",
+   "depot": "Istanbul Kadıköy Market",
+   "price": 85.0,
+   "unit_price": "8,50 ₺/Adet",
+   "index_time": "19.11.2026 11:29"
+  },
+  {
+   "external_id": "0DYK",
+   "chain": "carrefour",
+   "depot": "Istanbul Acıbadem Hıper",
+   "price": 20.75,
+   "unit_price": "41,50 ₺/Kg",
+   "index_time": "19.11.2026 11:31"
+  },
+  {
+   "external_id": "0F4O",
+   "chain": "carrefour",
+   "depot": "Istanbul Acıbadem Hıper",
+   "price": 20.75,
+   "unit_price": "41,50 ₺/Kg",
+   "index_time": "19.11.2026 11:31"
+  },
+  {
+   "external_id": "0F9H",
+   "chain": "sok",
+   "depot": "Rıhtım Cdkadıköy",
+   "price": 55.0,
+   "unit_price": "275,00 ₺/Lt",
+   "index_time": "19.11.2026 11:24"
+  },
+  {
+   "external_id": "0FHZ",
+   "chain": "carrefour",
+   "depot": "Istanbul Acıbadem Hıper",
+   "price": 55.0,
+   "unit_price": "275,00 ₺/Lt",
+   "index_time": "19.11.2026 11:30"
+  },
+  {
+   "external_id": "0G47",
+   "chain": "carrefour",
+   "depot": "Istanbul Acıbadem Hıper",
+   "price": 52.75,
+   "unit_price": "52,75 ₺/Lt",
+   "index_time": "19.11.2026 11:31"
+  },
+  {
+   "external_id": "0GM9",
+   "chain": "carrefour",
+   "depot": "Istanbul Moda Caddesı Mını",
+   "price": 59.95,
+   "unit_price": "206,72 ₺/Kg",
+   "index_time": "19.11.2026 11:30"
+  },
+  {
+   "external_id": "0GOL",
+   "chain": "carrefour",
+   "depot": "Istanbul Acıbadem Hıper",
+   "price": 277.95,
+   "unit_price": "277,95 ₺/Kg",
+   "index_time": "19.11.2026 11:30"
+  },
+  {
+   "external_id": "0GTV",
+   "chain": "carrefour",
+   "depot": "Istanbul Kadıköy Moda Bademalt",
+   "price": 60.0,
+   "unit_price": "60,00 ₺/Kg",
+   "index_time": "19.11.2026 11:31"
+  },
+  {
+   "external_id": "0GVV",
+   "chain": "a101",
+   "depot": "Şahap Gürler Kadıköy Istanbul",
+   "price": 49.5,
+   "unit_price": "49,50 ₺/Kg",
+   "index_time": "19.11.2026 11:28"
+  },
+  {
+   "external_id": "0HDH",
+   "chain": "hakmar",
+   "depot": "Selamlıüsküdar",
+   "price": 199.95,
+   "unit_price": "199,95 ₺/Kg",
+   "index_time": "19.11.2026 11:30"
+  },
+  {
+   "external_id": "0HDX",
+   "chain": "carrefour",
+   "depot": "Istanbul Acıbadem Hıper",
+   "price": 94.5,
+   "unit_price": "4.108,70 ₺/Kg",
+   "index_time": "19.11.2026 11:30"
+  },
+  {
+   "external_id": "0HE8",
+   "chain": "carrefour",
+   "depot": "Istanbul Acıbadem Hıper",
+   "price": 74.95,
+   "unit_price": "149,90 ₺/Kg",
+   "index_time": "19.11.2026 11:30"
+  },
+  {
+   "external_id": "0HHN",
+   "chain": "tarim_kredi",
+   "depot": "Istanbul Kadıköy Market",
+   "price": 229.0,
+   "unit_price": "229,00 ₺/Kg",
+   "index_time": "19.11.2026 11:31"
+  },
+  {
+   "external_id": "0HQA",
+   "chain": "tarim_kredi",
+   "depot": "Istanbul Kadıköy Market",
+   "price": 299.0,
+   "unit_price": "299,00 ₺/Kg",
+   "index_time": "19.11.2026 11:29"
+  },
+  {
+   "external_id": "0HS1",
+   "chain": "carrefour",
+   "depot": "Istanbul Acıbadem Hıper",
+   "price": 80.95,
+   "unit_price": "80,95 ₺/Kg",
+   "index_time": "19.11.2026 11:30"
+  },
+  {
+   "external_id": "0I1A",
+   "chain": "tarim_kredi",
+   "depot": "Istanbul Kadıköy Market",
+   "price": 260.0,
+   "unit_price": "650,00 ₺/Kg",
+   "index_time": "19.11.2026 11:29"
+  },
+  {
+   "external_id": "0ICK",
+   "chain": "carrefour",
+   "depot": "Istanbul Acıbadem Hıper",
+   "price": 154.95,
+   "unit_price": "154,95 ₺/Kg",
+   "index_time": "19.11.2026 11:30"
+  },
+  {
+   "external_id": "0IPO",
+   "chain": "tarim_kredi",
+   "depot": "Istanbul Kadıköy Market",
+   "price": 49.9,
+   "unit_price": "199,60 ₺/Kg",
+   "index_time": "19.11.2026 11:29"
+  },
+  {
+   "external_id": "0J7S",
+   "chain": "carrefour",
+   "depot": "Istanbul Acıbadem Hıper",
+   "price": 67.95,
+   "unit_price": "67,95 ₺/Kg",
+   "index_time": "19.11.2026 11:31"
+  },
+  {
+   "external_id": "0KAB",
+   "chain": "migros",
+   "depot": "Kadıköy Çarşı M Migros",
+   "price": 79.95,
+   "unit_price": "159,90 ₺/Kg",
+   "index_time": "19.11.2026 11:26"
+  },
+  {
+   "external_id": "0LSG",
+   "chain": "migros",
+   "depot": "Mjet Kadıköy Rasımpaşa Istanbu",
+   "price": 117.5,
+   "unit_price": "522,22 ₺/Kg",
+   "index_time": "19.11.2026 11:26"
+  },
+  {
+   "external_id": "0NIT",
+   "chain": "a101",
+   "depot": "Doğanevler Ümraniye Istanbul",
+   "price": 49.5,
+   "unit_price": "247,50 ₺/Kg",
+   "index_time": "19.11.2026 11:27"
+  },
+  {
+   "external_id": "0OBA",
+   "chain": "a101",
+   "depot": "Çiçekçi Üsküdar Istanbul",
+   "price": 209.0,
+   "unit_price": "836,00 ₺/Kg",
+   "index_time": "19.11.2026 11:27"
+  },
+  {
+   "external_id": "0PUF",
+   "chain": "sok",
+   "depot": "Rıhtım Cdkadıköy",
+   "price": 115.0,
+   "unit_price": "511,11 ₺/Kg",
+   "index_time": "19.11.2026 11:24"
+  },
+  {
+   "external_id": "0PVW",
+   "chain": "a101",
+   "depot": "Şahap Gürler Kadıköy Istanbul",
+   "price": 59.5,
+   "unit_price": "59,50 ₺/Kg",
+   "index_time": "19.11.2026 11:31"
+  },
+  {
+   "external_id": "0PVW",
+   "chain": "carrefour",
+   "depot": "Istanbul Acıbadem Hıper",
+   "price": 44.95,
+   "unit_price": "44,95 ₺/Kg",
+   "index_time": "19.11.2026 11:31"
+  },
+  {
+   "external_id": "0PVW",
+   "chain": "hakmar",
+   "depot": "Valide  Üsküdar",
+   "price": 39.95,
+   "unit_price": "39,95 ₺/Kg",
+   "index_time": "19.11.2026 11:31"
+  },
+  {
+   "external_id": "0PY7",
+   "chain": "sok",
+   "depot": "Rıhtım Cdkadıköy",
+   "price": 43.5,
+   "unit_price": "43,50 ₺/Lt",
+   "index_time": "19.11.2026 11:24"
+  },
+  {
+   "external_id": "0QE9",
+   "chain": "bim",
+   "depot": "Selimiye  Üsküdar",
+   "price": 75.0,
+   "unit_price": "12,50 ₺/Adet",
+   "index_time": "19.11.2026 11:28"
+  },
+  {
+   "external_id": "0QL8",
+   "chain": "sok",
+   "depot": "Rıhtım Cdkadıköy",
+   "price": 53.0,
+   "unit_price": "132,50 ₺/Kg",
+   "index_time": "19.11.2026 11:24"
+  },
+  {
+   "external_id": "0RIJ",
+   "chain": "migros",
+   "depot": "Mjet Kadıköy Rasımpaşa Istanbu",
+   "price": 97.95,
+   "unit_price": "139,93 ₺/Kg",
+   "index_time": "19.11.2026 11:26"
+  },
+  {
+   "external_id": "0RWI",
+   "chain": "migros",
+   "depot": "Kadıköy Çarşı M Migros",
+   "price": 59.95,
+   "unit_price": "9,99 ₺/Adet",
+   "index_time": "19.11.2026 11:26"
+  },
+  {
+   "external_id": "0S2P",
+   "chain": "carrefour",
+   "depot": "Istanbul Acıbadem Hıper",
+   "price": 219.95,
+   "unit_price": "219,95 ₺/Kg",
+   "index_time": "19.11.2026 11:30"
+  },
+  {
+   "external_id": "0S2P",
+   "chain": "sok",
+   "depot": "Rıhtım Cdkadıköy",
+   "price": 175.0,
+   "unit_price": "175,00 ₺/Kg",
+   "index_time": "19.11.2026 11:30"
+  },
+  {
+   "external_id": "0SJS",
+   "chain": "sok",
+   "depot": "Selimiye",
+   "price": 75.0,
+   "unit_price": "12,50 ₺/Adet",
+   "index_time": "19.11.2026 11:24"
+  },
+  {
+   "external_id": "0STQ",
+   "chain": "sok",
+   "depot": "Rıhtım Cdkadıköy",
+   "price": 67.5,
+   "unit_price": "33,75 ₺/Kg",
+   "index_time": "19.11.2026 11:23"
+  },
+  {
+   "external_id": "0SZ1",
+   "chain": "a101",
+   "depot": "Şahap Gürler Kadıköy Istanbul",
+   "price": 163.0,
+   "unit_price": "652,00 ₺/Kg",
+   "index_time": "19.11.2026 11:26"
+  },
+  {
+   "external_id": "0TH3",
+   "chain": "migros",
+   "depot": "Kadıköy Caferağa M Migros",
+   "price": 125.0,
+   "unit_price": "781,25 ₺/Kg",
+   "index_time": "19.11.2026 11:31"
+  },
+  {
+   "external_id": "0TO8",
+   "chain": "migros",
+   "depot": "Mjet Kadıköy Rasımpaşa Istanbu",
+   "price": 68.95,
+   "unit_price": "83,07 ₺/Kg",
+   "index_time": "19.11.2026 11:31"
+  },
+  {
+   "external_id": "0TQK",
+   "chain": "migros",
+   "depot": "Mjet Kadıköy Rasımpaşa Istanbu",
+   "price": 54.95,
+   "unit_price": "54,95 ₺/Kg",
+   "index_time": "19.11.2026 11:31"
+  },
+  {
+   "external_id": "0UCY",
+   "chain": "a101",
+   "depot": "Şahap Gürler Kadıköy Istanbul",
+   "price": 249.0,
+   "unit_price": "1.660,00 ₺/Kg",
+   "index_time": "19.11.2026 11:31"
+  },
+  {
+   "external_id": "0UFA",
+   "chain": "hakmar",
+   "depot": "Valide  Üsküdar",
+   "price": 59.0,
+   "unit_price": "184,38 ₺/Kg",
+   "index_time": "19.11.2026 11:29"
+  },
+  {
+   "external_id": "0ULT",
+   "chain": "migros",
+   "depot": "Kadıköy Çarşı M Migros",
+   "price": 265.0,
+   "unit_price": "1.766,67 ₺/Kg",
+   "index_time": "19.11.2026 11:25"
+  },
+  {
+   "external_id": "0URH",
+   "chain": "migros",
+   "depot": "Mjet Kadıköy Rasımpaşa Istanbu",
+   "price": 86.95,
+   "unit_price": "255,74 ₺/Kg",
+   "index_time": "19.11.2026 11:29"
+  },
+  {
+   "external_id": "0URH",
+   "chain": "tarim_kredi",
+   "depot": "Istanbul Kadıköy Market",
+   "price": 58.0,
+   "unit_price": "170,59 ₺/Kg",
+   "index_time": "19.11.2026 11:29"
+  },
+  {
+   "external_id": "0VAV",
+   "chain": "a101",
+   "depot": "Şahap Gürler Kadıköy Istanbul",
+   "price": 139.0,
+   "unit_price": "926,67 ₺/Kg",
+   "index_time": "19.11.2026 11:31"
+  },
+  {
+   "external_id": "0VH6",
+   "chain": "migros",
+   "depot": "Mjet Kadıköy Rasımpaşa Istanbu",
+   "price": 20.75,
+   "unit_price": "41,50 ₺/Kg",
+   "index_time": "19.11.2026 11:26"
+  },
+  {
+   "external_id": "0WL0",
+   "chain": "sok",
+   "depot": "Rıhtım Cdkadıköy",
+   "price": 399.0,
+   "unit_price": "997,50 ₺/Kg",
+   "index_time": "19.11.2026 11:24"
+  },
+  {
+   "external_id": "0WV5",
+   "chain": "sok",
+   "depot": "Rıhtım Cdkadıköy",
+   "price": 89.0,
+   "unit_price": "89,00 ₺/Kg",
+   "index_time": "19.11.2026 11:24"
+  },
+  {
+   "external_id": "0X7M",
+   "chain": "sok",
+   "depot": "Rıhtım Cdkadıköy",
+   "price": 67.5,
+   "unit_price": "81,33 ₺/Kg",
+   "index_time": "19.11.2026 11:24"
+  },
+  {
+   "external_id": "0XG5",
+   "chain": "migros",
+   "depot": "Mjet Üsküdar Paşakapısı",
+   "price": 80.95,
+   "unit_price": "80,95 ₺/Kg",
+   "index_time": "19.11.2026 11:31"
+  },
+  {
+   "external_id": "0Y3L",
+   "chain": "carrefour",
+   "depot": "Istanbul Moda Caddesı Mını",
+   "price": 35.0,
+   "unit_price": "35,00 ₺/Kg",
+   "index_time": "19.11.2026 11:31"
+  },
+  {
+   "external_id": "0Y3L",
+   "chain": "migros",
+   "depot": "Mjet Kadıköy Rasımpaşa Istanbu",
+   "price": 67.95,
+   "unit_price": "67,95 ₺/Kg",
+   "index_time": "19.11.2026 11:31"
+  },
+  {
+   "external_id": "0YOC",
+   "chain": "sok",
+   "depot": "Rıhtım Cdkadıköy",
+   "price": 49.5,
+   "unit_price": "49,50 ₺/Kg",
+   "index_time": "19.11.2026 11:24"
+  },
+  {
+   "external_id": "0YSO",
+   "chain": "sok",
+   "depot": "Rıhtım Cdkadıköy",
+   "price": 89.5,
+   "unit_price": "137,69 ₺/Kg",
+   "index_time": "19.11.2026 11:23"
+  },
+  {
+   "external_id": "0YWX",
+   "chain": "a101",
+   "depot": "Şahap Gürler Kadıköy Istanbul",
+   "price": 89.5,
+   "unit_price": "137,69 ₺/Kg",
+   "index_time": "19.11.2026 11:28"
+  },
+  {
+   "external_id": "0Z47",
+   "chain": "a101",
+   "depot": "Şahap Gürler Kadıköy Istanbul",
+   "price": 57.5,
+   "unit_price": "57,50 ₺/Kg",
+   "index_time": "19.11.2026 11:27"
+  },
+  {
+   "external_id": "0ZHO",
+   "chain": "sok",
+   "depot": "Rıhtım Cdkadıköy",
+   "price": 105.0,
+   "unit_price": "700,00 ₺/Kg",
+   "index_time": "19.11.2026 11:24"
+  },
+  {
+   "external_id": "0ZT4",
+   "chain": "a101",
+   "depot": "Şahap Gürler Kadıköy Istanbul",
+   "price": 53.0,
+   "unit_price": "132,50 ₺/Kg",
+   "index_time": "19.11.2026 11:27"
+  },
+  {
+   "external_id": "0ZWJ",
+   "chain": "a101",
+   "depot": "Şahap Gürler Kadıköy Istanbul",
+   "price": 299.0,
+   "unit_price": "747,50 ₺/Kg",
+   "index_time": "19.11.2026 11:26"
+  },
+  {
+   "external_id": "102P",
+   "chain": "a101",
+   "depot": "Şahap Gürler Kadıköy Istanbul",
+   "price": 89.5,
+   "unit_price": "89,50 ₺/Kg",
+   "index_time": "19.11.2026 11:29"
+  },
+  {
+   "external_id": "102P",
+   "chain": "hakmar",
+   "depot": "Valide  Üsküdar",
+   "price": 39.95,
+   "unit_price": "39,95 ₺/Kg",
+   "index_time": "19.11.2026 11:29"
+  },
+  {
+   "external_id": "107G",
+   "chain": "sok",
+   "depot": "Rıhtım Cdkadıköy",
+   "price": 19.75,
+   "unit_price": "39,50 ₺/Kg",
+   "index_time": "19.11.2026 11:24"
+  },
+  {
+   "external_id": "10AB",
+   "chain": "a101",
+   "depot": "Şahap Gürler Kadıköy Istanbul",
+   "price": 19.75,
+   "unit_price": "39,50 ₺/Kg",
+   "index_time": "19.11.2026 11:27"
+  },
+  {
+   "external_id": "10D6",
+   "chain": "sok",
+   "depot": "Rıhtım Cdkadıköy",
+   "price": 64.5,
+   "unit_price": "64,50 ₺/Kg",
+   "index_time": "19.11.2026 11:24"
+  },
+  {
+   "external_id": "10G0",
+   "chain": "sok",
+   "depot": "Rıhtım Cdkadıköy",
+   "price": 20.5,
+   "unit_price": "102,50 ₺/Kg",
+   "index_time": "19.11.2026 11:24"
+  },
+  {
+   "external_id": "10RX",
+   "chain": "sok",
+   "depot": "Rıhtım Cdkadıköy",
+   "price": 249.0,
+   "unit_price": "1.660,00 ₺/Kg",
+   "index_time": "19.11.2026 11:24"
+  },
+  {
+   "external_id": "10SZ",
+   "chain": "sok",
+   "depot": "Rıhtım Cdkadıköy",
+   "price": 13.9,
+   "unit_price": "421,21 ₺/Kg",
+   "index_time": "19.11.2026 11:24"
+  },
+  {
+   "external_id": "10YS",
+   "chain": "a101",
+   "depot": "Şahap Gürler Kadıköy Istanbul",
+   "price": 115.0,
+   "unit_price": "511,11 ₺/Kg",
+   "index_time": "19.11.2026 11:26"
+  },
+  {
+   "external_id": "11P4",
+   "chain": "a101",
+   "depot": "Şahap Gürler Kadıköy Istanbul",
+   "price": 23.0,
+   "unit_price": "418,18 ₺/Kg",
+   "index_time": "19.11.2026 11:26"
+  },
+  {
+   "external_id": "11Q2",
+   "chain": "a101",
+   "depot": "Şahap Gürler Kadıköy Istanbul",
+   "price": 65.0,
+   "unit_price": "65,00 ₺/Kg",
+   "index_time": "19.11.2026 11:29"
+  },
+  {
+   "external_id": "12QB",
+   "chain": "migros",
+   "depot": "Mjet Kadıköy Rasımpaşa Istanbu",
+   "price": 89.95,
+   "unit_price": "89,95 ₺/Kg",
+   "index_time": "19.11.2026 11:31"
+  },
+  {
+   "external_id": "1688",
+   "chain": "a101",
+   "depot": "Şahap Gürler Kadıköy Istanbul",
+   "price": 54.5,
+   "unit_price": "27,25 ₺/Kg",
+   "index_time": "19.11.2026 11:27"
+  },
+  {
+   "external_id": "186C",
+   "chain": "sok",
+   "depot": "Rıhtım Cdkadıköy",
+   "price": 329.0,
+   "unit_price": "329,00 ₺/Kg",
+   "index_time": "19.11.2026 11:31"
+  },
+  {
+   "external_id": "18L5",
+   "chain": "carrefour",
+   "depot": "Istanbul Kadıköy Moda Bademalt",
+   "price": 129.95,
+   "unit_price": "519,80 ₺/Lt",
+   "index_time": "19.11.2026 11:30"
+  },
+  {
+   "external_id": "19KJ",
+   "chain": "sok",
+   "depot": "Rıhtım Cdkadıköy",
+   "price": 229.0,
+   "unit_price": "229,00 ₺/Kg",
+   "index_time": "19.11.2026 11:24"
+  },
+  {
+   "external_id": "1AOQ",
+   "chain": "migros",
+   "depot": "Mjet Kadıköy Rasımpaşa Istanbu",
+   "price": 30.95,
+   "unit_price": "123,80 ₺/Kg",
+   "index_time": "19.11.2026 11:26"
+  },
+  {
+   "external_id": "1BRC",
+   "chain": "carrefour",
+   "depot": "Istanbul Acıbadem Hıper",
+   "price": 139.95,
+   "unit_price": "1.999,29 ₺/Kg",
+   "index_time": "19.11.2026 11:30"
+  },
+  {
+   "external_id": "1D0O",
+   "chain": "carrefour",
+   "depot": "Istanbul Acıbadem Hıper",
+   "price": 69.95,
+   "unit_price": "466,33 ₺/Lt",
+   "index_time": "19.11.2026 11:30"
+  },
+  {
+   "external_id": "1DHL",
+   "chain": "sok",
+   "depot": "Rıhtım Cdkadıköy",
+   "price": 75.9,
+   "unit_price": "303,60 ₺/Lt",
+   "index_time": "19.11.2026 11:24"
+  },
+  {
+   "external_id": "1DJO",
+   "chain": "migros",
+   "depot": "Mjet Kadıköy Rasımpaşa Istanbu",
+   "price": 75.95,
+   "unit_price": "303,80 ₺/Lt",
+   "index_time": "19.11.2026 11:26"
+  },
+  {
+   "external_id": "1DV2",
+   "chain": "carrefour",
+   "depot": "Istanbul Acıbadem Hıper",
+   "price": 217.95,
+   "unit_price": "2.421,67 ₺/Kg",
+   "index_time": "19.11.2026 11:30"
+  },
+  {
+   "external_id": "1EOQ",
+   "chain": "sok",
+   "depot": "Rıhtım Cdkadıköy",
+   "price": 299.0,
+   "unit_price": "299,00 ₺/Kg",
+   "index_time": "19.11.2026 11:23"
+  },
+  {
+   "external_id": "1ET6",
+   "chain": "a101",
+   "depot": "Şahap Gürler Kadıköy Istanbul",
+   "price": 22.5,
+   "unit_price": "112,50 ₺/Kg",
+   "index_time": "19.11.2026 11:26"
+  },
+  {
+   "external_id": "1H2F",
+   "chain": "bim",
+   "depot": "Selimiye  Üsküdar",
+   "price": 32.5,
+   "unit_price": "32,50 ₺/Lt",
+   "index_time": "19.11.2026 11:29"
+  },
+  {
+   "external_id": "1I10",
+   "chain": "tarim_kredi",
+   "depot": "Istanbul Kadıköy Market",
+   "price": 75.0,
+   "unit_price": "576,92 ₺/Kg",
+   "index_time": "19.11.2026 11:29"
+  },
+  {
+   "external_id": "1I5D",
+   "chain": "carrefour",
+   "depot": "Istanbul Acıbadem Hıper",
+   "price": 64.95,
+   "unit_price": "64,95 ₺/Lt",
+   "index_time": "19.11.2026 11:30"
+  },
+  {
+   "external_id": "1I5D",
+   "chain": "migros",
+   "depot": "Kadıköy Çarşı M Migros",
+   "price": 64.9,
+   "unit_price": "64,90 ₺/Lt",
+   "index_time": "19.11.2026 11:30"
+  },
+  {
+   "external_id": "1I61",
+   "chain": "a101",
+   "depot": "Adem Yavuz Ümraniye Istanbul",
+   "price": 69.5,
+   "unit_price": "83,73 ₺/Kg",
+   "index_time": "19.11.2026 11:31"
+  },
+  {
+   "external_id": "1I61",
+   "chain": "bim",
+   "depot": "Selimiye  Üsküdar",
+   "price": 69.0,
+   "unit_price": "83,13 ₺/Kg",
+   "index_time": "19.11.2026 11:31"
+  },
+  {
+   "external_id": "1I61",
+   "chain": "carrefour",
+   "depot": "Istanbul Moda Caddesı Mını",
+   "price": 75.0,
+   "unit_price": "90,36 ₺/Kg",
+   "index_time": "19.11.2026 11:31"
+  },
+  {
+   "external_id": "1I61",
+   "chain": "migros",
+   "depot": "Mjet Kadıköy Rasımpaşa Istanbu",
+   "price": 68.95,
+   "unit_price": "83,07 ₺/Kg",
+   "index_time": "19.11.2026 11:31"
+  },
+  {
+   "external_id": "1I61",
+   "chain": "sok",
+   "depot": "Rıhtım Cdkadıköy",
+   "price": 99.0,
+   "unit_price": "119,28 ₺/Kg",
+   "index_time": "19.11.2026 11:31"
+  },
+  {
+   "external_id": "1IBK",
+   "chain": "bim",
+   "depot": "Selimiye  Üsküdar",
+   "price": 19.75,
+   "unit_price": "263,33 ₺/Kg",
+   "index_time": "19.11.2026 11:28"
+  },
+  {
+   "external_id": "1ITJ",
+   "chain": "carrefour",
+   "depot": "Istanbul Acıbadem Hıper",
+   "price": 109.95,
+   "unit_price": "109,95 ₺/Kg",
+   "index_time": "19.11.2026 11:31"
+  },
+  {
+   "external_id": "1ITJ",
+   "chain": "hakmar",
+   "depot": "Valide  Üsküdar",
+   "price": 89.95,
+   "unit_price": "89,95 ₺/Kg",
+   "index_time": "19.11.2026 11:31"
+  },
+  {
+   "external_id": "1ITJ",
+   "chain": "migros",
+   "depot": "Kadıköy Çarşı M Migros",
+   "price": 109.95,
+   "unit_price": "109,95 ₺/Kg",
+   "index_time": "19.11.2026 11:31"
+  },
+  {
+   "external_id": "1ITJ",
+   "chain": "sok",
+   "depot": "Rıhtım Cdkadıköy",
+   "price": 109.0,
+   "unit_price": "109,00 ₺/Kg",
+   "index_time": "19.11.2026 11:31"
+  },
+  {
+   "external_id": "1J8K",
+   "chain": "carrefour",
+   "depot": "Istanbul Acıbadem Hıper",
+   "price": 299.95,
+   "unit_price": "2.999,50 ₺/Kg",
+   "index_time": "19.11.2026 11:30"
+  },
+  {
+   "external_id": "1J8K",
+   "chain": "sok",
+   "depot": "Paşakapısı",
+   "price": 229.0,
+   "unit_price": "2.290,00 ₺/Kg",
+   "index_time": "19.11.2026 11:30"
+  },
+  {
+   "external_id": "1KVM",
+   "chain": "a101",
+   "depot": "Şahap Gürler Kadıköy Istanbul",
+   "price": 19.75,
+   "unit_price": "263,33 ₺/Kg",
+   "index_time": "19.11.2026 11:26"
+  },
+  {
+   "external_id": "1KVM",
+   "chain": "sok",
+   "depot": "Rıhtım Cdkadıköy",
+   "price": 19.75,
+   "unit_price": "263,33 ₺/Kg",
+   "index_time": "19.11.2026 11:26"
+  },
+  {
+   "external_id": "1LEF",
+   "chain": "carrefour",
+   "depot": "Istanbul Acıbadem Hıper",
+   "price": 49.95,
+   "unit_price": "124,88 ₺/Kg",
+   "index_time": "19.11.2026 11:31"
+  },
+  {
+   "external_id": "1LWQ",
+   "chain": "carrefour",
+   "depot": "Istanbul Acıbadem Hıper",
+   "price": 199.0,
+   "unit_price": "398,00 ₺/Kg",
+   "index_time": "19.11.2026 11:30"
+  },
+  {
+   "external_id": "1LWR",
+   "chain": "carrefour",
+   "depot": "Istanbul Acıbadem Hıper",
+   "price": 172.95,
+   "unit_price": "1.235,36 ₺/Kg",
+   "index_time": "19.11.2026 11:30"
+  },
+  {
+   "external_id": "1NCL",
+   "chain": "a101",
+   "depot": "Şahap Gürler Kadıköy Istanbul",
+   "price": 35.9,
+   "unit_price": "35,90 ₺/Kg",
+   "index_time": "19.11.2026 11:29"
+  },
+  {
+   "external_id": "1NCL",
+   "chain": "bim",
+   "depot": "Selimiye  Üsküdar",
+   "price": 35.0,
+   "unit_price": "35,00 ₺/Kg",
+   "index_time": "19.11.2026 11:29"
+  },
+  {
+   "external_id": "1NCL",
+   "chain": "hakmar",
+   "depot": "Valide  Üsküdar",
+   "price": 39.95,
+   "unit_price": "39,95 ₺/Kg",
+   "index_time": "19.11.2026 11:29"
+  },
+  {
+   "external_id": "1NCL",
+   "chain": "sok",
+   "depot": "Rıhtım Cdkadıköy",
+   "price": 35.0,
+   "unit_price": "35,00 ₺/Kg",
+   "index_time": "19.11.2026 11:29"
+  },
+  {
+   "external_id": "1NCL",
+   "chain": "tarim_kredi",
+   "depot": "Istanbul Kadıköy Market",
+   "price": 32.5,
+   "unit_price": "32,50 ₺/Kg",
+   "index_time": "19.11.2026 11:29"
+  },
+  {
+   "external_id": "1NG9",
+   "chain": "sok",
+   "depot": "Rıhtım Cdkadıköy",
+   "price": 129.0,
+   "unit_price": "258,00 ₺/Kg",
+   "index_time": "19.11.2026 11:31"
+  },
+  {
+   "external_id": "1OAX",
+   "chain": "carrefour",
+   "depot": "Istanbul Kadıköy Moda Bademalt",
+   "price": 110.0,
+   "unit_price": "200,00 ₺/Kg",
+   "index_time": "19.11.2026 11:31"
+  },
+  {
+   "external_id": "1OAX",
+   "chain": "migros",
+   "depot": "Kadıköy Çarşı M Migros",
+   "price": 149.95,
+   "unit_price": "272,64 ₺/Kg",
+   "index_time": "19.11.2026 11:31"
+  },
+  {
+   "external_id": "1OM3",
+   "chain": "carrefour",
+   "depot": "Istanbul Acıbadem Hıper",
+   "price": 32.95,
+   "unit_price": "1.098,33 ₺/Kg",
+   "index_time": "19.11.2026 11:30"
+  },
+  {
+   "external_id": "1OM3",
+   "chain": "migros",
+   "depot": "Çiçekçi M Migros",
+   "price": 32.5,
+   "unit_price": "1.083,33 ₺/Kg",
+   "index_time": "19.11.2026 11:30"
+  },
+  {
+   "external_id": "1OM3",
+   "chain": "sok",
+   "depot": "Rıhtım Cdkadıköy",
+   "price": 27.9,
+   "unit_price": "930,00 ₺/Kg",
+   "index_time": "19.11.2026 11:30"
+  },
+  {
+   "external_id": "1OMF",
+   "chain": "hakmar",
+   "depot": "Valide  Üsküdar",
+   "price": 79.95,
+   "unit_price": "79,95 ₺/Kg",
+   "index_time": "19.11.2026 11:31"
+  },
+  {
+   "external_id": "1OMF",
+   "chain": "sok",
+   "depot": "Rıhtım Cdkadıköy",
+   "price": 69.0,
+   "unit_price": "69,00 ₺/Kg",
+   "index_time": "19.11.2026 11:31"
+  },
+  {
+   "external_id": "1PHS",
+   "chain": "carrefour",
+   "depot": "Istanbul Kadıköy Moda Bademalt",
+   "price": 59.95,
+   "unit_price": "59,95 ₺/Kg",
+   "index_time": "19.11.2026 11:31"
+  },
+  {
+   "external_id": "1PHS",
+   "chain": "migros",
+   "depot": "Kadıköy Çarşı M Migros",
+   "price": 66.95,
+   "unit_price": "66,95 ₺/Kg",
+   "index_time": "19.11.2026 11:31"
+  },
+  {
+   "external_id": "1PK8",
+   "chain": "a101",
+   "depot": "Şahap Gürler Kadıköy Istanbul",
+   "price": 239.0,
+   "unit_price": "47,80 ₺/Kg",
+   "index_time": "19.11.2026 11:30"
+  },
+  {
+   "external_id": "1PK8",
+   "chain": "bim",
+   "depot": "Selimiye  Üsküdar",
+   "price": 239.0,
+   "unit_price": "47,80 ₺/Kg",
+   "index_time": "19.11.2026 11:30"
+  },
+  {
+   "external_id": "1PK8",
+   "chain": "carrefour",
+   "depot": "Istanbul Acıbadem Hıper",
+   "price": 229.95,
+   "unit_price": "45,99 ₺/Kg",
+   "index_time": "19.11.2026 11:30"
+  },
+  {
+   "external_id": "1PK8",
+   "chain": "sok",
+   "depot": "Rıhtım Cdkadıköy",
+   "price": 249.0,
+   "unit_price": "49,80 ₺/Kg",
+   "index_time": "19.11.2026 11:30"
+  },
+  {
+   "external_id": "1PK8",
+   "chain": "tarim_kredi",
+   "depot": "Istanbul Kadıköy Market",
+   "price": 239.9,
+   "unit_price": "47,98 ₺/Kg",
+   "index_time": "19.11.2026 11:30"
+  },
+  {
+   "external_id": "1QVH",
+   "chain": "carrefour",
+   "depot": "Istanbul Acıbadem Hıper",
+   "price": 66.95,
+   "unit_price": "334,75 ₺/Lt",
+   "index_time": "19.11.2026 11:30"
+  },
+  {
+   "external_id": "1QVH",
+   "chain": "migros",
+   "depot": "Kadıköy Çarşı M Migros",
+   "price": 66.95,
+   "unit_price": "334,75 ₺/Lt",
+   "index_time": "19.11.2026 11:30"
+  },
+  {
+   "external_id": "1RTW",
+   "chain": "hakmar",
+   "depot": "Valide  Üsküdar",
+   "price": 165.0,
+   "unit_price": "1.650,00 ₺/Kg",
+   "index_time": "19.11.2026 11:29"
+  },
+  {
+   "external_id": "1SHM",
+   "chain": "carrefour",
+   "depot": "Istanbul Moda Caddesı Mını",
+   "price": 122.95,
+   "unit_price": "273,22 ₺/Kg",
+   "index_time": "19.11.2026 11:31"
+  },
+  {
+   "external_id": "1SHM",
+   "chain": "migros",
+   "depot": "Kadıköy Çarşı M Migros",
+   "price": 122.95,
+   "unit_price": "273,22 ₺/Kg",
+   "index_time": "19.11.2026 11:31"
+  },
+  {
+   "external_id": "1SPH",
+   "chain": "migros",
+   "depot": "Mjet Kadıköy Rasımpaşa Istanbu",
+   "price": 19.95,
+   "unit_price": "266,00 ₺/Kg",
+   "index_time": "19.11.2026 11:26"
+  },
+  {
+   "external_id": "1U5E",
+   "chain": "bim",
+   "depot": "Selimiye  Üsküdar",
+   "price": 39.0,
+   "unit_price": "39,00 ₺/Kg",
+   "index_time": "19.11.2026 11:31"
+  },
+  {
+   "external_id": "1U5E",
+   "chain": "carrefour",
+   "depot": "Istanbul Kadıköy Moda Bademalt",
+   "price": 34.95,
+   "unit_price": "34,95 ₺/Kg",
+   "index_time": "19.11.2026 11:31"
+  },
+  {
+   "external_id": "1U5E",
+   "chain": "hakmar",
+   "depot": "Valide  Üsküdar",
+   "price": 39.95,
+   "unit_price": "39,95 ₺/Kg",
+   "index_time": "19.11.2026 11:31"
+  },
+  {
+   "external_id": "1U5E",
+   "chain": "sok",
+   "depot": "Rıhtım Cdkadıköy",
+   "price": 39.9,
+   "unit_price": "39,90 ₺/Kg",
+   "index_time": "19.11.2026 11:31"
+  },
+  {
+   "external_id": "1U5E",
+   "chain": "tarim_kredi",
+   "depot": "Istanbul Kadıköy Market",
+   "price": 39.9,
+   "unit_price": "39,90 ₺/Kg",
+   "index_time": "19.11.2026 11:31"
+  },
+  {
+   "external_id": "1UD3",
+   "chain": "sok",
+   "depot": "Selimiye",
+   "price": 189.0,
+   "unit_price": "756,00 ₺/Kg",
+   "index_time": "19.11.2026 11:23"
+  },
+  {
+   "external_id": "1UZ9",
+   "chain": "carrefour",
+   "depot": "Istanbul Acıbadem Hıper",
+   "price": 30.95,
+   "unit_price": "154,75 ₺/Kg",
+   "index_time": "19.11.2026 11:30"
+  },
+  {
+   "external_id": "1UZ9",
+   "chain": "migros",
+   "depot": "Mjet Kadıköy Rasımpaşa Istanbu",
+   "price": 30.95,
+   "unit_price": "154,75 ₺/Kg",
+   "index_time": "19.11.2026 11:30"
+  },
+  {
+   "external_id": "1UZ9",
+   "chain": "sok",
+   "depot": "Rıhtım Cdkadıköy",
+   "price": 29.95,
+   "unit_price": "149,75 ₺/Kg",
+   "index_time": "19.11.2026 11:30"
+  },
+  {
+   "external_id": "1WBM",
+   "chain": "carrefour",
+   "depot": "Istanbul Acıbadem Hıper",
+   "price": 78.95,
+   "unit_price": "225,57 ₺/Kg",
+   "index_time": "19.11.2026 11:30"
+  },
+  {
+   "external_id": "1WBM",
+   "chain": "migros",
+   "depot": "Mjet Kadıköy Rasımpaşa Istanbu",
+   "price": 79.5,
+   "unit_price": "227,14 ₺/Kg",
+   "index_time": "19.11.2026 11:30"
+  },
+  {
+   "external_id": "1WBM",
+   "chain": "sok",
+   "depot": "Rıhtım Cdkadıköy",
+   "price": 99.5,
+   "unit_price": "284,29 ₺/Kg",
+   "index_time": "19.11.2026 11:30"
+  },
+  {
+   "external_id": "1WBM",
+   "chain": "tarim_kredi",
+   "depot": "Istanbul Kadıköy Market",
+   "price": 99.5,
+   "unit_price": "284,29 ₺/Kg",
+   "index_time": "19.11.2026 11:30"
+  },
+  {
+   "external_id": "1WSJ",
+   "chain": "carrefour",
+   "depot": "Istanbul Acıbadem Hıper",
+   "price": 104.95,
+   "unit_price": "1.049,50 ₺/Kg",
+   "index_time": "19.11.2026 11:30"
+  },
+  {
+   "external_id": "1WSJ",
+   "chain": "migros",
+   "depot": "Mjet Kadıköy Rasımpaşa Istanbu",
+   "price": 105.0,
+   "unit_price": "1.050,00 ₺/Kg",
+   "index_time": "19.11.2026 11:30"
+  },
+  {
+   "external_id": "1Y3Q",
+   "chain": "a101",
+   "depot": "Doğanevler Ümraniye Istanbul",
+   "price": 89.5,
+   "unit_price": "89,50 ₺/Kg",
+   "index_time": "19.11.2026 11:31"
+  },
+  {
+   "external_id": "1Y3Q",
+   "chain": "bim",
+   "depot": "Selimiye  Üsküdar",
+   "price": 89.0,
+   "unit_price": "89,00 ₺/Kg",
+   "index_time": "19.11.2026 11:31"
+  },
+  {
+   "external_id": "1Y3Q",
+   "chain": "carrefour",
+   "depot": "Istanbul Acıbadem Hıper",
+   "price": 89.95,
+   "unit_price": "89,95 ₺/Kg",
+   "index_time": "19.11.2026 11:31"
+  },
+  {
+   "external_id": "1Y3Q",
+   "chain": "hakmar",
+   "depot": "Valide  Üsküdar",
+   "price": 99.95,
+   "unit_price": "99,95 ₺/Kg",
+   "index_time": "19.11.2026 11:31"
+  },
+  {
+   "external_id": "1Y3Q",
+   "chain": "sok",
+   "depot": "Rıhtım Cdkadıköy",
+   "price": 105.0,
+   "unit_price": "105,00 ₺/Kg",
+   "index_time": "19.11.2026 11:31"
+  },
+  {
+   "external_id": "1Y3Q",
+   "chain": "tarim_kredi",
+   "depot": "Istanbul Kadıköy Market",
+   "price": 79.0,
+   "unit_price": "79,00 ₺/Kg",
+   "index_time": "19.11.2026 11:31"
+  },
+  {
+   "external_id": "1YA7",
+   "chain": "a101",
+   "depot": "Şahap Gürler Kadıköy Istanbul",
+   "price": 65.0,
+   "unit_price": "162,50 ₺/Kg",
+   "index_time": "19.11.2026 11:31"
+  },
+  {
+   "external_id": "1YA7",
+   "chain": "migros",
+   "depot": "Kadıköy Çarşı M Migros",
+   "price": 62.21,
+   "unit_price": "155,52 ₺/Kg",
+   "index_time": "19.11.2026 11:31"
+  },
+  {
+   "external_id": "1YHK",
+   "chain": "carrefour",
+   "depot": "Istanbul Acıbadem Hıper",
+   "price": 174.95,
+   "unit_price": "874,75 ₺/Kg",
+   "index_time": "19.11.2026 11:30"
+  },
+  {
+   "external_id": "1YHK",
+   "chain": "migros",
+   "depot": "Kadıköy Çarşı M Migros",
+   "price": 174.9,
+   "unit_price": "874,50 ₺/Kg",
+   "index_time": "19.11.2026 11:30"
+  },
+  {
+   "external_id": "1YOW",
+   "chain": "carrefour",
+   "depot": "Istanbul Acıbadem Hıper",
+   "price": 119.95,
+   "unit_price": "119,95 ₺/Kg",
+   "index_time": "19.11.2026 11:31"
+  },
+  {
+   "external_id": "1YOW",
+   "chain": "migros",
+   "depot": "Kadıköy Çarşı M Migros",
+   "price": 119.95,
+   "unit_price": "119,95 ₺/Kg",
+   "index_time": "19.11.2026 11:31"
+  },
+  {
+   "external_id": "1YOW",
+   "chain": "sok",
+   "depot": "Rıhtım Cdkadıköy",
+   "price": 89.9,
+   "unit_price": "89,90 ₺/Kg",
+   "index_time": "19.11.2026 11:31"
+  },
+  {
+   "external_id": "1YQU",
+   "chain": "a101",
+   "depot": "Şahap Gürler Kadıköy Istanbul",
+   "price": 19.75,
+   "unit_price": "282,14 ₺/Kg",
+   "index_time": "19.11.2026 11:30"
+  },
+  {
+   "external_id": "1YQU",
+   "chain": "carrefour",
+   "depot": "Istanbul Kadıköy Moda Cad",
+   "price": 17.5,
+   "unit_price": "250,00 ₺/Kg",
+   "index_time": "19.11.2026 11:30"
+  },
+  {
+   "external_id": "1YQU",
+   "chain": "migros",
+   "depot": "Mjet Kadıköy Rasımpaşa Istanbu",
+   "price": 19.95,
+   "unit_price": "285,00 ₺/Kg",
+   "index_time": "19.11.2026 11:30"
+  },
+  {
+   "external_id": "1YQU",
+   "chain": "sok",
+   "depot": "Rıhtım Cdkadıköy",
+   "price": 19.75,
+   "unit_price": "282,14 ₺/Kg",
+   "index_time": "19.11.2026 11:30"
+  },
+  {
+   "external_id": "1YQU",
+   "chain": "tarim_kredi",
+   "depot": "Istanbul Kadıköy Market",
+   "price": 19.75,
+   "unit_price": "282,14 ₺/Kg",
+   "index_time": "19.11.2026 11:30"
+  },
+  {
+   "external_id": "1YWY",
+   "chain": "bim",
+   "depot": "Selimiye  Üsküdar",
+   "price": 35.0,
+   "unit_price": "437,50 ₺/Kg",
+   "index_time": "19.11.2026 11:30"
+  },
+  {
+   "external_id": "1YWY",
+   "chain": "carrefour",
+   "depot": "Istanbul Acıbadem Hıper",
+   "price": 39.95,
+   "unit_price": "499,38 ₺/Kg",
+   "index_time": "19.11.2026 11:30"
+  },
+  {
+   "external_id": "1YYM",
+   "chain": "carrefour",
+   "depot": "Istanbul Acıbadem Hıper",
+   "price": 43.9,
+   "unit_price": "43,90 ₺/Kg",
+   "index_time": "19.11.2026 11:31"
+  },
+  {
+   "external_id": "1YYM",
+   "chain": "migros",
+   "depot": "Mjet Kadıköy Rasımpaşa Istanbu",
+   "price": 35.0,
+   "unit_price": "35,00 ₺/Kg",
+   "index_time": "19.11.2026 11:31"
+  },
+  {
+   "external_id": "1YYM",
+   "chain": "sok",
+   "depot": "Rıhtım Cdkadıköy",
+   "price": 35.0,
+   "unit_price": "35,00 ₺/Kg",
+   "index_time": "19.11.2026 11:31"
+  },
+  {
+   "external_id": "1YYM",
+   "chain": "tarim_kredi",
+   "depot": "Istanbul Kadıköy Market",
+   "price": 32.5,
+   "unit_price": "32,50 ₺/Kg",
+   "index_time": "19.11.2026 11:31"
+  },
+  {
+   "external_id": "1Z9I",
+   "chain": "carrefour",
+   "depot": "Istanbul Acıbadem Hıper",
+   "price": 220.0,
+   "unit_price": "733,33 ₺/Kg",
+   "index_time": "19.11.2026 11:30"
+  },
+  {
+   "external_id": "1Z9I",
+   "chain": "migros",
+   "depot": "Kadıköy Çarşı M Migros",
+   "price": 219.0,
+   "unit_price": "730,00 ₺/Kg",
+   "index_time": "19.11.2026 11:30"
+  },
+  {
+   "external_id": "1ZDG",
+   "chain": "carrefour",
+   "depot": "Istanbul Acıbadem Hıper",
+   "price": 254.95,
+   "unit_price": "1.274,75 ₺/Kg",
+   "index_time": "19.11.2026 11:30"
+  },
+  {
+   "external_id": "1ZDG",
+   "chain": "migros",
+   "depot": "Mjet Kadıköy Rasımpaşa Istanbu",
+   "price": 254.95,
+   "unit_price": "1.274,75 ₺/Kg",
+   "index_time": "19.11.2026 11:30"
+  },
+  {
+   "external_id": "1ZIU",
+   "chain": "carrefour",
+   "depot": "Istanbul Acıbadem Hıper",
+   "price": 32.95,
+   "unit_price": "219,67 ₺/Kg",
+   "index_time": "19.11.2026 11:30"
+  },
+  {
+   "external_id": "1ZIU",
+   "chain": "migros",
+   "depot": "Kadıköy Çarşı M Migros",
+   "price": 32.0,
+   "unit_price": "213,33 ₺/Kg",
+   "index_time": "19.11.2026 11:30"
+  },
+  {
+   "external_id": "1ZKZ",
+   "chain": "carrefour",
+   "depot": "Istanbul Acıbadem Hıper",
+   "price": 39.95,
+   "unit_price": "235,00 ₺/Kg",
+   "index_time": "19.11.2026 11:30"
+  },
+  {
+   "external_id": "2079",
+   "chain": "carrefour",
+   "depot": "Istanbul Üsküdar Salacak Mını",
+   "price": 180.0,
+   "unit_price": "900,00 ₺/Kg",
+   "index_time": "19.11.2026 11:31"
+  },
+  {
+   "external_id": "2079",
+   "chain": "migros",
+   "depot": "Mjet Kadıköy Rasımpaşa Istanbu",
+   "price": 234.95,
+   "unit_price": "1.174,75 ₺/Kg",
+   "index_time": "19.11.2026 11:31"
+  },
+  {
+   "external_id": "209M",
+   "chain": "a101",
+   "depot": "Doğanevler Ümraniye Istanbul",
+   "price": 64.5,
+   "unit_price": "322,50 ₺/Lt",
+   "index_time": "19.11.2026 11:30"
+  },
+  {
+   "external_id": "209M",
+   "chain": "carrefour",
+   "depot": "Istanbul Acıbadem Hıper",
+   "price": 71.95,
+   "unit_price": "359,75 ₺/Lt",
+   "index_time": "19.11.2026 11:30"
+  },
+  {
+   "external_id": "209M",
+   "chain": "tarim_kredi",
+   "depot": "Istanbul Kadıköy Market",
+   "price": 56.0,
+   "unit_price": "280,00 ₺/Lt",
+   "index_time": "19.11.2026 11:30"
+  },
+  {
+   "external_id": "20HA",
+   "chain": "carrefour",
+   "depot": "Istanbul Acıbadem Hıper",
+   "price": 37.95,
+   "unit_price": "253,00 ₺/Kg",
+   "index_time": "19.11.2026 11:31"
+  },
+  {
+   "external_id": "20HA",
+   "chain": "migros",
+   "depot": "Kadıköy Caferağa M Migros",
+   "price": 37.5,
+   "unit_price": "250,00 ₺/Kg",
+   "index_time": "19.11.2026 11:31"
+  },
+  {
+   "external_id": "20ZF",
+   "chain": "carrefour",
+   "depot": "Istanbul Acıbadem Hıper",
+   "price": 49.95,
+   "unit_price": "237,86 ₺/Kg",
+   "index_time": "19.11.2026 11:31"
+  },
+  {
+   "external_id": "210O",
+   "chain": "carrefour",
+   "depot": "Istanbul Acıbadem Hıper",
+   "price": 279.95,
+   "unit_price": "888,73 ₺/Kg",
+   "index_time": "19.11.2026 11:31"
+  },
+  {
+   "external_id": "210O",
+   "chain": "migros",
+   "depot": "Kadıköy Çarşı M Migros",
+   "price": 399.95,
+   "unit_price": "1.269,68 ₺/Kg",
+   "index_time": "19.11.2026 11:31"
+  },
+  {
+   "external_id": "216F",
+   "chain": "bim",
+   "depot": "Selimiye  Üsküdar",
+   "price": 41.5,
+   "unit_price": "59,29 ₺/Kg",
+   "index_time": "19.11.2026 11:29"
+  },
+  {
+   "external_id": "216F",
+   "chain": "migros",
+   "depot": "Kadıköy Çarşı M Migros",
+   "price": 75.95,
+   "unit_price": "108,50 ₺/Kg",
+   "index_time": "19.11.2026 11:29"
+  },
+  {
+   "external_id": "21AO",
+   "chain": "bim",
+   "depot": "Selimiye  Üsküdar",
+   "price": 39.5,
+   "unit_price": "790,00 ₺/Kg",
+   "index_time": "19.11.2026 11:30"
+  },
+  {
+   "external_id": "21AO",
+   "chain": "carrefour",
+   "depot": "Istanbul Acıbadem Hıper",
+   "price": 54.95,
+   "unit_price": "1.099,00 ₺/Kg",
+   "index_time": "19.11.2026 11:30"
+  },
+  {
+   "external_id": "21DT",
+   "chain": "a101",
+   "depot": "Şahap Gürler Kadıköy Istanbul",
+   "price": 169.5,
+   "unit_price": "242,14 ₺/Kg",
+   "index_time": "19.11.2026 11:30"
+  },
+  {
+   "external_id": "21DT",
+   "chain": "carrefour",
+   "depot": "Istanbul Moda Caddesı Mını",
+   "price": 337.9,
+   "unit_price": "482,71 ₺/Kg",
+   "index_time": "19.11.2026 11:30"
+  },
+  {
+   "external_id": "21EH",
+   "chain": "a101",
+   "depot": "Şahap Gürler Kadıköy Istanbul",
+   "price": 105.0,
+   "unit_price": "7,00 ₺/Adet",
+   "index_time": "19.11.2026 11:27"
+  },
+  {
+   "external_id": "21VR",
+   "chain": "carrefour",
+   "depot": "Istanbul Kadıköy Moda Bademalt",
+   "price": 40.0,
+   "unit_price": "400,00 ₺/Kg",
+   "index_time": "19.11.2026 11:31"
+  },
+  {
+   "external_id": "21VR",
+   "chain": "tarim_kredi",
+   "depot": "Istanbul Kadıköy Market",
+   "price": 41.0,
+   "unit_price": "410,00 ₺/Kg",
+   "index_time": "19.11.2026 11:31"
+  },
+  {
+   "external_id": "2246",
+   "chain": "bim",
+   "depot": "Selimiye  Üsküdar",
+   "price": 32.0,
+   "unit_price": "45,71 ₺/Kg",
+   "index_time": "19.11.2026 11:29"
+  },
+  {
+   "external_id": "2266",
+   "chain": "a101",
+   "depot": "Şahap Gürler Kadıköy Istanbul",
+   "price": 59.5,
+   "unit_price": "59,50 ₺/Lt",
+   "index_time": "19.11.2026 11:31"
+  },
+  {
+   "external_id": "2650",
+   "chain": "bim",
+   "depot": "Selimiye  Üsküdar",
+   "price": 47.5,
+   "unit_price": "237,50 ₺/Lt",
+   "index_time": "19.11.2026 11:28"
+  },
+  {
+   "external_id": "2A0M",
+   "chain": "hakmar",
+   "depot": "Valide  Üsküdar",
+   "price": 79.95,
+   "unit_price": "199,88 ₺/Kg",
+   "index_time": "19.11.2026 11:29"
+  },
+  {
+   "external_id": "2A1X",
+   "chain": "hakmar",
+   "depot": "Valide  Üsküdar",
+   "price": 36.5,
+   "unit_price": "73,00 ₺/Kg",
+   "index_time": "19.11.2026 11:29"
+  },
+  {
+   "external_id": "2ACU",
+   "chain": "hakmar",
+   "depot": "Valide  Üsküdar",
+   "price": 875.0,
+   "unit_price": "875,00 ₺/Kg",
+   "index_time": "19.11.2026 11:29"
+  },
+  {
+   "external_id": "2AML",
+   "chain": "hakmar",
+   "depot": "Valide  Üsküdar",
+   "price": 59.75,
+   "unit_price": "298,75 ₺/Lt",
+   "index_time": "19.11.2026 11:29"
+  },
+  {
+   "external_id": "2B36",
+   "chain": "hakmar",
+   "depot": "Valide  Üsküdar",
+   "price": 18.5,
+   "unit_price": "264,29 ₺/Kg",
+   "index_time": "19.11.2026 11:29"
+  },
+  {
+   "external_id": "2BYM",
+   "chain": "hakmar",
+   "depot": "Valide  Üsküdar",
+   "price": 89.0,
+   "unit_price": "148,33 ₺/Kg",
+   "index_time": "19.11.2026 11:29"
+  },
+  {
+   "external_id": "2CRW",
+   "chain": "hakmar",
+   "depot": "Valide  Üsküdar",
+   "price": 79.0,
+   "unit_price": "5,27 ₺/Adet",
+   "index_time": "19.11.2026 11:29"
+  },
+  {
+   "external_id": "3WCC",
+   "chain": "carrefour",
+   "depot": "Istanbul Acıbadem Hıper",
+   "price": 89.9,
+   "unit_price": "89,90 ₺/Kg",
+   "index_time": "19.11.2026 11:31"
+  }
+ ]
+}

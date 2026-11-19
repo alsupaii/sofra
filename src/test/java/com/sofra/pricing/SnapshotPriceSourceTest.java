@@ -98,7 +98,7 @@ class SnapshotPriceSourceTest extends IntegrationTest {
         assertThat(result.chain().name()).isEqualTo("CarrefourSA");
         assertThat(result.lines()).allMatch(l -> l.offer().chain().code().equals("carrefour"));
         assertThat(result.missing()).isEmpty();
-        assertThat(result.total()).isEqualTo(Money.ofKurus(28973));
+        assertThat(result.total()).isEqualTo(Money.ofKurus(29809));
     }
 
     @Test
@@ -116,11 +116,13 @@ class SnapshotPriceSourceTest extends IntegrationTest {
     }
 
     @Test
-    void ramenSpringOnionIsBoughtFromHakmarAndNothingIsMissing() {
-        // Konsey 10.11, madde 2: Taze soğan CarrefourSA'da yok; yalnız Hakmar satıyor (V7: ürün 051R, 29,95 TL).
-        // Eski test "hiçbir zincirde yok" diyordu; V7 sonradan Hakmar fiyatını ekledi, yani eski varsayım bayattı.
+    void ramenSpringOnionIsBoughtFromHakmarAndOnlyTheUnpricedItemsAreMissing() {
+        // Konsey 10.11, madde 2: Taze soğan CarrefourSA'da yok; yalnız Hakmar satıyor (V7: ürün 051R, 29,95 TL;
+        // 19.11.2026 yenilemesinde de Hakmar 29,95 TL). Eski test "hiçbir zincirde yok" diyordu; V7 sonradan Hakmar
+        // fiyatını ekledi, yani eski varsayım bayattı.
+        // 19.11.2026 yenilemesi (V20): Soya filizi ve Susam yağı artık hiçbir markette fiyatlı değil; yalnız onlar eksik.
         var result = (PricingResult.Priced) strategy.price(CartLines.merge(List.of(recipe("ramen"))));
-        assertThat(result.missingNames()).isEmpty();
+        assertThat(result.missingNames()).containsExactlyInAnyOrder("Soya filizi", "Susam yağı");
         assertThat(result.total().kurus()).isPositive();
         var onion = result.lines().stream().filter(l -> l.line().ingredient().name().equals("Taze soğan")).findFirst()
                 .orElseThrow();

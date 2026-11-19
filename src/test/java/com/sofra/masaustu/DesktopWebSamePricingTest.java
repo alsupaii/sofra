@@ -61,7 +61,7 @@ class DesktopWebSamePricingTest extends IntegrationTest {
         PricingResult.Priced desktopResult = (PricingResult.Priced) desktopDefault().price(new CartItem(recipe).lines());
 
         assertThat(desktopResult.total()).isEqualTo(webResult.total());
-        assertThat(desktopResult.total().format()).isEqualTo("556,98 ₺");
+        assertThat(desktopResult.total().format()).isEqualTo("575,39 ₺");
         assertThat(desktopResult.storeCount()).isEqualTo(2).isEqualTo(webResult.storeCount());
         assertThat(desktopResult.missingNames()).isEqualTo(webResult.missingNames());
     }

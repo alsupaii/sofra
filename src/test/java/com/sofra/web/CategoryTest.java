@@ -96,15 +96,28 @@ class CategoryTest extends IntegrationTest {
         assertThat(recipes.findBySlug("arnavut-cigeri").orElseThrow().lines()).hasSize(11);
         assertThat(recipes.findBySlug("imam-bayildi").orElseThrow().lines()).hasSize(11);
         assertThat(recipes.findBySlug("kisir").orElseThrow().lines()).hasSize(11);
+        // 19.11.2026 yenilemesinden (V20) beri bu malzemelerin hiçbir markette fiyatı yok: bilinen eksik küme.
+        // Fiyatlanan her tarifte eksik malzeme bu kümenin dışına çıkamaz. Fiyatı olmayan bir malzeme tarif fiyatını
+        // bozmaz; yalnız bütün alışveriş malzemeleri bu kümedeyse tarif hiç fiyatlanamaz (ciger-sote: yalnız Karaciğer).
+        var noPriceAnywhere = java.util.Set.of("Susam yağı", "Soya filizi", "Karaciğer", "Somon", "Çipura", "Mezgit",
+                "Közlenmiş biber", "Maydanoz", "Dereotu", "Taze nane");
         for (Recipe r : recipes.findAll()) {
             assertThat(r.lines()).as(r.slug()).isNotEmpty();
-            assertThat(strategy.price(r.lines())).as(r.slug()).isInstanceOf(PricingResult.Priced.class);
+            var result = strategy.price(r.lines());
+            if (r.slug().equals("ciger-sote")) {
+                assertThat(result).as(r.slug()).isInstanceOf(PricingResult.NotInStore.class);
+                assertThat(((PricingResult.NotInStore) result).missingNames()).as(r.slug()).containsExactly("Karaciğer");
+            } else {
+                assertThat(result).as(r.slug()).isInstanceOf(PricingResult.Priced.class);
+                assertThat(((PricingResult.Priced) result).missingNames()).as(r.slug()).isSubsetOf(noPriceAnywhere);
+            }
         }
     }
 
     @Test
     void herbsNoStoreSellsShowNoPrice() throws Exception {
         assertThat(page("/tarif/kisir")).contains("Fiyatı yok", "Maydanoz", "Taze nane", "Carrefour Köftelik Bulgur 1 Kg");
-        assertThat(page("/tarif/firinda-somon")).contains("Leroy Somon Dilim 500 Gr").doesNotContain("Fiyatı yok");
+        // 19.11.2026: Somon artık hiçbir markette fiyatlı değil (Leroy Somon satırı "Fiyatı yok"); fiyatlı örnek hamsi.
+        assertThat(page("/tarif/hamsi-tava")).contains("Balık Dünyası Dondurulmuş Hamsi 500 Gr").doesNotContain("Fiyatı yok");
     }
 }

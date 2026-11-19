@@ -24,6 +24,7 @@
         <span class="tile__tag" th:if="${c.tags().contains(T(com.sofra.recipe.Goal).SPORCU)}"><svg class="icon" aria-hidden="true"><use href="/icons.svg#barbell"/></svg><th:block th:text="${T(com.sofra.recipe.Goal).SPORCU.label(lang)}">Sporcu</th:block></span>
         <span class="tile__tag" th:if="${c.tags().contains(T(com.sofra.recipe.Goal).VEGAN)}"><svg class="icon" aria-hidden="true"><use href="/icons.svg#leaf"/></svg><th:block th:text="${T(com.sofra.recipe.Goal).VEGAN.label(lang)}">Vegan</th:block></span>
         <span class="price-box" th:if="${c.priced() != null}" th:text="${c.priced().total().format(lang)}">0,00 ₺</span>
+        <span class="tile__no" th:if="${c.priced() != null and !c.priced().missing().isEmpty()}" th:text="#{common.unpricedCount(${c.priced().missing().size()})}">1 malzeme fiyatsız</span>
         <span class="tile__no" th:if="${c.priced() == null}" th:text="#{common.notInStore}">Fiyatı yok</span>
       </a>
     </li>

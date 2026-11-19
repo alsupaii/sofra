@@ -14,8 +14,8 @@ import org.springframework.transaction.annotation.Transactional;
 
 /**
  * Döngü 3: Keşfet ve Tüm tarifler sayfasının giriş cümlesi tek mağaza adı yazmasın, tarifler birden çok mağazadan
- * fiyat alıyorsa. Tohum verisinde 58 tarif dört mağazadan fiyat alır; seçili mağaza CarrefourSA önce yazılır, gerisi
- * ada göre sıralanır.
+ * fiyat alıyorsa. Tohum verisinde 58 tarif yedi mağazadan fiyat alır (19.11.2026 yenilemesi, V20); seçili
+ * mağaza CarrefourSA önce yazılır, gerisi ada göre sıralanır.
  */
 @Transactional
 class StoreLedeTest extends IntegrationTest {
@@ -42,22 +42,22 @@ class StoreLedeTest extends IntegrationTest {
     @Test
     void listLedeNamesEveryStoreWhenRecipesSpanStores() throws Exception {
         String html = page("/tarifler", TR);
-        assertThat(html).contains("Fiyatlar şu mağazalardan: CarrefourSA + A101 + Hakmar + Tarım Kredi.");
+        assertThat(html).contains("Fiyatlar şu mağazalardan: CarrefourSA + A101 + BİM + Hakmar + Migros + Tarım Kredi + ŞOK.");
         assertThat(html).doesNotContain("Fiyatlar CarrefourSA mağazasından");
     }
 
     @Test
     void exploreLedeNamesEveryStoreWhenRecipesSpanStores() throws Exception {
         String html = page("/", TR);
-        assertThat(html).contains("Malzemeler CarrefourSA + A101 + Hakmar + Tarım Kredi fiyatıyla sepete gelir.");
+        assertThat(html).contains("Malzemeler CarrefourSA + A101 + BİM + Hakmar + Migros + Tarım Kredi + ŞOK fiyatıyla sepete gelir.");
         assertThat(html).doesNotContain("Malzemeler CarrefourSA fiyatıyla");
     }
 
     @Test
     void englishLedesNameEveryStore() throws Exception {
-        assertThat(page("/tarifler", EN)).contains("Prices from these stores: CarrefourSA + A101 + Hakmar + Tarım Kredi.")
+        assertThat(page("/tarifler", EN)).contains("Prices from these stores: CarrefourSA + A101 + BİM + Hakmar + Migros + Tarım Kredi + ŞOK.")
                 .doesNotContain("Prices from CarrefourSA.");
-        assertThat(page("/", EN)).contains("at CarrefourSA + A101 + Hakmar + Tarım Kredi prices.");
+        assertThat(page("/", EN)).contains("at CarrefourSA + A101 + BİM + Hakmar + Migros + Tarım Kredi + ŞOK prices.");
     }
 
     @Test

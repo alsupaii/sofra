@@ -19,7 +19,7 @@
           <span class="plate" th:attr="data-vt=${c.recipe().slug()}"><img th:src="@{${c.recipe().photoPath()}}" alt="" width="720" height="720" draggable="false"></span>
           <span class="plate-card__name" th:text="${c.recipe().title()}">Tarif adı</span>
           <span class="plate-card__meta"><span th:text="#{common.minutes(${c.recipe().cookMinutes()})}">80 dk</span><span th:text="#{common.serves(${c.recipe().servings()})}">6 kişilik</span></span>
-          <span class="tag tag--small" th:if="${c.priced() != null}"><span class="tag__p" th:text="${c.priced().total().format(lang)}">0,00 ₺</span><span class="tag__s" th:text="${c.priced().storeCount() > 1} ? #{common.stores(${c.priced().storeCount()})} : ${c.priced().singleStoreName()}">CarrefourSA</span></span>
+          <span class="tag tag--small" th:if="${c.priced() != null}"><span class="tag__p" th:text="${c.priced().total().format(lang)}">0,00 ₺</span><span class="tag__s" th:text="${c.priced().storeCount() > 1} ? #{common.stores(${c.priced().storeCount()})} : ${c.priced().singleStoreName()}">CarrefourSA</span><span class="tag__s" th:if="${!c.priced().missing().isEmpty()}" th:text="#{common.unpricedCount(${c.priced().missing().size()})}">1 malzeme fiyatsız</span></span>
         </a>
       </li>
     </ol>

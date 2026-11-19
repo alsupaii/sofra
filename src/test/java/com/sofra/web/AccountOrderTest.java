@@ -90,7 +90,7 @@ class AccountOrderTest extends IntegrationTest {
         mvc.perform(post("/sepet/ekle/etli-kuru-fasulye").param("kisi", "6").session(session));
         String pay = mvc.perform(get("/odeme").session(session)).andExpect(status().isOk())
                 .andReturn().getResponse().getContentAsString();
-        assertThat(pay).contains("Demo: ödeme yok.", "Siparişi simüle et", "556,98 ₺", "CarrefourSA")
+        assertThat(pay).contains("Demo: ödeme yok.", "Siparişi simüle et", "575,39 ₺", "CarrefourSA")
                 .doesNotContain("name=\"adres\"", "name=\"telefon\"", "name=\"kartNo\"", "name=\"cvc\"", "cc-number");
 
         String location = mvc.perform(validOrder(session)).andExpect(redirectedUrlPattern("/siparis/*?yeni=1"))
@@ -99,7 +99,7 @@ class AccountOrderTest extends IntegrationTest {
         var order = jdbc.queryForMap("SELECT id, total_kurus, item_count, address, phone, card_last4, status FROM orders");
         Long sum = jdbc.queryForObject("SELECT SUM(line_total_kurus) FROM order_item", Long.class);
         Integer lines = jdbc.queryForObject("SELECT COUNT(*) FROM order_item", Integer.class);
-        assertThat(order.get("total_kurus")).isEqualTo(55698L).isEqualTo(sum);
+        assertThat(order.get("total_kurus")).isEqualTo(57539L).isEqualTo(sum);
         assertThat(order.get("item_count")).isEqualTo(lines);
         // Konsey kararı 09.11: formda gönderilse bile adres, telefon ve kart saklanmaz
         assertThat(order.get("address")).isNull();
@@ -108,13 +108,13 @@ class AccountOrderTest extends IntegrationTest {
         assertThat(order.get("status")).isEqualTo("ALINDI");
 
         String done = mvc.perform(get(location).session(session)).andReturn().getResponse().getContentAsString();
-        assertThat(done).contains("Siparişin alındı!", "556,98 ₺", "Etli kuru fasulye (6 kişi)", "teslimat yapılmaz")
+        assertThat(done).contains("Siparişin alındı!", "575,39 ₺", "Etli kuru fasulye (6 kişi)", "teslimat yapılmaz")
                 .doesNotContain("4242", "Dudullu", "0532");
         mvc.perform(get("/sepet").session(session)).andExpect(
                 org.springframework.test.web.servlet.result.MockMvcResultMatchers.content()
                         .string(org.hamcrest.Matchers.containsString("Sepetin boş")));
         assertThat(mvc.perform(get("/hesap").session(session)).andReturn().getResponse().getContentAsString())
-                .contains("Sipariş #" + order.get("id"), "556,98 ₺", "Sipariş alındı");
+                .contains("Sipariş #" + order.get("id"), "575,39 ₺", "Sipariş alındı");
     }
 
     @Test

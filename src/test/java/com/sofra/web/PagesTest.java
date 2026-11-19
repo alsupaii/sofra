@@ -36,7 +36,7 @@ class PagesTest extends IntegrationTest {
                 .andExpect(content().string(containsString("Mercimek çorbası")))
                 .andExpect(content().string(containsString("Menemen")))
                 .andExpect(content().string(containsString("Şehriyeli pirinç pilavı")))
-                .andExpect(content().string(containsString("556,98 ₺")))
+                .andExpect(content().string(containsString("575,39 ₺")))
                 .andExpect(content().string(containsString("80 dk")))
                 .andExpect(content().string(containsString("6 kişilik")))
                 .andExpect(content().string(containsString("/img/recipes/etli-kuru-fasulye-cizim.jpg")));
@@ -47,7 +47,7 @@ class PagesTest extends IntegrationTest {
         String html = mvc.perform(get("/tarif/etli-kuru-fasulye")).andExpect(status().isOk())
                 .andReturn().getResponse().getContentAsString();
         assertThat(html).contains("Alışveriş listesi", "Evde olması beklenenler", "Biber salçası", "Tarifin aslı: yemek.com",
-                "https://www.yemek.com/tarif/etli-kuru-fasulye/", "556,98 ₺", "6</b> kişi",
+                "https://www.yemek.com/tarif/etli-kuru-fasulye/", "575,39 ₺", "6</b> kişi",
                 "Kuru Fasulye 1 Kg, 2 su bardağı kullanılır", "(Tarım Kredi)");
         // Konsey 10.11: Dana kuşbaşı CarrefourSA'da yok, Tarım Kredi'den alınır; artık "yok" listesinde değil.
         assertThat(html).doesNotContain("Hiçbir markette fiyatı yok");
@@ -109,7 +109,7 @@ class PagesTest extends IntegrationTest {
         // 2 + 2 su bardağı = 760 g: 1 kg paket yeter. Tereyağı 1 + 5 kaşık = 90 g: 100 g paket 1 tane yeter.
  // aynı malzeme iki tarifte geçerse miktarlar toplanır ve iki tarifte de toplam yazar.
         assertThat(html).contains("CarrefourSA", "Kuru Fasulye 1 Kg, 4 su bardağı kullanılır",
-                "6 yemek kaşığı kullanılır", "656,85 ₺", "Etsiz kuru fasulye ile ortak. Miktarlar toplandı, bir kez alınır.");
+                "6 yemek kaşığı kullanılır", "678,62 ₺", "Etsiz kuru fasulye ile ortak. Miktarlar toplandı, bir kez alınır.");
         assertThat(html).doesNotContain("Kuru Fasulye 1 Kg x2");
     }
 
@@ -121,9 +121,9 @@ class PagesTest extends IntegrationTest {
 
         mvc.perform(get("/sepet").session(session)).andExpect(status().isOk())
                 .andExpect(content().string(containsString("CarrefourSA")))
-                .andExpect(content().string(containsString("556,98 ₺")))
+                .andExpect(content().string(containsString("575,39 ₺")))
                 .andExpect(content().string(containsString("tahmini")))
-                .andExpect(content().string(containsString("15.10.2026")))
+                .andExpect(content().string(containsString("19.11.2026")))
                 .andExpect(content().string(containsString("Kuru Fasulye 1 Kg, 2 su bardağı kullanılır")))
                 .andExpect(content().string(containsString("marketfiyati.org.tr")));
     }
@@ -148,7 +148,7 @@ class PagesTest extends IntegrationTest {
 
         String html = mvc.perform(get("/sepet").session(session)).andExpect(status().isOk())
                 .andReturn().getResponse().getContentAsString();
-        assertThat(html).contains("<details class=\"group\"", "data-key=\"r-etsiz-kuru-fasulye\"", "289,73 ₺",
+        assertThat(html).contains("<details class=\"group\"", "data-key=\"r-etsiz-kuru-fasulye\"", "298,09 ₺",
                 "Evde var, çıkar");
     }
 
@@ -177,7 +177,7 @@ class PagesTest extends IntegrationTest {
 
         mvc.perform(post("/sepet/cikar/etli-kuru-fasulye").session(session)).andExpect(redirectedUrl("/sepet"));
         String html = mvc.perform(get("/sepet").session(session)).andReturn().getResponse().getContentAsString();
-        assertThat(html).doesNotContain("Dana kuşbaşı").contains("Etsiz kuru fasulye", "289,73 ₺");
+        assertThat(html).doesNotContain("Dana kuşbaşı").contains("Etsiz kuru fasulye", "298,09 ₺");
 
         mvc.perform(post("/sepet/cikar/etsiz-kuru-fasulye").session(session));
         mvc.perform(get("/sepet").session(session)).andExpect(content().string(containsString("Sepetin boş")));
@@ -191,12 +191,12 @@ class PagesTest extends IntegrationTest {
 
         mvc.perform(post("/sepet/evde-var/" + paste).session(session)).andExpect(redirectedUrl("/sepet"));
         String html = mvc.perform(get("/sepet").session(session)).andReturn().getResponse().getContentAsString();
-        assertThat(html).doesNotContain("Tat Tatlı Biber Salçası Cam 550 Gr").contains("457,03 ₺", "Evde var", "Listeye geri al");
+        assertThat(html).doesNotContain("Tat Tatlı Biber Salçası Cam 550 Gr").contains("465,39 ₺", "Evde var", "Listeye geri al");
 
         mvc.perform(post("/sepet/geri-al/" + paste).session(session)).andExpect(redirectedUrl("/sepet"));
         mvc.perform(get("/sepet").session(session))
                 .andExpect(content().string(containsString("Tat Tatlı Biber Salçası Cam 550 Gr")))
-                .andExpect(content().string(containsString("556,98 ₺")));
+                .andExpect(content().string(containsString("575,39 ₺")));
     }
 
     @Test
@@ -236,7 +236,7 @@ class PagesTest extends IntegrationTest {
     void footerShowsVersionAndPriceDate() throws Exception {
         mvc.perform(get("/").cookie(new jakarta.servlet.http.Cookie("sofra_tanitim", "1"))).andExpect(status().isOk())
                 .andExpect(content().string(containsString("Sürüm")))
-                .andExpect(content().string(containsString("Fiyat tarihi: 16.10.2026")));
+                .andExpect(content().string(containsString("Fiyat tarihi: 19.11.2026")));
     }
 
     @Test
@@ -244,8 +244,8 @@ class PagesTest extends IntegrationTest {
         mvc.perform(get("/health")).andExpect(status().isOk())
                 .andExpect(jsonPath("$.status", is("UP")))
                 .andExpect(jsonPath("$.recipes", is(58)))
-                .andExpect(jsonPath("$.prices", is(265)))
-                .andExpect(jsonPath("$.priceDate", is("16.10.2026")));
+                .andExpect(jsonPath("$.prices", is(291)))
+                .andExpect(jsonPath("$.priceDate", is("19.11.2026")));
     }
 
     @Test

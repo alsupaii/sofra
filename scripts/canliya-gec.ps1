@@ -3,12 +3,16 @@
 #   2) sofra veritabaninin soguk yedegini alir (~/.sofra/yedek).
 #   3) Calisan eski Sofra'yi durdurur, yeni jar'i ~/.sofra/app altina kopyalar ve baslatir (port 8090).
 #   4) /health cevap verene kadar bekler.
-#   5) Sofra tuneli (cloudflared, izleme portu 20242) kapaliysa acar. Bekci'nin tuneline (20241) dokunmaz.
-#   6) Tunel adresini yazar ve ~/.sofra/adres.txt dosyasina kaydeder.
+#   5) Yalniz -Tunel verilirse: Sofra tuneli (cloudflared, izleme portu 20242) kapaliysa acar. Bekci'nin tuneline (20241) dokunmaz.
+#   6) Yalniz -Tunel verilirse: tunel adresini yazar ve ~/.sofra/adres.txt dosyasina kaydeder.
+# Varsayilan: tunel ACILMAZ, Sofra yalniz bu bilgisayarda calisir (Samet 19.11: internete acma yok).
+param([switch]$Tunel)
 $ErrorActionPreference = 'Stop'
 $root = Join-Path $HOME '.sofra'
 $proje = Split-Path $PSScriptRoot -Parent
-$jar = Join-Path $proje 'target\sofra-0.1.0-SNAPSHOT.jar'
+# Surum numarasi degisir (0.1.0 -> 0.2.0); adi sabit yazma. .original dosyasi Spring'in ham jar'idir, alinmaz.
+$jar = Get-ChildItem (Join-Path $proje 'target') -Filter 'sofra-*.jar' -ErrorAction SilentlyContinue | Select-Object -First 1 -ExpandProperty FullName
+if (-not $jar) { $jar = Join-Path $proje 'target\sofra-*.jar' }
 $java = 'C:\Program Files\Eclipse Adoptium\jdk-21.0.11.10-hotspot\bin\java.exe'
 $mysqlBin = 'C:\Program Files\MySQL\MySQL Server 8.0\bin'
 $port = 8090
@@ -73,6 +77,7 @@ if (-not $h) {
   throw "Sofra 120 saniyede acilmadi. Gunluk: $app\app.log"
 }
 Write-Output "Sofra calisiyor: tarif $($h.recipes), fiyat $($h.prices), fiyat tarihi $($h.priceDate), surum $($h.version)"
+if (-not $Tunel) { Write-Output "Tunel acilmadi (yalniz yerel): http://127.0.0.1:$port"; return }
 
 # 5) Tunel
 $url = $null
