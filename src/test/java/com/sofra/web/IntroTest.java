@@ -89,4 +89,26 @@ class IntroTest extends IntegrationTest {
         assertThat(mvc.perform(get("/tarif/fit-nugget")).andReturn().getResponse().getContentAsString())
                 .contains("Yulaf Ezmesi", "köri");
     }
+
+    /** Fiyat sözü doğru olsun: seçili mağaza önce, satmıyorsa başka mağaza ve adı. "Tek mağazaya bağlı" yok. */
+    @Test
+    void priceWordingMatchesTheFallbackRule() throws Exception {
+        Cookie en = new Cookie(SettingsController.LANG, "en");
+        String tr = mvc.perform(get("/tanitim")).andReturn().getResponse().getContentAsString();
+        assertThat(tr).contains("Her malzeme <b>CarrefourSA</b> fiyatıyla sepetine gelir.",
+                "O mağazada yoksa fiyatı başka mağazadan gelir ve adı yazılır.");
+        String enHtml = mvc.perform(get("/tanitim").cookie(en)).andReturn().getResponse().getContentAsString();
+        assertThat(enHtml).contains("Each ingredient goes to your cart at <b>CarrefourSA</b> prices.",
+                "If that store does not sell it, the price comes from another store and its name is shown.");
+        String credits = mvc.perform(get("/gorseller").cookie(new Cookie(IntroController.SEEN, "1")))
+                .andReturn().getResponse().getContentAsString();
+        assertThat(credits).contains("Her malzeme seçili mağazanın fiyatıyla yazılır.",
+                "O mağaza satmıyorsa fiyat satan başka bir mağazadan gelir ve mağazanın adı yazılır.")
+                .doesNotContain("tek mağazaya bağlıdır");
+        String creditsEn = mvc.perform(get("/gorseller").cookie(en, new Cookie(IntroController.SEEN, "1")))
+                .andReturn().getResponse().getContentAsString();
+        assertThat(creditsEn).contains("Each ingredient is priced at the selected store.",
+                "the price comes from another store that does, and that store is named.")
+                .doesNotContain("connects to one store");
+    }
 }
