@@ -29,7 +29,7 @@
 
     <aside class="card summary" aria-labelledby="sum-title">
       <h2 id="sum-title" th:text="#{pay.summary}">Sipariş özeti</h2>
-      <p class="summary__chain"><svg class="icon" aria-hidden="true"><use href="/icons.svg#storefront"/></svg><span th:text="${priced.chain().name()}">Migros</span></p>
+      <p class="summary__chain"><svg class="icon" aria-hidden="true"><use href="/icons.svg#storefront"/></svg><span th:text="${priced.storeCount() > 1} ? ${#strings.listJoin(shares.![chain().name()], ' + ')} : ${priced.singleStoreName()}">Migros</span></p>
       <ul class="summary__dishes">
         <li th:each="r : ${recipes}"><span class="plate plate--mini"><img th:src="@{${r.photoPath()}}" alt="" width="720" height="720"></span><span th:text="${r.title()} + ', ' + #{common.peoplePlain(${r.servings()})}">Menemen, 2 kişi</span></li>
       </ul>
@@ -47,7 +47,7 @@
   <div class="bar__in">
     <div class="bar__sum">
       <span class="bar__t" th:text="${priced.total().format(lang)}">0,00 ₺</span>
-      <small th:text="#{pay.barNote(${priced.chain().name()})}">Migros, demo ödeme</small>
+      <small th:text="${priced.storeCount() > 1} ? #{pay.barNoteStores(${priced.storeCount()})} : #{pay.barNote(${priced.singleStoreName()})}">Migros, demo ödeme</small>
     </div>
     <button class="add" type="submit" form="pay" data-sound="add"><svg class="icon" aria-hidden="true"><use href="/icons.svg#check"/></svg><th:block th:text="#{pay.submit}">Siparişi ver</th:block></button>
   </div>

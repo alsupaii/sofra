@@ -82,6 +82,6 @@ final class IngredientTableModel extends AbstractTableModel {
         if (!r.wanted()) {
             return r.line().atHome() ? "Evde var sayılır (yoksa işaretle, alınır)" : "Çıkarıldı (istenmiyor)";
         }
-        return r.priced() == null ? "Bu mağazada yok" : r.priced().buyText();
+        return r.priced() == null ? "Hiçbir markette fiyatı yok" : r.priced().buyText();
     }
 }

@@ -395,12 +395,13 @@ final class SofraPencere extends JFrame {
     private static void showTotal(PricingResult result, JLabel total, JLabel note, String prefix) {
         switch (result) {
             case PricingResult.Priced p -> {
-                total.setText(prefix + ": " + p.total().format() + "  ·  " + p.chain().name());
-                note.setText(p.missing().isEmpty() ? " " : "Bu mağazada yok: " + String.join(", ", p.missingNames()));
+                total.setText(prefix + ": " + p.total().format() + "  ·  "
+                        + (p.storeCount() > 1 ? p.storeCount() + " market" : p.singleStoreName()));
+                note.setText(p.missing().isEmpty() ? " " : "Hiçbir markette fiyatı yok: " + String.join(", ", p.missingNames()));
             }
             case PricingResult.NotInStore n -> {
-                total.setText(prefix + ": bu mağazada fiyat yok");
-                note.setText("Mağazada yok: " + String.join(", ", n.missingNames()));
+                total.setText(prefix + ": hiçbir markette fiyatı yok");
+                note.setText("Hiçbir markette fiyatı yok: " + String.join(", ", n.missingNames()));
             }
             case PricingResult.NothingToBuy x -> {
                 total.setText(prefix + ": alınacak malzeme yok");

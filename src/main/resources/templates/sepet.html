@@ -17,7 +17,7 @@
     <header class="cart__head">
       <p class="eyebrow" th:text="#{cart.eyebrow}">Alışveriş</p>
       <h1 th:if="${priced}" th:text="#{cart.ready}">Sepetin hazır</h1>
-      <h1 th:if="${notInStore}" th:text="#{cart.notInStore}">Bu ürünler mağazada yok</h1>
+      <h1 th:if="${notInStore}" th:text="#{cart.notInStore}">Hiçbir markette fiyatı yok</h1>
       <h1 th:if="${nothingToBuy}" th:text="#{cart.nothing}">Alınacak bir şey kalmadı</h1>
       <p th:if="${priced}" th:text="#{cart.summary(${priced.lines().size()}, ${priced.chain().name()}, ${priceDate})}">5 ürün, CarrefourSA fiyatlarıyla. Fiyatlar 15.10.2026 tarihli.</p>
       <p class="stores" th:if="${shares != null and shares.size() > 1}"><svg class="icon" aria-hidden="true"><use href="/icons.svg#storefront"/></svg><th:block th:text="#{store.label}">Mağazalar:</th:block> <th:block th:each="s, st : ${shares}"><b th:text="#{store.share(${s.chain().name()}, ${s.items()})}">CarrefourSA: 7 ürün</b><th:block th:unless="${st.last}"> · </th:block></th:block></p>
@@ -66,7 +66,7 @@
       </div>
     </section>
 
-    <p class="note" th:text="#{cart.note(${storeName}, ${priceDate ?: footerPriceDate})}">Toplam tahminidir.</p>
+    <p class="note" th:if="${priced != null}" th:text="${priced != null and priced.storeCount() > 1} ? #{cart.noteStores(${priceDate ?: footerPriceDate})} : #{cart.note(${storeName}, ${priceDate ?: footerPriceDate})}">Toplam tahminidir.</p>
     <a class="btn btn--ghost" th:href="@{/}" th:text="#{cart.addMore}">Başka tarif ekle</a>
   </th:block>
   <footer th:replace="~{fragments/chrome :: foot}"></footer>
@@ -76,7 +76,7 @@
   <div class="bar__in">
     <div class="bar__sum">
       <span class="bar__t" th:text="${priced.total().format(lang)}">0,00 ₺</span>
-      <small th:text="#{common.estimate(${priced.chain().name()})}">CarrefourSA, tahmini</small>
+      <small th:text="${priced.storeCount() > 1} ? #{common.estimateStores(${priced.storeCount()})} : #{common.estimate(${priced.singleStoreName()})}">CarrefourSA, tahmini</small>
     </div>
     <a class="add" th:href="@{/odeme}" data-sound="add"><svg class="icon" aria-hidden="true"><use href="/icons.svg#credit-card"/></svg><th:block th:text="#{cart.checkout}">Siparişe geç</th:block></a>
   </div>

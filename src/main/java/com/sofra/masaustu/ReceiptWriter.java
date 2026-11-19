@@ -39,11 +39,11 @@ public final class ReceiptWriter {
                                 line.offer().chain().name(), line.lineTotal().format()));
                     }
                     if (!p.missing().isEmpty()) {
-                        out.write("\nMağazada yok: " + String.join(", ", p.missingNames()) + "\n");
+                        out.write("\nHiçbir markette fiyatı yok: " + String.join(", ", p.missingNames()) + "\n");
                     }
                     out.write("\nTOPLAM: " + p.total().format() + "\n");
                 }
-                case PricingResult.NotInStore n -> out.write("  Mağazada yok: " + String.join(", ", n.missingNames()) + "\n");
+                case PricingResult.NotInStore n -> out.write("  Hiçbir markette fiyatı yok: " + String.join(", ", n.missingNames()) + "\n");
                 case PricingResult.NothingToBuy x -> out.write("  Alınacak malzeme yok.\n");
             }
             out.write("\nFiyatlar marketfiyati.org.tr anlık görüntüsünden. Ödeme alınmaz.\n");

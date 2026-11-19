@@ -15,6 +15,16 @@ public sealed interface PricingResult {
         public List<String> missingNames() {
             return missing.stream().map(l -> l.ingredient().name()).toList();
         }
+
+        /** Toplamın kaç farklı mağazadan geldiği. Birden çoksa toplamın yanına tek mağaza adı yazılmaz. */
+        public int storeCount() {
+            return (int) lines.stream().map(l -> l.offer().chain().id()).distinct().count();
+        }
+
+        /** Toplamın tek mağazadan geldiği durumda o mağazanın adı (seçili mağaza değil, gerçekten alınan yer). */
+        public String singleStoreName() {
+            return storeCount() == 1 ? lines.get(0).offer().chain().name() : chain.name();
+        }
     }
 
     /** Alınacak malzemelerin hiçbiri mağazada yok. */

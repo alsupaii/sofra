@@ -41,6 +41,10 @@ public class OrderRepository {
             return cancelled() ? "İptal edildi" : "Sipariş alındı";
         }
 
+        Summary withChainName(String name) {
+            return new Summary(id, name, status, total, itemCount, deliverySlot, createdAt, recipes);
+        }
+
         Summary withRecipes(String text) {
             return new Summary(id, chainName, status, total, itemCount, deliverySlot, createdAt, text);
         }
@@ -83,10 +87,10 @@ public class OrderRepository {
         }
         // Malzeme adı her zaman Türkçe saklanır (ekran İngilizce olsa da); gösterimde items(..., lang) çevirir.
         for (PricedLine pl : lines) {
-            jdbc.update("INSERT INTO order_item (order_id, product_id, ingredient_name, product_title, amount_text, "
-                    + "line_total_kurus) SELECT ?, ?, name, ?, ?, ? FROM ingredient WHERE id = ?", orderId,
-                    pl.offer().product().id(), pl.offer().product().displayTitle(), pl.amountText(),
-                    pl.lineTotal().kurus(), pl.line().ingredient().id());
+            jdbc.update("INSERT INTO order_item (order_id, product_id, chain_id, ingredient_name, product_title, "
+                    + "amount_text, line_total_kurus) SELECT ?, ?, ?, name, ?, ?, ? FROM ingredient WHERE id = ?",
+                    orderId, pl.offer().product().id(), pl.offer().chain().id(), pl.offer().product().displayTitle(),
+                    pl.amountText(), pl.lineTotal().kurus(), pl.line().ingredient().id());
         }
         return orderId;
     }
@@ -114,7 +118,8 @@ public class OrderRepository {
      * v_order_summary tarif listesini Türkçe yazar ("Menemen (2 kişi)"). İngilizcede aynı liste
      * İngilizce tarif adlarıyla yeniden kurulur: "Menemen (2 people)".
      */
-    private Summary localized(Summary s, Lang lang) {
+    private Summary localized(Summary summary, Lang lang) {
+        Summary s = withAllStores(summary);
         if (lang != Lang.EN) {
             return s;
         }
@@ -125,6 +130,24 @@ public class OrderRepository {
                 (rs, n) -> rs.getString("t") + " (" + rs.getInt("servings")
                         + (rs.getInt("servings") == 1 ? " person)" : " people)"), s.id()));
         return s.withRecipes(recipes);
+    }
+
+    /**
+     * Sipariş tek mağaza adı saklar (öncelikli mağaza). Satırlar başka mağazadan da gelmiş olabilir; toplamın yanında
+     * yalnız öncelikli mağaza yazmasın diye ürünlerin mağazaları okunur. Birden çoksa "A + B" yazılır.
+     */
+    private Summary withAllStores(Summary s) {
+        List<String> names = jdbc.queryForList("""
+                SELECT DISTINCT c.name FROM order_item oi JOIN store_chain c ON c.id = oi.chain_id
+                WHERE oi.order_id = ?""", String.class, s.id());
+        if (names.size() < 2 || !names.contains(s.chainName())) {
+            return s;
+        }
+        List<String> ordered = new java.util.ArrayList<>(names);
+        ordered.remove(s.chainName());
+        ordered.sort(String::compareTo);
+        ordered.add(0, s.chainName());
+        return s.withChainName(String.join(" + ", ordered));
     }
 
     public Delivery delivery(long orderId) {

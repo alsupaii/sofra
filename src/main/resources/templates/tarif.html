@@ -11,7 +11,7 @@
       <span class="plate plate--hero" th:attr="data-vt=${recipe.slug()}"><img th:src="@{${recipe.photoPath()}}" th:alt="#{recipe.photoAlt(${recipe.title()})}" width="720" height="720"></span>
       <div class="tag tag--hero" data-region="tag" th:if="${priced != null}">
         <span class="tag__p" th:text="${priced.total().format(lang)}">0,00 ₺</span>
-        <span class="tag__s" th:text="${priced.chain().name()} + ', ' + #{common.serves(${recipe.servings()})}">CarrefourSA, 6 kişilik</span>
+        <span class="tag__s" th:text="(${priced.storeCount() > 1} ? #{common.stores(${priced.storeCount()})} : ${priced.singleStoreName()}) + ', ' + #{common.serves(${recipe.servings()})}">CarrefourSA, 6 kişilik</span>
       </div>
     </div>
 
@@ -30,7 +30,7 @@
 
       <p class="stores" th:if="${shares != null and shares.size() > 1}"><svg class="icon" aria-hidden="true"><use href="/icons.svg#storefront"/></svg><th:block th:text="#{store.label}">Mağazalar:</th:block> <th:block th:each="s, st : ${shares}"><b th:text="#{store.share(${s.chain().name()}, ${s.items()})}">CarrefourSA: 7 ürün</b><th:block th:unless="${st.last}"> · </th:block></th:block></p>
       <p class="warn" th:if="${priced != null and !priced.missing().isEmpty()}" th:text="#{recipe.missing(${#strings.listJoin(priced.missingNames(), ', ')})}">Hiçbir markette fiyatı yok: Safran. Pazardan ya da manavdan al; fiyata girmedi.</p>
-      <p class="warn" th:if="${notInStore != null}" th:text="#{recipe.noneInStore}">Bu tarifin malzemeleri mağazada yok.</p>
+      <p class="warn" th:if="${notInStore != null}" th:text="#{recipe.noneInStore}">Hiçbir markette fiyatı yok: bu tarifin malzemeleri.</p>
 
       <section class="card">
         <h2 th:text="#{recipe.shopping}">Alışveriş listesi</h2>
@@ -60,7 +60,7 @@
   <div class="bar__in">
     <div class="bar__sum">
       <span class="bar__t" th:text="${priced != null} ? ${priced.total().format(lang)} : #{recipe.noPrice}">0,00 ₺</span>
-      <small th:text="${priced != null} ? #{common.estimate(${priced.chain().name()})} : #{common.notInStore}">Tahmini</small>
+      <small th:text="${priced == null} ? #{common.notInStore} : (${priced.storeCount() > 1} ? #{common.estimateStores(${priced.storeCount()})} : #{common.estimate(${priced.singleStoreName()})})">Tahmini</small>
     </div>
     <button class="add" type="submit" data-sound="add">
       <svg class="icon" aria-hidden="true"><use href="/icons.svg#shopping-cart-simple"/></svg>
