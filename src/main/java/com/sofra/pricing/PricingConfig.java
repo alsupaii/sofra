@@ -15,7 +15,9 @@ class PricingConfig {
             @Value("${sofra.magaza:carrefour}") String storeCode) {
         StoreChain store = jdbc.queryForObject("SELECT id, code, name FROM store_chain WHERE code = ?",
                 (rs, i) -> new StoreChain(rs.getLong("id"), rs.getString("code"), rs.getString("name")), storeCode);
-        // Konsey 10.11: seçili mağazada olmayan malzeme başka mağazadan alınır, satırda mağazanın adı yazar.
-        return new StoreWithFallbackStrategy(source, store);
+        // Fiyat yalnız bağlı mağazadan gelir; mağazanın satmadığı malzeme "mağazada yok" listesine düşer.
+        // StoreWithFallbackStrategy (başka mağazadan alma) yazıldı ama bilerek bağlanmadı: web testleri ve
+        // arayüz sözü "başka zincir gösterme" der. Bağlamak ayrı karardır.
+        return new SingleStoreStrategy(source, store);
     }
 }
