@@ -7,11 +7,14 @@
 <main class="list">
   <header class="list__head">
     <p class="eyebrow" th:text="#{list.eyebrow}">Tarif defteri</p>
-    <h1 th:text="${chosen != null} ? #{list.titleOf(${chosen.label(lang)})} : #{list.all}">Tüm tarifler</h1>
+    <h1 th:text="${budget != null} ? #{list.titleBudget(${budget})} : (${chosen != null} ? #{list.titleOf(${chosen.label(lang)})} : #{list.all})">Tüm tarifler</h1>
     <p class="lede" th:utext="${storeMulti} ? #{list.ledeStores(${total}, ${storeLabel})} : #{list.lede(${total}, ${storeLabel})}">16 tarif. Fiyatlar CarrefourSA mağazasından.</p>
     <nav class="filters" th:aria-label="#{list.filter}">
-      <a class="filter" th:href="@{/tarifler}" th:attr="aria-current=${chosen == null} ? 'true' : null" th:text="#{list.everything}">Tümü</a>
-      <a class="filter" th:each="g : ${goals}" th:href="@{/tarifler(hedef=${g.code()})}" th:attr="aria-current=${chosen == g} ? 'true' : null" th:text="${g.label(lang)}">Sporcu</a>
+      <a class="filter" th:href="@{/tarifler}" th:attr="aria-current=${chosen == null and budget == null} ? 'true' : null" th:text="#{list.everything}">Tümü</a>
+      <a class="filter" th:each="g : ${goals}" th:href="@{/tarifler(hedef=${g.code()})}" th:attr="aria-current=${chosen == g and budget == null} ? 'true' : null" th:text="${g.label(lang)}">Sporcu</a>
+    </nav>
+    <nav class="filters" th:if="${!budgets.isEmpty()}" th:aria-label="#{budget.title}">
+      <a class="filter" th:each="b : ${budgets}" th:href="@{/tarifler(butce=${b.lira()})}" th:attr="aria-current=${budget == b.lira()} ? 'true' : null" th:text="#{budget.under(${b.lira()})}">300 ₺ altı</a>
     </nav>
   </header>
 

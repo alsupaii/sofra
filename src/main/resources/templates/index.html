@@ -26,6 +26,28 @@
     <button class="carousel__nav carousel__nav--next" type="button" data-carousel-next th:aria-label="#{explore.next}"><svg class="icon" aria-hidden="true"><use href="/icons.svg#arrow-right"/></svg></button>
   </section>
 
+  <section class="market" th:if="${!drops.isEmpty() or !budgets.isEmpty()}">
+    <div class="card market__drops" th:if="${!drops.isEmpty()}">
+      <h2><svg class="icon" aria-hidden="true"><use href="/icons.svg#sparkle"/></svg><th:block th:text="#{market.title}">Bugün ucuzlayanlar</th:block></h2>
+      <p class="hint" th:text="#{market.sub(${footerPriceDate})}">20.11.2026 fiyatı, bir önceki fiyata göre.</p>
+      <ul class="drops">
+        <li class="drop" th:each="d : ${drops}">
+          <span class="drop__pct" th:text="#{market.pct(${d.percent()})}">%23</span>
+          <span class="drop__what"><b th:text="${d.product().displayTitle()}">Somon Dilim Hazır</b><small th:text="${d.chain().name()}">CarrefourSA</small></span>
+          <span class="drop__price"><s th:text="${d.before().format(lang)}">649,95 ₺</s> <b th:text="${d.now().format(lang)} + (${d.product().soldByWeight()} ? '/kg' : '')">499,95 ₺/kg</b></span>
+          <a class="drop__recipe" th:href="@{/tarif/{slug}(slug=${d.recipe().slug()})}" th:text="#{market.with(${d.recipe().title()})}">Bu ürünle: Fırında somon</a>
+        </li>
+      </ul>
+    </div>
+    <div class="card market__budget" th:if="${!budgets.isEmpty()}">
+      <h2><svg class="icon" aria-hidden="true"><use href="/icons.svg#receipt"/></svg><th:block th:text="#{budget.title}">Bütçene göre</th:block></h2>
+      <nav class="filters" th:aria-label="#{budget.title}">
+        <a class="filter" th:each="b : ${budgets}" th:href="@{/tarifler(butce=${b.lira()})}" th:text="#{budget.chip(${b.lira()}, ${b.count()})}">300 ₺ altı · 12 tarif</a>
+      </nav>
+      <p class="hint" th:text="#{budget.note}">Yalnız bütün malzemesi fiyatlı tarifler sayılır.</p>
+    </div>
+  </section>
+
   <p class="to-all" th:if="${!cards.isEmpty()}"><a class="btn btn--ghost" th:href="@{/tarifler}"><svg class="icon" aria-hidden="true"><use href="/icons.svg#book-open-text"/></svg><span th:text="#{explore.all(${total})}">Tüm tarifler</span></a></p>
 
   <section class="empty" th:if="${cards.isEmpty()}">

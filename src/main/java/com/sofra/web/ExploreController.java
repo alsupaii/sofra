@@ -47,13 +47,16 @@ public class ExploreController {
         List<Card> shown = all.stream().filter(c -> c.recipe().hasPhoto()).toList();
         model.addAttribute("total", all.size());
         model.addAttribute("cards", shown);
+        model.addAttribute("drops", MarketNotes.drops(all, 5));
+        model.addAttribute("budgets", MarketNotes.budgets(all));
         addStoreLabel(model, shown);
         return "index";
     }
 
-    /** Tüm tarifler: ayrı sayfa. hedef=sporcu gibi bir etiketle süzülür. */
+    /** Tüm tarifler: ayrı sayfa. hedef=sporcu gibi bir etiketle, butce=300 ile toplam fiyata göre süzülür. */
     @GetMapping("/tarifler")
     public String all(@RequestParam(name = "hedef", required = false) String goal,
+            @RequestParam(name = "butce", required = false) Integer budget,
             @CookieValue(name = IntroController.SERVINGS, required = false) String servings, Locale locale,
             Model model) {
         Optional<Goal> chosen = Goal.fromCode(goal == null ? "" : goal);
@@ -61,6 +64,12 @@ public class ExploreController {
         model.addAttribute("goals", Goal.values());
         model.addAttribute("chosen", chosen.orElse(null));
         List<Card> shown = chosen.map(g -> all.stream().filter(c -> c.tags().contains(g)).toList()).orElse(all);
+        Integer chosenBudget = MarketNotes.known(budget) ? budget : null;
+        if (chosenBudget != null) {
+            shown = shown.stream().filter(c -> MarketNotes.within(c, chosenBudget)).toList();
+        }
+        model.addAttribute("budget", chosenBudget);
+        model.addAttribute("budgets", MarketNotes.budgets(all));
         model.addAttribute("cards", shown);
         model.addAttribute("total", shown.size());
         addStoreLabel(model, shown);

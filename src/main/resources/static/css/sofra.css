@@ -126,6 +126,18 @@ p { margin: 0; }
 .carousel__nav--next { right: calc(50% - 230px); }
 .carousel__nav:active { transform: scale(.94); }
 
+.market { max-width: 1120px; margin: 14px auto 0; padding: 0 16px; display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); align-items: start; }
+.market h2 { display: flex; align-items: center; gap: 8px; margin: 0 0 2px; font-size: 20px; }
+.market h2 .icon { width: 22px; height: 22px; color: var(--brand-ink); }
+.drops { list-style: none; margin: 10px 0 0; padding: 0; display: grid; }
+.drop { display: grid; grid-template-columns: auto 1fr auto; grid-template-areas: "pct what price" "pct recipe recipe"; column-gap: 12px; row-gap: 2px; align-items: center; padding: 10px 0; border-top: 2px dashed var(--line); }
+.drop:first-child { border-top: 0; }
+.drop__pct { grid-area: pct; min-width: 52px; padding: 6px 8px; border-radius: 12px; background: var(--leaf); color: var(--brand-ink); font: 800 15px var(--display); text-align: center; }
+.drop__what { grid-area: what; display: grid; min-width: 0; }
+.drop__what b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.drop__what small, .drop__price s { color: var(--muted); font-size: 13px; }
+.drop__price { grid-area: price; text-align: right; white-space: nowrap; }
+.drop__recipe { grid-area: recipe; font-size: 14px; font-weight: 700; color: var(--brand-ink); }
 .to-all { display: flex; justify-content: center; margin: 6px 16px 0; }
 
 /* Tüm tarifler: ayrı sayfa, tabak ızgarası */
