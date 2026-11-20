@@ -4,6 +4,7 @@ import com.sofra.account.CurrentUser;
 import com.sofra.cart.CartSession;
 import com.sofra.domain.Lang;
 import com.sofra.domain.Recipe;
+import com.sofra.kitchen.KitchenRepository;
 import com.sofra.pricing.CartPricingStrategy;
 import com.sofra.recipe.RecipeRepository;
 import java.util.Locale;
@@ -23,13 +24,15 @@ public class RecipeController {
     private final CartPricingStrategy strategy;
     private final CartSession cart;
     private final CurrentUser user;
+    private final KitchenRepository kitchen;
 
     public RecipeController(RecipeRepository recipes, CartPricingStrategy strategy, CartSession cart,
-            CurrentUser user) {
+            CurrentUser user, KitchenRepository kitchen) {
         this.recipes = recipes;
         this.strategy = strategy;
         this.cart = cart;
         this.user = user;
+        this.kitchen = kitchen;
     }
 
     /**
@@ -51,6 +54,20 @@ public class RecipeController {
         model.addAttribute("inCart", cart.items().containsKey(slug));
         model.addAttribute("back", "/tarif/" + recipe.slug() + "?kisi=" + servings);
         ShoppingView.addTo(model, recipe.lines(), cart, strategy);
+        if (user.loggedIn()) {
+            long me = user.get().id();
+            model.addAttribute("favorite", kitchen.isFavorite(me, base.id()));
+            model.addAttribute("cookedTimes", kitchen.cookedTimes(me, base.id()));
+            model.addAttribute("menuDays", kitchen.menu(me).entrySet().stream()
+                    .filter(e -> e.getValue().equals(base.slug()))
+                    .map(e -> java.time.DayOfWeek.of(e.getKey()).getDisplayName(java.time.format.TextStyle.SHORT, locale))
+                    .toList());
+            model.addAttribute("today", java.time.LocalDate.now().getDayOfWeek().getValue());
+            model.addAttribute("weekDays", java.util.stream.IntStream.rangeClosed(1, 7).boxed()
+                    .collect(java.util.stream.Collectors.toMap(d -> d,
+                            d -> java.time.DayOfWeek.of(d).getDisplayName(java.time.format.TextStyle.FULL, locale),
+                            (a, b) -> a, java.util.TreeMap::new)));
+        }
         return "tarif";
     }
 }

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org" th:lang="${lang.code()}" th:data-theme="${theme == 'sistem'} ? null : ${theme}">
+<head th:replace="~{fragments/chrome :: head(#{nav.kitchen})}"></head>
+<body class="page-account">
+<th:block th:replace="~{fragments/chrome :: topbar('mutfak')}"></th:block>
+
+<main class="auth">
+  <span class="plate plate--auth" aria-hidden="true"><img src="/img/recipes/sucuklu-pizza.jpg" alt="" width="720" height="720"></span>
+  <header class="auth__head">
+    <p class="eyebrow" th:text="#{nav.kitchen}">Mutfağım</p>
+    <h1 th:text="#{kitchen.guestTitle}">Mutfağın burada</h1>
+    <p class="lede" th:text="#{kitchen.guestText}">Favori, pişirdim damgası ve haftalık menü için giriş yap ya da hesap aç.</p>
+  </header>
+  <div class="auth__actions">
+    <a class="add add--block" th:href="@{/kayit(geri='/mutfagim')}" th:text="#{register.title}">Hesap aç</a>
+    <a class="btn btn--ghost btn--block" th:href="@{/giris(geri='/mutfagim')}" th:text="#{nav.login}">Giriş yap</a>
+  </div>
+  <footer th:replace="~{fragments/chrome :: foot}"></footer>
+</main>
+
+<nav th:replace="~{fragments/chrome :: tabs('mutfak')}"></nav>
+</body>
+</html>

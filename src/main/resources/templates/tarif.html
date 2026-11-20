@@ -28,6 +28,30 @@
         </div>
       </div>
 
+      <div class="kitchen" data-region="kitchen">
+        <th:block th:if="${currentUser != null}">
+          <form method="post" data-swap th:action="@{/mutfak/favori/{slug}(slug=${recipe.slug()})}">
+            <input type="hidden" name="geri" th:value="${back}">
+            <button class="pill" type="submit" data-sound="add" th:classappend="${favorite} ? 'pill--on'" th:attr="aria-pressed=${favorite}">
+              <svg class="icon" aria-hidden="true"><use th:href="${favorite} ? '/icons.svg#heart-fill' : '/icons.svg#heart'" href="/icons.svg#heart"/></svg><th:block th:text="${favorite} ? #{kitchen.favOn} : #{kitchen.fav}">Favorilere ekle</th:block></button>
+          </form>
+          <form id="cooked-form" method="post" data-swap th:action="@{/mutfak/pisirdim/{slug}(slug=${recipe.slug()})}">
+            <input type="hidden" name="geri" th:value="${back}">
+            <button class="pill" type="submit" data-sound="done"><svg class="icon" aria-hidden="true"><use href="/icons.svg#fire"/></svg><th:block th:text="#{kitchen.cooked}">Pişirdim</th:block></button>
+            <small class="kitchen__note" th:if="${cookedTimes > 0}" th:text="#{kitchen.cookedTimes(${cookedTimes})}">2 kez pişirdin</small>
+          </form>
+          <form class="kitchen__menu" method="post" data-swap th:action="@{/mutfak/menu/{slug}(slug=${recipe.slug()})}">
+            <input type="hidden" name="geri" th:value="${back}">
+            <select name="gun" th:aria-label="#{kitchen.day}">
+              <option th:each="d : ${weekDays}" th:value="${d.key}" th:text="${d.value}" th:selected="${d.key == today}">Pazartesi</option>
+            </select>
+            <button class="pill" type="submit" data-sound="add"><svg class="icon" aria-hidden="true"><use href="/icons.svg#plus"/></svg><th:block th:text="#{kitchen.toMenu}">Menüye ekle</th:block></button>
+            <small class="kitchen__note" th:if="${!menuDays.isEmpty()}" th:text="#{kitchen.inMenu(${#strings.listJoin(menuDays, ', ')})}">Menüde: Salı</small>
+          </form>
+        </th:block>
+        <a class="pill" th:if="${currentUser == null}" th:href="@{/giris(geri=${back})}"><svg class="icon" aria-hidden="true"><use href="/icons.svg#heart"/></svg><th:block th:text="#{kitchen.loginHint}">Favori ve menü için giriş yap</th:block></a>
+        <button class="pill pill--cook" type="button" data-cook-open><svg class="icon" aria-hidden="true"><use href="/icons.svg#play"/></svg><th:block th:text="#{kitchen.cookMode}">Pişirme modu</th:block></button>
+      </div>
       <p class="stores" th:if="${shares != null and shares.size() > 1}"><svg class="icon" aria-hidden="true"><use href="/icons.svg#storefront"/></svg><th:block th:text="#{store.label}">Mağazalar:</th:block> <th:block th:each="s, st : ${shares}"><b th:text="#{store.share(${s.chain().name()}, ${s.items()})}">CarrefourSA: 7 ürün</b><th:block th:unless="${st.last}"> · </th:block></th:block></p>
       <p class="change" th:if="${priceChange != null}" th:classappend="${priceChange.kurus() > 0} ? 'change--up' : 'change--down'"
          th:text="#{recipe.priceChange(${changeDate}, (${priceChange.kurus() > 0} ? '+' : '') + ${priceChange.format(lang)})}">19.11.2026 fiyatlarına göre +4,00 ₺</p>
@@ -56,6 +80,29 @@
   </div>
   <footer th:replace="~{fragments/chrome :: foot}"></footer>
 </main>
+
+<dialog class="cook" data-cook th:aria-label="#{kitchen.cookMode}" th:attr="data-done-text=#{kitchen.timerDone}">
+  <div class="cook__in">
+    <header class="cook__top">
+      <b th:text="${recipe.title()}">Tarif</b>
+      <span class="cook__pos" data-cook-pos>1 / 7</span>
+      <button class="cook__x" type="button" data-cook-close th:aria-label="#{kitchen.close}"><svg class="icon" aria-hidden="true"><use href="/icons.svg#x-circle"/></svg></button>
+    </header>
+    <p class="cook__step" data-cook-text aria-live="polite"></p>
+    <div class="cook__timer" data-cook-timer hidden>
+      <button class="pill" type="button" data-cook-start><svg class="icon" aria-hidden="true"><use href="/icons.svg#clock"/></svg><span data-cook-clock>10:00</span></button>
+      <small class="kitchen__note" th:text="#{kitchen.timerHint}">Süreyi başlatmak ya da durdurmak için dokun.</small>
+    </div>
+    <div class="cook__end" data-cook-end hidden>
+      <p class="cook__done" th:text="#{recipe.done}">Afiyet olsun!</p>
+      <button class="add" type="submit" form="cooked-form" data-cook-close th:if="${currentUser != null}"><svg class="icon" aria-hidden="true"><use href="/icons.svg#fire"/></svg><th:block th:text="#{kitchen.markCooked}">Pişirdim olarak işaretle</th:block></button>
+    </div>
+    <div class="cook__nav">
+      <button class="btn btn--ghost" type="button" data-cook-prev><svg class="icon" aria-hidden="true"><use href="/icons.svg#arrow-left"/></svg><th:block th:text="#{kitchen.prev}">Önceki</th:block></button>
+      <button class="add" type="button" data-cook-next><th:block th:text="#{kitchen.next}">Sonraki adım</th:block><svg class="icon" aria-hidden="true"><use href="/icons.svg#arrow-right"/></svg></button>
+    </div>
+  </div>
+</dialog>
 
 <form class="bar" method="post" data-region="bar" th:action="@{/sepet/ekle/{slug}(slug=${recipe.slug()})}">
   <input type="hidden" name="kisi" th:value="${recipe.servings()}">

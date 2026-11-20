@@ -24,7 +24,8 @@ class SchemaTest extends IntegrationTest {
                 String.class);
         assertThat(names).containsExactlyInAnyOrder(
                 "store_chain", "product", "price_snapshot", "ingredient", "ingredient_product", "recipe",
-                "recipe_ingredient", "recipe_tag", "users", "orders", "order_recipe", "order_item");
+                "recipe_ingredient", "recipe_tag", "users", "orders", "order_recipe", "order_item",
+                "favorite", "cooked", "menu_day", "kitchen_budget");
     }
 
     @Test

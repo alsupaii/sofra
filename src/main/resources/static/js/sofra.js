@@ -365,6 +365,91 @@
     });
   }
 
+  /* ---------- Pişirme modu ---------- */
+  /* Adımları büyük yazıyla tek tek gösterir. Adımda "10 dakika" gibi süre varsa sayaç çıkar. Ekran kapanmaz (Wake Lock). */
+  (function () {
+    var idx = 0, timer = null, left = 0, lock = null;
+    function dlg() { return document.querySelector('[data-cook]'); }
+    function q(sel) { return dlg().querySelector(sel); }
+    function texts() {
+      return Array.prototype.map.call(document.querySelectorAll('[data-steps] .step__t'), function (s) { return s.textContent.trim(); });
+    }
+    function minutes(text) {
+      var m = /(\d+)(?:\s*[-–]\s*\d+)?\s*(dakika|dk|saat|minutes?|mins?|hours?)/i.exec(text);
+      if (!m) { return 0; }
+      var n = parseInt(m[1], 10);
+      return /saat|hour/i.test(m[2]) ? n * 60 : n;
+    }
+    function fmt(s) { var r = s % 60; return Math.floor(s / 60) + ':' + (r < 10 ? '0' : '') + r; }
+    function stop() {
+      if (timer) { clearInterval(timer); timer = null; }
+      var t = q('[data-cook-timer]');
+      if (t) { t.classList.remove('is-running'); }
+    }
+    function show(i) {
+      var all = texts();
+      if (!all.length) { return; }
+      idx = Math.max(0, Math.min(i, all.length - 1));
+      stop();
+      q('[data-cook-text]').textContent = all[idx];
+      q('[data-cook-pos]').textContent = (idx + 1) + ' / ' + all.length;
+      var min = minutes(all[idx]);
+      left = min * 60;
+      q('[data-cook-timer]').hidden = !min;
+      q('[data-cook-clock]').textContent = fmt(left);
+      q('[data-cook-prev]').disabled = idx === 0;
+      var last = idx === all.length - 1;
+      q('[data-cook-next]').hidden = last;
+      q('[data-cook-end]').hidden = !last;
+      document.querySelectorAll('[data-steps] .step').forEach(function (b, k) {
+        if (k < idx || (last && k === idx)) { b.setAttribute('aria-pressed', 'true'); }
+      });
+    }
+    function tick() {
+      left -= 1;
+      q('[data-cook-clock]').textContent = left > 0 ? fmt(left) : dlg().getAttribute('data-done-text');
+      if (left <= 0) {
+        stop();
+        play('done');
+        if (navigator.vibrate) { navigator.vibrate([200, 100, 200]); }
+      }
+    }
+    document.addEventListener('click', function (e) {
+      var d = dlg();
+      if (!d) { return; }
+      if (e.target.closest('[data-cook-open]')) {
+        var first = Array.prototype.findIndex.call(document.querySelectorAll('[data-steps] .step'), function (b) {
+          return b.getAttribute('aria-pressed') !== 'true';
+        });
+        d.showModal();
+        show(first === -1 ? 0 : first);
+        if (navigator.wakeLock) { navigator.wakeLock.request('screen').then(function (l) { lock = l; }).catch(function () {}); }
+        return;
+      }
+      if (!d.open) { return; }
+      if (e.target.closest('[data-cook-next]')) { play('step'); show(idx + 1); }
+      else if (e.target.closest('[data-cook-prev]')) { play('down'); show(idx - 1); }
+      else if (e.target.closest('[data-cook-start]')) {
+        if (timer) { stop(); return; }
+        if (left <= 0) { show(idx); }
+        q('[data-cook-timer]').classList.add('is-running');
+        timer = setInterval(tick, 1000);
+      } else if (e.target.closest('[data-cook-close]')) { d.close(); }
+    });
+    document.addEventListener('keydown', function (e) {
+      var d = dlg();
+      if (!d || !d.open) { return; }
+      if (e.key === 'ArrowRight') { show(idx + 1); }
+      if (e.key === 'ArrowLeft') { show(idx - 1); }
+    });
+    document.addEventListener('close', function (e) {
+      if (e.target.matches && e.target.matches('[data-cook]')) {
+        stop();
+        if (lock) { lock.release().catch(function () {}); lock = null; }
+      }
+    }, true);
+  })();
+
   /* Tabakla gelindiyse servis dönüşü oynamaz: tabak zaten geçişle geldi. */
   window.addEventListener('pagereveal', function (e) {
     if (!e.viewTransition) { return; }

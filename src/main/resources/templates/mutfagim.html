@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org" th:lang="${lang.code()}" th:data-theme="${theme == 'sistem'} ? null : ${theme}">
+<head th:replace="~{fragments/chrome :: head(#{nav.kitchen})}"></head>
+<body class="page-kitchen">
+<th:block th:replace="~{fragments/chrome :: topbar('mutfak')}"></th:block>
+
+<main class="list kitchenpage">
+  <header class="list__head">
+    <p class="eyebrow" th:text="#{nav.kitchen}">Mutfağım</p>
+    <h1 th:text="#{kitchen.title}">Bu hafta ne pişiriyoruz?</h1>
+    <p class="lede" th:text="#{kitchen.lede(${servings})}">Menü ve fiyatlar 4 kişiye göre.</p>
+  </header>
+
+  <section class="card week" aria-labelledby="week-title">
+    <h2 id="week-title"><svg class="icon" aria-hidden="true"><use href="/icons.svg#cooking-pot"/></svg><th:block th:text="#{kitchen.week}">Bu hafta</th:block></h2>
+    <p class="week__sum" th:text="#{kitchen.sum(${planned}, ${menuTotal.format(lang)})}">5 akşam · 1.240,00 ₺</p>
+    <p class="hint" th:if="${menuUnpriced > 0}" th:text="#{kitchen.sumUnpriced(${menuUnpriced})}">2 günde fiyatsız malzeme var.</p>
+
+    <div class="budget" th:if="${budget != null}">
+      <meter class="budget__bar" min="0" th:max="${budget}" th:value="${menuTotal.kurus() / 100.0}" th:attr="high=${budget * 0.9}, optimum=0" th:aria-label="#{kitchen.budgetLabel}"></meter>
+      <p th:if="${budgetOver == null}" class="budget__text" th:text="#{kitchen.left(${budgetLeft.format(lang)}, ${budget})}">Bütçeden 260,00 ₺ kaldı (1.500 ₺).</p>
+      <p th:if="${budgetOver != null}" class="budget__text warn" th:text="#{kitchen.over(${budgetOver.format(lang)}, ${budget})}">Bütçeyi 120,00 ₺ aştın (1.500 ₺).</p>
+    </div>
+    <form class="budget__form" method="post" th:action="@{/mutfak/butce}">
+      <label for="lira" th:text="#{kitchen.budgetLabel}">Haftalık bütçe (₺)</label>
+      <input id="lira" name="lira" type="number" inputmode="numeric" min="0" max="100000" step="50" th:value="${budget}" placeholder="1500">
+      <button class="pill" type="submit" th:text="#{kitchen.save}">Kaydet</button>
+    </form>
+
+    <ol class="days">
+      <li class="day" th:each="d : ${menu}" th:classappend="${d.recipe() == null} ? 'day--empty'">
+        <b class="day__name" th:text="${d.dayName()}">Pazartesi</b>
+        <th:block th:if="${d.recipe() != null}">
+          <a class="day__recipe" th:href="@{/tarif/{s}(s=${d.recipe().slug()})}"><span class="plate plate--mini"><img th:src="@{${d.recipe().photoPath()}}" alt="" width="720" height="720" loading="lazy"></span><span th:text="${d.recipe().title()}">Mercimek çorbası</span></a>
+          <span class="price-box" th:if="${d.priced() != null}" th:text="${d.priced().total().format(lang)}">0,00 ₺</span>
+          <span class="tile__no" th:if="${d.priced() == null}" th:text="#{common.notInStore}">Fiyatı yok</span>
+          <form method="post" th:action="@{/mutfak/menu/cikar/{n}(n=${d.day()})}"><button class="linkbtn" type="submit" data-sound="remove" th:aria-label="#{kitchen.removeDay(${d.dayName()})}" th:text="#{kitchen.remove}">Çıkar</button></form>
+        </th:block>
+        <a class="day__empty" th:if="${d.recipe() == null}" th:href="@{/tarifler}" th:text="#{kitchen.emptyDay}">Boş. Tariflerden ekle</a>
+      </li>
+    </ol>
+    <form method="post" th:action="@{/mutfak/menu/sepete}" th:if="${planned > 0}">
+      <button class="add" type="submit" data-sound="add"><svg class="icon" aria-hidden="true"><use href="/icons.svg#shopping-cart-simple"/></svg><th:block th:text="#{kitchen.toCart}">Menüyü sepete ekle</th:block></button>
+    </form>
+  </section>
+
+  <section class="card" aria-labelledby="cooked-title">
+    <h2 id="cooked-title"><svg class="icon" aria-hidden="true"><use href="/icons.svg#fire"/></svg><th:block th:text="#{kitchen.cookedTitle}">Pişirdiklerim</th:block></h2>
+    <p class="hint" th:if="${!stamps.isEmpty()}" th:text="#{kitchen.cookedSum(${stamps.size()}, ${cookedTotal})}">6 tarif, toplam 9 kez.</p>
+    <p class="muted" th:if="${stamps.isEmpty()}" th:text="#{kitchen.noCooked}">Henüz damga yok.</p>
+    <ul class="stamps" th:if="${!stamps.isEmpty()}">
+      <li th:each="s : ${stamps}"><a class="stamp" th:href="@{/tarif/{x}(x=${s.recipe().slug()})}" th:title="${s.recipe().title()}"><span class="plate plate--mini"><img th:src="@{${s.recipe().photoPath()}}" th:alt="${s.recipe().title()}" width="720" height="720" loading="lazy"></span><b class="stamp__n" th:if="${s.times() > 1}" th:text="'×' + ${s.times()}">×2</b></a></li>
+    </ul>
+    <ul class="badges">
+      <li th:each="b : ${badges}" class="badge" th:classappend="${b.earned()} ? 'badge--earned' : 'badge--line'"><svg class="icon" aria-hidden="true" th:if="${b.earned()}"><use href="/icons.svg#check-circle"/></svg><th:block th:text="${b.text()}">İlk tarif</th:block><span class="sr-only" th:unless="${b.earned()}" th:text="#{kitchen.notYet}">henüz yok</span></li>
+    </ul>
+  </section>
+
+  <section class="card" aria-labelledby="fav-title">
+    <h2 id="fav-title"><svg class="icon" aria-hidden="true"><use href="/icons.svg#heart-fill"/></svg><th:block th:text="#{kitchen.favTitle}">Favoriler</th:block></h2>
+    <p class="muted" th:if="${favorites.isEmpty()}" th:text="#{kitchen.noFav}">Henüz favori yok.</p>
+    <ul class="grid" th:if="${!favorites.isEmpty()}">
+      <li class="tile" th:each="f : ${favorites}">
+        <a class="tile__link" th:href="@{/tarif/{slug}(slug=${f.recipe().slug()})}">
+          <span class="plate plate--tile" th:attr="data-vt=${f.recipe().slug()}"><img th:src="@{${f.recipe().photoPath()}}" alt="" width="720" height="720" loading="lazy"></span>
+          <b class="tile__name" th:text="${f.recipe().title()}">Tarif</b>
+          <small class="tile__meta" th:text="#{common.minutes(${f.recipe().cookMinutes()})} + ', ' + #{common.serves(${f.recipe().servings()})}">80 dk, 4 kişilik</small>
+          <span class="price-box" th:if="${f.priced() != null}" th:text="${f.priced().total().format(lang)}">0,00 ₺</span>
+        </a>
+      </li>
+    </ul>
+  </section>
+  <footer th:replace="~{fragments/chrome :: foot}"></footer>
+</main>
+
+<nav th:replace="~{fragments/chrome :: tabs('mutfak')}"></nav>
+</body>
+</html>

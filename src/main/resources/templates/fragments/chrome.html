@@ -19,6 +19,7 @@
       <a th:href="@{/}" th:attr="aria-current=${active == 'kesfet' ? 'page' : null}" th:text="#{nav.explore}">Keşfet</a>
       <a th:href="@{/tarifler}" th:attr="aria-current=${active == 'tarifler' ? 'page' : null}" th:text="#{nav.recipes}">Tarifler</a>
       <a class="cartlink" th:href="@{/sepet}" th:attr="aria-current=${active == 'sepet' ? 'page' : null}"><th:block th:text="#{nav.cart}">Sepet</th:block> <b class="count" data-count th:text="${cartCount}" th:hidden="${cartCount == 0}">0</b></a>
+      <a th:href="@{/mutfagim}" th:attr="aria-current=${active == 'mutfak' ? 'page' : null}" th:text="#{nav.kitchen}">Mutfağım</a>
       <a th:href="@{/hesap}" th:attr="aria-current=${active == 'hesap' ? 'page' : null}" th:text="${currentUser != null} ? ${currentUser.displayName()} : #{nav.login}">Giriş yap</a>
       <button class="soundbtn" type="button" data-sound-toggle aria-pressed="true" th:aria-label="#{sound.on}"
               th:data-label-on="#{sound.on}" th:data-label-off="#{sound.off}">
@@ -47,6 +48,7 @@
   <a th:href="@{/}" th:attr="aria-current=${active == 'kesfet' ? 'page' : null}"><svg class="icon" aria-hidden="true"><use href="/icons.svg#compass"/></svg><th:block th:text="#{nav.explore}">Keşfet</th:block></a>
   <a th:href="@{/tarifler}" th:attr="aria-current=${active == 'tarifler' ? 'page' : null}"><svg class="icon" aria-hidden="true"><use href="/icons.svg#book-open-text"/></svg><th:block th:text="#{nav.recipes}">Tarifler</th:block></a>
   <a th:href="@{/sepet}" th:attr="aria-current=${active == 'sepet' ? 'page' : null}"><svg class="icon" aria-hidden="true"><use href="/icons.svg#shopping-cart-simple"/></svg><th:block th:text="#{nav.cart}">Sepet</th:block><b class="count" data-count th:text="${cartCount}" th:hidden="${cartCount == 0}">0</b></a>
+  <a th:href="@{/mutfagim}" th:attr="aria-current=${active == 'mutfak' ? 'page' : null}"><svg class="icon" aria-hidden="true"><use href="/icons.svg#cooking-pot"/></svg><th:block th:text="#{nav.kitchen}">Mutfağım</th:block></a>
   <a th:href="@{/hesap}" th:attr="aria-current=${active == 'hesap' ? 'page' : null}"><svg class="icon" aria-hidden="true"><use href="/icons.svg#user"/></svg><th:block th:text="#{nav.account}">Hesap</th:block></a>
 </nav>
 </body>
