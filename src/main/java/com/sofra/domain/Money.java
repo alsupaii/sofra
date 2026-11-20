@@ -17,6 +17,10 @@ public record Money(long kurus) implements Comparable<Money> {
         return new Money(kurus + other.kurus);
     }
 
+    public Money minus(Money other) {
+        return new Money(kurus - other.kurus);
+    }
+
     public Money times(int count) {
         return new Money(kurus * count);
     }

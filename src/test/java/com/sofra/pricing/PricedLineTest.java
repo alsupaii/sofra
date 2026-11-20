@@ -23,6 +23,23 @@ class PricedLineTest {
     }
 
     @Test
+    void previousLineTotalUsesSameAmountWithOlderPrice() {
+        // Geçmiş yok: fark hesaplanmaz.
+        assertThat(weighedOnion(240).previousLineTotal()).isNull();
+        // Tartılan: 240 g, 29,90 ₺/kg oldu, önce 24,90 ₺/kg idi -> 5,98 ₺ (önce) ve 7,18 ₺ (şimdi).
+        var onion = new Offer(2, new Product(2, "Kuru Soğan Dökme 1 Kg", "1 KG", true), new StoreChain(1, "migros", "Migros"),
+                Money.ofKurus(2990), LocalDateTime.of(2026, 11, 20, 8, 0), Money.ofKurus(2490), LocalDateTime.of(2026, 11, 19, 8, 0));
+        var weighed = PricedLine.of(new RecipeLine(new Ingredient(2, "Soğan", false), List.of(new Quantity(2, "adet")), 240), onion);
+        assertThat(weighed.previousLineTotal()).isEqualTo(Money.ofKurus(598));
+        // Paketli: 3 paket x 79,95 ₺ (önce) = 239,85 ₺.
+        var beans = new Offer(1, new Product(1, "Yurt Kuru Fasulye", "400 GR"), new StoreChain(1, "migros", "Migros"),
+                Money.ofKurus(8295), LocalDateTime.of(2026, 11, 20, 8, 0), Money.ofKurus(7995), LocalDateTime.of(2026, 11, 19, 8, 0));
+        var packs = PricedLine.of(new RecipeLine(new Ingredient(1, "Kuru fasulye", false), List.of(new Quantity(5, "su bardağı")), 950), beans);
+        assertThat(packs.packages()).isEqualTo(3);
+        assertThat(packs.previousLineTotal()).isEqualTo(Money.ofKurus(23985));
+    }
+
+    @Test
     void packTextJoinsPackAndUsage() {
         assertThat(pricedLine("400 GR", new Quantity(2, "su bardağı"), 380).packText())
                 .isEqualTo("400 g paket, 2 su bardağı kullanılır");

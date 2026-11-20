@@ -21,6 +21,10 @@ final class PricingView {
                 model.addAttribute("priced", priced);
                 model.addAttribute("priceDate", SiteInfo.DATE.format(priced.oldestPriceTime()));
                 model.addAttribute("shares", StoreShare.of(priced));
+                if (priced.priceChange().kurus() != 0) {
+                    model.addAttribute("priceChange", priced.priceChange());
+                    model.addAttribute("changeDate", SiteInfo.DATE.format(priced.previousPriceTime()));
+                }
             }
             case PricingResult.NotInStore none -> model.addAttribute("notInStore", none);
             case PricingResult.NothingToBuy ignored -> model.addAttribute("nothingToBuy", true);

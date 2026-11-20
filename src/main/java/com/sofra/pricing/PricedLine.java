@@ -17,13 +17,29 @@ public record PricedLine(RecipeLine line, Offer offer, int packages, Money lineT
 
     public static PricedLine of(RecipeLine line, Offer offer) {
         var product = offer.product();
-        if (product.soldByWeight() && line.usedAmount() > 0 && product.packAmount() > 0) {
-            long grams = weighedGrams(line);
-            long kurus = Math.round(offer.price().kurus() * grams / product.packAmount());
-            return new PricedLine(line, offer, 0, Money.ofKurus(kurus));
+        if (weighed(line, offer)) {
+            return new PricedLine(line, offer, 0, weighedTotal(line, offer, offer.price()));
         }
         int packages = line.packagesFor(product);
         return new PricedLine(line, offer, packages, offer.price().times(packages));
+    }
+
+    private static boolean weighed(RecipeLine line, Offer offer) {
+        var product = offer.product();
+        return product.soldByWeight() && line.usedAmount() > 0 && product.packAmount() > 0;
+    }
+
+    private static Money weighedTotal(RecipeLine line, Offer offer, Money pricePerPack) {
+        return Money.ofKurus(Math.round(pricePerPack.kurus() * weighedGrams(line) / offer.product().packAmount()));
+    }
+
+    /** Aynı miktar, ürünün bir önceki fiyatıyla. Geçmiş fiyat yoksa null. */
+    public Money previousLineTotal() {
+        Money before = offer.previousPrice();
+        if (before == null) {
+            return null;
+        }
+        return weighed() ? weighedTotal(line, offer, before) : before.times(packages);
     }
 
     /** Tartılan üründe her "fazla" 100 g ekler. */

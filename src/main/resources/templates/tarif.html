@@ -29,6 +29,8 @@
       </div>
 
       <p class="stores" th:if="${shares != null and shares.size() > 1}"><svg class="icon" aria-hidden="true"><use href="/icons.svg#storefront"/></svg><th:block th:text="#{store.label}">Mağazalar:</th:block> <th:block th:each="s, st : ${shares}"><b th:text="#{store.share(${s.chain().name()}, ${s.items()})}">CarrefourSA: 7 ürün</b><th:block th:unless="${st.last}"> · </th:block></th:block></p>
+      <p class="change" th:if="${priceChange != null}" th:classappend="${priceChange.kurus() > 0} ? 'change--up' : 'change--down'"
+         th:text="#{recipe.priceChange(${changeDate}, (${priceChange.kurus() > 0} ? '+' : '') + ${priceChange.format(lang)})}">19.11.2026 fiyatlarına göre +4,00 ₺</p>
       <p class="warn" th:if="${priced != null and !priced.missing().isEmpty()}" th:text="#{recipe.missing(${#strings.listJoin(priced.missingNames(), ', ')})}">Hiçbir markette fiyatı yok: Safran. Pazardan ya da manavdan al; fiyata girmedi.</p>
       <p class="warn" th:if="${notInStore != null}" th:text="#{recipe.noneInStore}">Hiçbir markette fiyatı yok: bu tarifin malzemeleri.</p>
 

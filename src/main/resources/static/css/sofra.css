@@ -182,6 +182,9 @@ p { margin: 0; }
 .pantry b { color: var(--ink); }
 .warn { color: var(--tomato); font-weight: 700; }
 .hint { color: var(--muted); font-size: 14px; }
+.change { margin: .3em 0; font-size: 14px; font-weight: 700; }
+.change--up { color: var(--tomato); }
+.change--down { color: var(--brand-ink); }
 
 .steps { list-style: none; margin: 8px 0 6px; padding: 0; display: grid; gap: 4px; }
 .step { width: 100%; display: grid; grid-template-columns: 36px 1fr; gap: 12px; align-items: start; text-align: left; padding: 10px 8px; border: 0; border-radius: 12px; background: none; color: var(--ink); font: 500 16px/1.5 var(--body); cursor: pointer; transition: background .2s, color .2s; }
