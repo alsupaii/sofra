@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sofra Zoetrope</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root { --ink: #F3EFE6; --muted: #A9B3A6; --sun: #F4B942; --bg: #05070A; --leaf: #1F6B47; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--ink); font-family: Manrope, system-ui, sans-serif; }
+  body { height: 760vh; }
+  canvas { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; }
+  .top { position: fixed; top: 0; left: 0; right: 0; display: flex; justify-content: space-between; align-items: center; padding: 18px 28px; z-index: 5; font-weight: 800; letter-spacing: .02em; }
+  .top a { color: var(--ink); text-decoration: none; font-size: 14px; opacity: .85; }
+  .shade { position: fixed; inset: 0; z-index: 3; pointer-events: none; background:
+      radial-gradient(120% 90% at 0% 100%, rgba(5,7,10,.92) 0%, rgba(5,7,10,.55) 38%, rgba(5,7,10,0) 62%),
+      radial-gradient(140% 100% at 50% 50%, rgba(5,7,10,0) 55%, rgba(5,7,10,.6) 100%); }
+  .beat h1, .beat h2, .beat p { text-shadow: 0 2px 24px rgba(0,0,0,.65); }
+  .beat { position: fixed; left: 6vw; bottom: 12vh; max-width: min(560px, 88vw); z-index: 4; opacity: 0; transform: translateY(18px); transition: opacity .6s, transform .6s; pointer-events: none; }
+  .beat.on { opacity: 1; transform: none; }
+  .beat h1, .beat h2 { font-family: "Instrument Serif", serif; font-weight: 400; margin: 0; line-height: .95; }
+  .beat h1 { font-size: clamp(64px, 12vw, 168px); }
+  .beat h2 { font-size: clamp(40px, 6vw, 84px); }
+  .beat p { margin: 14px 0 0; color: var(--muted); font-size: 16px; line-height: 1.5; }
+  .beat--center { left: 50%; bottom: 50%; transform: translate(-50%, 55%); text-align: center; }
+  .beat--center.on { transform: translate(-50%, 50%); }
+  .cta { display: inline-block; margin-top: 22px; padding: 14px 22px; border-radius: 999px; background: var(--sun); color: #1b1408; font-weight: 800; text-decoration: none; pointer-events: auto; }
+  .list { position: fixed; right: 28px; top: 50%; transform: translateY(-50%); z-index: 4; max-height: 64vh; overflow: hidden; display: grid; gap: 2px; text-align: right; font-size: 13px; opacity: 0; transition: opacity .5s; pointer-events: none; }
+  .list.on { opacity: 1; }
+  .list span { color: var(--muted); transition: color .2s, transform .2s; }
+  .list span.hot { color: var(--sun); transform: translateX(-6px); font-weight: 800; }
+  .tip { position: fixed; z-index: 6; padding: 8px 12px; border-radius: 10px; background: rgba(5,7,10,.82); border: 1px solid rgba(244,185,66,.6); font-weight: 700; font-size: 14px; pointer-events: none; opacity: 0; transition: opacity .15s; white-space: nowrap; }
+  .tip.on { opacity: 1; }
+  .tip small { display: block; color: var(--muted); font-weight: 500; }
+  .bar { position: fixed; left: 28px; right: 28px; bottom: 18px; height: 2px; background: rgba(255,255,255,.12); z-index: 5; }
+  .bar i { display: block; height: 100%; width: 0; background: var(--sun); }
+  @media (max-width: 700px) { .list { display: none; } }
+</style>
+</head>
+<body>
+<div class="shade"></div>
+<header class="top"><span>Sofra</span><a href="http://127.0.0.1:8090/">Uygulamayı aç ↗</a></header>
+
+<section class="beat" data-beat="0"><h1>Sofra</h1><p>58 tarif, bir tünel. Kaydır ve içeri gir.</p></section>
+<section class="beat" data-beat="1"><h2>Her tabak<br>gerçek bir tarif.</h2><p>Fiyatı bugünkü market verisinden gelir.</p></section>
+<section class="beat" data-beat="2"><h2>Duvardan<br>bir tabak seç.</h2><p>Tabağın üstüne gel. Tıklayınca tarif açılır.</p></section>
+<section class="beat beat--center" data-beat="4"><h2>Bu akşam<br>ne pişirsek?</h2><a class="cta" href="http://127.0.0.1:8090/">Sofra'yı aç</a></section>
+
+<nav class="list" aria-label="Tarifler"></nav>
+<div class="tip"></div>
+<div class="bar"><i></i></div>
+
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.186.0/build/three.module.js" } }
+</script>
+<script type="module">
+import * as THREE from "three";
+
+const IMG = "../../src/main/resources/static/img/recipes/";
+const recipes = await (await fetch("tarifler.json")).json();
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+// --- Sahne ---
+const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 1.75));
+renderer.setSize(innerWidth, innerHeight);
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+document.body.prepend(renderer.domElement);
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x05070a);
+scene.fog = new THREE.Fog(0x05070a, 8, 34);
+const camera = new THREE.PerspectiveCamera(62, innerWidth / innerHeight, 0.1, 100);
+
+// --- Tünel: halkalar, her halkada tabak panelleri ---
+const R = 4, PER = 16, RINGS = 20, GAP = 1.7, SIZE = 1.42;
+const L = RINGS * GAP;
+const loader = new THREE.TextureLoader();
+const maxAniso = renderer.capabilities.getMaxAnisotropy();
+const materials = recipes.map((r) => {
+  const t = loader.load(IMG + r.photo);
+  t.colorSpace = THREE.SRGBColorSpace;
+  t.anisotropy = maxAniso;
+  return new THREE.MeshBasicMaterial({ map: t, side: THREE.DoubleSide, fog: true });
+});
+const panelGeo = new THREE.PlaneGeometry(SIZE, SIZE);
+const frameGeo = new THREE.PlaneGeometry(SIZE + 0.14, SIZE + 0.14);
+const frameMat = new THREE.MeshBasicMaterial({ color: 0xf4b942, side: THREE.DoubleSide, transparent: true, opacity: 0 });
+
+const rings = [];
+const panels = [];
+let k = 0;
+for (let i = 0; i < RINGS; i++) {
+  const ring = new THREE.Group();
+  ring.position.z = -i * GAP;
+  ring.userData.dir = i % 2 ? 1 : -1;
+  ring.rotation.z = (i * 0.37) % (Math.PI * 2);
+  for (let j = 0; j < PER; j++) {
+    const a = (j / PER) * Math.PI * 2;
+    const holder = new THREE.Group();
+    holder.position.set(Math.cos(a) * R, Math.sin(a) * R, 0);
+    holder.up.set(0, 0, 1); // panelin dikey kenarı tünel eksenine paralel: düzgün halkalar
+    holder.lookAt(0, 0, 0);
+    const recipe = recipes[k % recipes.length];
+    const frame = new THREE.Mesh(frameGeo, frameMat.clone());
+    frame.position.z = -0.01;
+    const panel = new THREE.Mesh(panelGeo, materials[k % recipes.length]);
+    panel.userData = { recipe, holder, frame, lift: 0, target: 0 };
+    holder.add(frame, panel);
+    ring.add(holder);
+    panels.push(panel);
+    k++;
+  }
+  scene.add(ring);
+  rings.push(ring);
+}
+
+// Tünelin sonunda parlayan disk (videodaki mavi disk; burada Sofra'nın sıcak ışığı)
+function glowTexture() {
+  const c = document.createElement("canvas");
+  c.width = c.height = 512;
+  const g = c.getContext("2d");
+  const grad = g.createRadialGradient(256, 256, 10, 256, 256, 256);
+  grad.addColorStop(0, "rgba(255,226,150,1)");
+  grad.addColorStop(0.35, "rgba(244,185,66,.85)");
+  grad.addColorStop(0.7, "rgba(31,107,71,.35)");
+  grad.addColorStop(1, "rgba(5,7,10,0)");
+  g.fillStyle = grad;
+  g.fillRect(0, 0, 512, 512);
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+}
+const glow = new THREE.Mesh(new THREE.PlaneGeometry(R * 2.6, R * 2.6),
+  new THREE.MeshBasicMaterial({ map: glowTexture(), transparent: true, depthWrite: false, fog: false, blending: THREE.AdditiveBlending }));
+glow.position.z = -L - 1.5;
+scene.add(glow);
+
+// --- Kaydırma: hedef ilerleme ve yumuşatılmış ilerleme ---
+let target = 0, prog = 0, lastProg = 0, spin = 0;
+const readScroll = () => { target = scrollY / (document.body.scrollHeight - innerHeight); };
+addEventListener("scroll", readScroll, { passive: true });
+readScroll();
+
+const ease = (t) => t * t * (3 - 2 * t);
+const seg = (p, a, b) => ease(THREE.MathUtils.clamp((p - a) / (b - a), 0, 1));
+const lerp = THREE.MathUtils.lerp;
+
+// Kamera yolu: 1 dışarıdan bakış, 2 dalış, 3 duvara dönüş, 4 duvar, 5 geri çıkış
+const WALL_Z = -L * 0.45;
+function cameraAt(p) {
+  const dive = seg(p, 0.10, 0.42);
+  const turn = seg(p, 0.42, 0.56);
+  const back = seg(p, 0.84, 1.0);
+  let z = lerp(11, WALL_Z, dive);
+  z = lerp(z, 13, back);
+  const x = lerp(0, -2.2, turn) * (1 - back);
+  const yaw = lerp(0, -1.05, turn) * (1 - back); // sağdaki duvara dön
+  return { x, z, yaw };
+}
+
+// --- Etkileşim: yalnız duvar adımında ---
+const ray = new THREE.Raycaster();
+const mouse = new THREE.Vector2(-9, -9);
+let mx = 0, my = 0, hovered = null;
+const tip = document.querySelector(".tip");
+addEventListener("pointermove", (e) => {
+  mouse.set((e.clientX / innerWidth) * 2 - 1, -(e.clientY / innerHeight) * 2 + 1);
+  mx = e.clientX; my = e.clientY;
+});
+addEventListener("click", () => {
+  if (hovered) open("http://127.0.0.1:8090/tarif/" + hovered.userData.recipe.slug, "_blank");
+});
+
+// Sağdaki liste
+const list = document.querySelector(".list");
+const items = new Map();
+recipes.slice(0, 22).forEach((r) => {
+  const s = document.createElement("span");
+  s.textContent = r.title;
+  list.append(s);
+  items.set(r.slug, s);
+});
+
+const beats = [...document.querySelectorAll("[data-beat]")];
+const bar = document.querySelector(".bar i");
+const timer = new THREE.Timer();
+timer.connect(document);
+
+function animate() {
+  timer.update();
+  const dt = Math.min(timer.getDelta(), 0.05);
+  prog += (target - prog) * (reduce ? 1 : 0.075);
+  const vel = (prog - lastProg) / Math.max(dt, 1e-3);
+  lastProg = prog;
+
+  // Halkalar döner; kaydırma hızlanınca dönüş de hızlanır (zoetrope)
+  const wall = seg(prog, 0.52, 0.6) * (1 - seg(prog, 0.8, 0.86));
+  spin = lerp(spin, (0.08 + Math.min(Math.abs(vel) * 2.2, 2.4)) * (1 - wall * 0.97), 0.08);
+  if (!reduce) rings.forEach((r) => { r.rotation.z += r.userData.dir * spin * dt; });
+
+  const c = cameraAt(prog);
+  camera.position.set(c.x, 0, c.z);
+  camera.rotation.set(0, c.yaw, 0);
+  camera.fov = 62 + Math.min(Math.abs(vel) * 40, 18); // hızlanınca görüş genişler
+  camera.updateProjectionMatrix();
+
+  // Duvardan tabak çekme
+  let hit = null;
+  if (wall > 0.9) {
+    ray.setFromCamera(mouse, camera);
+    hit = ray.intersectObjects(panels, false)[0]?.object ?? null;
+  }
+  if (hit !== hovered) {
+    if (hovered) { hovered.userData.target = 0; items.get(hovered.userData.recipe.slug)?.classList.remove("hot"); }
+    hovered = hit;
+    if (hovered) { hovered.userData.target = 1; items.get(hovered.userData.recipe.slug)?.classList.add("hot"); }
+    document.body.style.cursor = hovered ? "pointer" : "";
+  }
+  panels.forEach((p) => {
+    const u = p.userData;
+    u.lift += (u.target - u.lift) * 0.14;
+    if (u.lift > 0.001 || u.target) {
+      u.holder.position.setLength(R - u.lift * 1.35);
+      u.holder.scale.setScalar(1 + u.lift * 0.32);
+      u.frame.material.opacity = u.lift;
+    }
+  });
+  if (hovered) {
+    tip.innerHTML = hovered.userData.recipe.title + "<small>Tıkla, tarif açılsın</small>";
+    tip.style.left = mx + 18 + "px";
+    tip.style.top = my + 14 + "px";
+  }
+  tip.classList.toggle("on", !!hovered);
+
+  // Metin adımları
+  const active = prog < 0.08 ? 0 : prog < 0.4 ? 1 : prog < 0.82 ? 2 : prog > 0.93 ? 4 : -1;
+  beats.forEach((b) => b.classList.toggle("on", Number(b.dataset.beat) === active));
+  list.classList.toggle("on", wall > 0.5);
+  bar.style.width = (prog * 100).toFixed(1) + "%";
+  glow.material.opacity = 0.75 + Math.sin(performance.now() / 900) * 0.15;
+
+  renderer.render(scene, camera);
+}
+renderer.setAnimationLoop(animate);
+
+addEventListener("resize", () => {
+  camera.aspect = innerWidth / innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth, innerHeight);
+  readScroll();
+});
+window.__zoetrope = { panels: panels.length, rings: rings.length };
+</script>
+</body>
+</html>
