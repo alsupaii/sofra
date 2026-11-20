@@ -138,6 +138,11 @@ p { margin: 0; }
 .drop__what small, .drop__price s { color: var(--muted); font-size: 13px; }
 .drop__price { grid-area: price; text-align: right; white-space: nowrap; }
 .drop__recipe { grid-area: recipe; font-size: 14px; font-weight: 700; color: var(--brand-ink); }
+@media (max-width: 480px) {
+  .drop { grid-template-columns: auto 1fr; grid-template-areas: "pct what" "pct price" "pct recipe"; }
+  .drop__price { text-align: left; }
+  .drop__what b { white-space: normal; }
+}
 .to-all { display: flex; justify-content: center; margin: 6px 16px 0; }
 
 /* Tüm tarifler: ayrı sayfa, tabak ızgarası */
