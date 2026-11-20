@@ -3,7 +3,7 @@
  * Sayfalar (HTML) hiç önbelleğe girmez, çünkü fiyat içerirler. Eski bir fiyat yanlış bir sayıdır.
  * İnternet yoksa sayfa yerine "çevrimdışı" ekranı gelir.
  */
-var CACHE = 'sofra-kabuk-v3';
+var CACHE = 'sofra-kabuk-v4';
 var SHELL = ['/offline.html', '/css/sofra.css', '/js/sofra.js', '/icons.svg', '/manifest.json',
   '/img/app/sofra-192.png', '/img/recipes/bekliyor.svg'];
 
@@ -34,13 +34,14 @@ self.addEventListener('fetch', function (event) {
     return;
   }
   if (isShell(url)) {
-    // Kabuk: önce önbellek, yoksa ağdan alıp önbelleğe koy.
-    event.respondWith(caches.match(req).then(function (hit) {
-      return hit || fetch(req).then(function (res) {
+    // Kabuk: önce ağ (yeni sürümün CSS/JS'i ilk açılışta gelsin), ağ yoksa önbellek.
+    // Önbellek-önce iken yeni sürüm ancak ikinci açılışta görünüyordu (20.11).
+    event.respondWith(fetch(req).then(function (res) {
+      if (res.ok) {
         var copy = res.clone();
         caches.open(CACHE).then(function (c) { c.put(req, copy); });
-        return res;
-      });
-    }));
+      }
+      return res;
+    }).catch(function () { return caches.match(req); }));
   }
 });
