@@ -1,7 +1,7 @@
 /*
  * Sofra tabak tüneli (three.js r186, yerel kopya: /js/vendor). Kaydırmaya bağlı 5 adım:
  * 1 dışarıdan bakış, 2 tünele dalış, 3 duvara dönüş, 4 duvardan tabak seçme, 5 geri çıkış.
- * Performans: dokular 256 px'e küçültülür, piksel oranı en çok 1,5; boşta kare yarıya iner; sekme gizliyse çizim durur.
+ * Performans: dokular 256 px'e küçültülür, piksel oranı en çok 1,25, kenar yumuşatma yok; boşta kare yarıya iner; sekme gizliyse çizim durur.
  */
 import * as THREE from "./vendor/three.module.js";
 
@@ -11,8 +11,8 @@ const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const recipes = await (await fetch("/tunel/veri", { headers: { Accept: "application/json" } })).json();
 
 // ---------- Çizici ----------
-const dpr = Math.min(devicePixelRatio || 1, 1.5);
-const renderer = new THREE.WebGLRenderer({ antialias: dpr < 1.25, powerPreference: "high-performance", preserveDrawingBuffer: true });
+const dpr = Math.min(devicePixelRatio || 1, 1.25);
+const renderer = new THREE.WebGLRenderer({ antialias: false, powerPreference: "high-performance", preserveDrawingBuffer: true });
 renderer.setPixelRatio(dpr);
 renderer.setSize(innerWidth, innerHeight);
 renderer.autoClear = false;
@@ -113,7 +113,9 @@ scene.add(glow);
 // ---------- Kaydırma ----------
 let target = 0, prog = 0, lastProg = 0, spin = 0;
 const readScroll = () => { target = scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight); };
-addEventListener("scroll", () => { readScroll(); if (picked && !picked.returning) release(); }, { passive: true });
+// Kart, kullanıcı gerçekten kaydırınca kapanır (160 px). Kaydırmanın kalan küçük hareketi kartı kapatmaz.
+let pickScroll = 0;
+addEventListener("scroll", () => { readScroll(); if (picked && !picked.returning && Math.abs(scrollY - pickScroll) > 160) release(); }, { passive: true });
 readScroll();
 
 const ease = (t) => t * t * (3 - 2 * t);
@@ -156,6 +158,7 @@ function pick(panel) {
   panel.material = new THREE.MeshBasicMaterial({ map: fullTexture(u.recipe.photo), side: THREE.DoubleSide, fog: false });
   panel.renderOrder = 10;
   picked = { panel, returning: false };
+  pickScroll = scrollY;
   showCard(u.recipe);
   markList(u.recipe.slug, true);
 }
@@ -176,6 +179,7 @@ recipes.forEach((r) => {
   b.type = "button";
   b.textContent = r.title;
   b.addEventListener("click", () => {
+    if (!wallOn) scrollTo({ top: WALL_P * (document.documentElement.scrollHeight - innerHeight), behavior: "auto" });
     // Bu tarifin kameraya en yakın panelini duvardan çek
     let best = null, bestD = Infinity;
     panels.forEach((p) => {
@@ -199,8 +203,13 @@ addEventListener("pointermove", (e) => {
   mouse.set((e.clientX / innerWidth) * 2 - 1, -(e.clientY / innerHeight) * 2 + 1);
   mx = e.clientX; my = e.clientY;
 });
+const WALL_P = 0.68;
 renderer.domElement.addEventListener("click", (e) => {
-  if (!wallOn) return;
+  if (!wallOn) {
+    // Duvar adımında değilse tıklama boşa gitmesin: duvara götür
+    scrollTo({ top: WALL_P * (document.documentElement.scrollHeight - innerHeight), behavior: reduce ? "auto" : "smooth" });
+    return;
+  }
   mouse.set((e.clientX / innerWidth) * 2 - 1, -(e.clientY / innerHeight) * 2 + 1);
   ray.setFromCamera(mouse, camera);
   const hit = ray.intersectObjects(panels, false)[0]?.object;
