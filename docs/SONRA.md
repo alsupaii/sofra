@@ -41,6 +41,8 @@ Samet'in bulduğu her hata buraya yazılır. Düzeltme zamanını Samet seçer.
 - Fotoğraflar Wikimedia'dan kırpılıp daireye çekildi. Yalnız etsiz fasulye gerçek tepeden çekim. Etli fasulyede perspektif düzeltildi; alttaki taneler hâlâ biraz büyük. Commons'ta tepeden çekilmiş etli kuru fasulye bulunmadı (16.10). Daha iyisi bulunacak ya da Samet çekecek.
 - ~~`scripts/canliya-gec.ps1` hâlâ eski jar adını (0.1.0) arıyor~~ → 19.11: jar adını kendisi bulur; tünel yalnız `-Tunel` ile açılır. Sofra yalnız yerelde çalışır (19.11 kararı).
 - ~~Fiyat yenilemek yeni göç, test düzeltmesi ve sürüm ister~~ → 20.11: `scripts/fiyat-yenile.ps1` yalnız veritabanına yazar; sürüm gerekmez. Göçteki tohum fiyatı testler için kalır.
+- Fiyat farkı (20.11): tarif sayfası aynı ürünlerin bir önceki fiyatına göre farkı yazar. En ucuz ürün değiştiyse o satır farka girmez. Örnek: somon -60,00 ₺ yazar; sarımsak başka ürüne geçtiği için gerçek toplam farkı -61,30 ₺.
+- 20.11 akşam yenilemesinde çipura, hindistan cevizi ve irmik 5 km içinde bulunmadı; fiyatları silindi. Yarın yeniden bak.
 - Karaciğer (dana), susam yağı ve soya filizi 20.11'de 5 km içinde hiçbir markette yok. Ciğer sote fiyatlanamaz. Piliç ciğeri bağlanmadı: tarif dana ciğeri ister.
 
 ## Fikirler
