@@ -1,5 +1,5 @@
 son_güncelleme: 2026-11-20
-nerede_kaldık: Sofra şahsi ve YALNIZ YEREL (telefon yok, internete açma yok). Canlı: 8090, V21, 583 fiyat (20.11 + 19.11 geçmiş). 20.11 akşam: sayfa geçişi takılması düzeldi (geçiş adı yalnız büyüyen tabakta; GPU işi 70 ms -> 7 ms), sw.js önce ağ. Samet 'çiğ, işe odaklı' dedi; A+B seçti. A bitti: Keşfet'te 'Bugün ucuzlayanlar' ve 'Bütçene göre', /tarifler?butce=. 177/177 test.
-sıradaki_adım: B 'Mutfağım' — favori, pişirdim damgası, haftalık menü + bütçe çubuğu, pişirme modu. Önce veri modeli (V22: giriş yapan kullanıcıya bağlı tablolar).
+nerede_kaldık: Sofra şahsi ve YALNIZ YEREL. Canlı: 8090, şema V22, 583 fiyat. 20.11: takılma düzeldi; A (Keşfet: Bugün ucuzlayanlar, Bütçene göre) ve B (Mutfağım: favori, pişirdim + rozet, haftalık menü + bütçe, pişirme modu) canlıda. 182/182 test, CI yeşil.
+sıradaki_adım: Samet Mutfağım'ı kendi hesabıyla denesin; sonra görsel seviye işi (örnek videolar: ALL/önek websiteleri videoları) için görsel üretim aracı + 3D/animasyon skill kararı.
 blokaj: yok
 kararlar: [[beyin/Kararlar/Kararlar]] › `## iyileştirme-döngüsü hedefi` (2026-11-19), yalnız yerel (2026-11-19 akşam)
