@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org" th:lang="${lang.code()}">
+<head th:replace="~{fragments/chrome :: head(#{tunnel.title})}"></head>
+<body class="page-tunnel">
+<div class="tunnel__shade" aria-hidden="true"></div>
+<header class="tunnel__top">
+  <a class="tunnel__brand" th:href="@{/}">Sofra</a>
+  <a class="tunnel__back" th:href="@{/}" th:text="#{tunnel.back}">Uygulamaya dön</a>
+</header>
+
+<main class="tunnel" th:attr="data-text-open=#{tunnel.tipOpen}, data-text-unpriced=#{tunnel.unpriced}, data-text-noprice=#{common.notInStore}, data-text-minutes=#{tunnel.minutes}">
+  <h1 class="sr-only" th:text="#{tunnel.title}">Tabak tüneli</h1>
+  <section class="tbeat" data-beat="0"><p class="tbeat__big" th:text="#{tunnel.beat0}">Sofra</p><p th:text="#{tunnel.beat0Sub}">58 tarif, bir tünel. Kaydır ve içeri gir.</p></section>
+  <section class="tbeat" data-beat="1"><p class="tbeat__mid" th:utext="#{tunnel.beat1}">Her tabak<br>gerçek bir tarif.</p><p th:text="#{tunnel.beat1Sub}">Fiyatı bugünkü market verisinden gelir.</p></section>
+  <section class="tbeat" data-beat="2"><p class="tbeat__mid" th:utext="#{tunnel.beat2}">Duvardan<br>bir tabak seç.</p><p th:text="#{tunnel.beat2Sub}">Tabağa dokun ya da listeden seç.</p></section>
+  <section class="tbeat tbeat--center" data-beat="4"><p class="tbeat__mid" th:utext="#{tunnel.beat4}">Bu akşam<br>ne pişirsek?</p><a class="add" th:href="@{/tarifler}" th:text="#{tunnel.cta}">Tüm tarifler</a></section>
+
+  <nav class="tlist" th:aria-label="#{nav.recipes}" data-tlist></nav>
+  <div class="ttip" data-ttip aria-hidden="true"></div>
+
+  <div class="tcard" data-tcard hidden role="dialog" aria-modal="false" aria-labelledby="tcard-title">
+    <button class="tcard__x" type="button" data-tcard-close th:aria-label="#{kitchen.close}"><svg class="icon" aria-hidden="true"><use href="/icons.svg#x-circle"/></svg></button>
+    <p class="tcard__meta" data-tcard-meta>40 dk · 4 kişilik</p>
+    <h2 class="tcard__title" id="tcard-title" data-tcard-title>Tarif</h2>
+    <p class="tcard__price" data-tcard-price>0,00 ₺</p>
+    <p class="tcard__note" data-tcard-note hidden></p>
+    <div class="tcard__acts">
+      <a class="btn btn--ghost" data-tcard-link href="/tarifler" th:text="#{tunnel.openRecipe}">Tarife git</a>
+      <form method="post" data-tcard-form action="/tarifler">
+        <input type="hidden" name="kisi" data-tcard-kisi value="4">
+        <button class="add" type="submit" data-sound="add"><svg class="icon" aria-hidden="true"><use href="/icons.svg#shopping-cart-simple"/></svg><th:block th:text="#{recipe.addToCart}">Sepete ekle</th:block></button>
+      </form>
+    </div>
+  </div>
+
+  <div class="tbar" aria-hidden="true"><i data-tbar></i></div>
+  <noscript><p class="tbeat tbeat--center" th:text="#{tunnel.noscript}">Tünel için JavaScript gerekir.</p></noscript>
+</main>
+<script type="module" th:src="@{/js/tunel.js}"></script>
+</body>
+</html>

@@ -634,3 +634,51 @@ p { margin: 0; }
 @media (prefers-reduced-motion: reduce) {
   .switch__knob, .segctl button { transition: none; }
 }
+
+/* ---------- Tabak tüneli (/tunel) ---------- */
+@font-face { font-family: "Instrument Serif"; font-display: swap; src: url("../fonts/instrument-serif-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+20A0-20C4; }
+@font-face { font-family: "Instrument Serif"; font-display: swap; src: url("../fonts/instrument-serif-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F; }
+.page-tunnel { --t-ink: #F3EFE6; --t-muted: #A9B3A6; --t-sun: #F4B942; background: #05070A; color: var(--t-ink); height: 760vh; }
+.tunnel__canvas { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; }
+.tunnel__shade { position: fixed; inset: 0; z-index: 2; pointer-events: none; background:
+  radial-gradient(120% 90% at 0% 100%, rgba(5,7,10,.92) 0%, rgba(5,7,10,.55) 38%, rgba(5,7,10,0) 62%),
+  radial-gradient(140% 100% at 50% 50%, rgba(5,7,10,0) 55%, rgba(5,7,10,.6) 100%); }
+.tunnel__top { position: fixed; top: 0; left: 0; right: 0; z-index: 6; display: flex; justify-content: space-between; align-items: center; padding: 18px 28px; }
+.tunnel__brand { color: var(--t-ink); font: 800 22px var(--display); text-decoration: none; }
+.tunnel__back { color: var(--t-ink); font-weight: 700; font-size: 14px; opacity: .85; }
+.tbeat { position: fixed; left: 6vw; bottom: 12vh; z-index: 4; max-width: min(560px, 88vw); margin: 0; opacity: 0; transform: translateY(18px); transition: opacity .6s, transform .6s; pointer-events: none; }
+.tbeat.on { opacity: 1; transform: none; }
+.tbeat p { margin: 14px 0 0; color: var(--t-muted); font-size: 16px; line-height: 1.5; text-shadow: 0 2px 24px rgba(0,0,0,.65); }
+.tbeat .tbeat__big, .tbeat .tbeat__mid { margin: 0; color: var(--t-ink); font-family: "Instrument Serif", Georgia, serif; line-height: .95; }
+.tbeat .tbeat__big { font-size: clamp(64px, 12vw, 168px); }
+.tbeat .tbeat__mid { font-size: clamp(40px, 6vw, 84px); }
+.tbeat--center { left: 50%; bottom: 50%; transform: translate(-50%, 55%); text-align: center; }
+.tbeat--center.on { transform: translate(-50%, 50%); pointer-events: auto; }
+.tbeat--center .add { margin-top: 22px; }
+.tlist { position: fixed; right: 24px; top: 50%; transform: translateY(-50%); z-index: 4; max-height: 70vh; overflow-y: auto; display: grid; gap: 0; justify-items: end; opacity: 0; transition: opacity .5s; pointer-events: none; scrollbar-width: none; }
+.tlist.on { opacity: 1; pointer-events: auto; }
+.tlist button { border: 0; background: none; padding: 3px 0; color: var(--t-muted); font: 600 13px var(--body); cursor: pointer; text-align: right; transition: color .2s, transform .2s; }
+.tlist button:hover, .tlist button.hot { color: var(--t-sun); transform: translateX(-6px); font-weight: 800; }
+.ttip { position: fixed; left: 0; top: 0; z-index: 6; padding: 8px 12px; border-radius: 10px; background: rgba(5,7,10,.85); border: 1px solid rgba(244,185,66,.6); color: var(--t-ink); font-weight: 700; font-size: 14px; pointer-events: none; opacity: 0; transition: opacity .15s; white-space: nowrap; }
+.ttip.on { opacity: 1; }
+.ttip small { display: block; color: var(--t-muted); font-weight: 500; }
+.tcard { position: fixed; z-index: 7; right: max(5vw, 24px); top: 50%; width: min(380px, calc(100vw - 48px)); padding: 22px 22px 20px; border-radius: 22px; background: rgba(12,16,13,.82); border: 1px solid rgba(244,185,66,.45); backdrop-filter: blur(10px); color: var(--t-ink); opacity: 0; transform: translate(16px, -50%); transition: opacity .3s, transform .3s; }
+.tcard.on { opacity: 1; transform: translate(0, -50%); }
+.tcard[hidden] { display: none; }
+.tcard__x { position: absolute; right: 12px; top: 12px; width: 40px; height: 40px; display: grid; place-items: center; border: 0; border-radius: 50%; background: rgba(255,255,255,.08); color: var(--t-ink); cursor: pointer; }
+.tcard__meta { margin: 0; color: var(--t-muted); font-weight: 700; font-size: 13px; }
+.tcard__title { margin: 6px 40px 0 0; font: 400 40px/1 "Instrument Serif", Georgia, serif; }
+.tcard__price { margin: 12px 0 0; font: 800 28px var(--display); color: var(--t-sun); }
+.tcard__note { margin: 4px 0 0; color: var(--t-muted); font-size: 13px; }
+.tcard__acts { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.tcard__acts form { margin: 0; }
+.tcard .btn--ghost { color: var(--t-ink); box-shadow: inset 0 0 0 2px rgba(243,239,230,.35); }
+.tbar { position: fixed; left: 28px; right: 28px; bottom: 18px; height: 2px; background: rgba(255,255,255,.12); z-index: 5; }
+.tbar i { display: block; height: 100%; background: var(--t-sun); transform-origin: left; transform: scaleX(0); }
+@media (max-width: 760px) {
+  .tlist { top: auto; bottom: 34px; right: 0; left: 0; transform: none; max-height: none; display: flex; overflow-x: auto; gap: 14px; padding: 0 16px; }
+  .tlist button { white-space: nowrap; }
+  .tcard { right: 16px; left: 16px; width: auto; top: auto; bottom: 80px; transform: translateY(16px); }
+  .tcard.on { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) { .tbeat, .tcard, .tlist { transition: none; } }

@@ -17,6 +17,7 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.CookieValue;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.ResponseBody;
 
 @Controller
 public class ExploreController {
@@ -100,6 +101,31 @@ public class ExploreController {
                 .map(r -> new Card(r, strategy.price(r.lines()) instanceof PricingResult.Priced p ? p : null,
                         tags.getOrDefault(r.slug(), Set.of())))
                 .toList();
+    }
+
+    /** Tünel: tariflerin tabaklarından 3D tünel (three.js). Veriyi {@code /tunel/veri} verir; CSP satır içi betiğe izin vermez. */
+    @GetMapping("/tunel")
+    public String tunnel() {
+        return "tunel";
+    }
+
+    /** Tünelin tabakları: fotoğrafı olan tarifler, seçili kişi sayısıyla fiyatlanmış. */
+    @GetMapping(value = "/tunel/veri", produces = "application/json")
+    @ResponseBody
+    public List<Map<String, Object>> tunnelData(
+            @CookieValue(name = IntroController.SERVINGS, required = false) String servings, Locale locale) {
+        Lang lang = Lang.of(locale);
+        return cards(servings, lang).stream().filter(c -> c.recipe().hasPhoto()).map(c -> {
+            Map<String, Object> m = new java.util.LinkedHashMap<>();
+            m.put("slug", c.recipe().slug());
+            m.put("title", c.recipe().title());
+            m.put("photo", c.recipe().photoPath());
+            m.put("minutes", c.recipe().cookMinutes());
+            m.put("servings", c.recipe().servings());
+            m.put("price", c.priced() == null ? null : c.priced().total().format(lang));
+            m.put("unpriced", c.priced() == null ? 0 : c.priced().missing().size());
+            return m;
+        }).toList();
     }
 
     @GetMapping("/gorseller")

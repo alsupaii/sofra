@@ -9,6 +9,7 @@
     <p class="eyebrow" th:text="#{explore.eyebrow}">Bu akşam</p>
     <h1 th:text="#{explore.title}">Ne pişirsek?</h1>
     <p class="lede" th:text="#{explore.lede(${storeLabel})}">Tabağı kaydır, birini seç. Malzemeler CarrefourSA fiyatıyla sepete gelir.</p>
+    <p><a class="btn btn--ghost" th:href="@{/tunel}"><svg class="icon" aria-hidden="true"><use href="/icons.svg#sparkle"/></svg><th:block th:text="#{explore.tunnel}">Tabak tünelinde gez</th:block></a></p>
   </section>
 
   <section class="carousel" th:aria-label="#{nav.recipes}" th:if="${!cards.isEmpty()}">
