@@ -186,10 +186,21 @@
 
   /* Sayfalar arası geçişte aynı tabak yer değiştirir (view transition adı tarif adresidir; CSS'te de aynı ad verilir). */
   function nameTransitions() {
-    document.querySelectorAll('[data-vt]').forEach(function (el) {
+    document.querySelectorAll('.plate--hero[data-vt]').forEach(function (el) {
       el.style.viewTransitionName = el.getAttribute('data-vt');
     });
   }
+
+  /* Listedeki tabaklardan yalnız gidilen ya da gelinen tarifinkine geçiş adı verir. */
+  function plateFor(url) {
+    var m = url && /\/tarif\/([^\/?#]+)/.exec(url);
+    return m ? document.querySelector('.plate:not(.plate--hero)[data-vt="' + CSS.escape(decodeURIComponent(m[1])) + '"]') : null;
+  }
+
+  window.addEventListener('pageswap', function (e) {
+    var el = e.viewTransition && e.activation && plateFor(e.activation.entry.url);
+    if (el) { el.style.viewTransitionName = el.getAttribute('data-vt'); }
+  });
 
   /* ---------- 3. Yerinde güncelleme ---------- */
   function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
@@ -356,7 +367,14 @@
 
   /* Tabakla gelindiyse servis dönüşü oynamaz: tabak zaten geçişle geldi. */
   window.addEventListener('pagereveal', function (e) {
-    if (e.viewTransition) { document.documentElement.classList.add('vt-arrived'); }
+    if (!e.viewTransition) { return; }
+    document.documentElement.classList.add('vt-arrived');
+    var from = window.navigation && navigation.activation && navigation.activation.from;
+    var el = from && plateFor(from.url);
+    if (el) {
+      el.style.viewTransitionName = el.getAttribute('data-vt');
+      e.viewTransition.finished.then(function () { el.style.viewTransitionName = ''; });
+    }
   });
 
   document.addEventListener('DOMContentLoaded', function () {

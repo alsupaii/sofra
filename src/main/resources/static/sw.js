@@ -3,7 +3,7 @@
  * Sayfalar (HTML) hiç önbelleğe girmez, çünkü fiyat içerirler. Eski bir fiyat yanlış bir sayıdır.
  * İnternet yoksa sayfa yerine "çevrimdışı" ekranı gelir.
  */
-var CACHE = 'sofra-kabuk-v2';
+var CACHE = 'sofra-kabuk-v3';
 var SHELL = ['/offline.html', '/css/sofra.css', '/js/sofra.js', '/icons.svg', '/manifest.json',
   '/img/app/sofra-192.png', '/img/recipes/bekliyor.svg'];
 

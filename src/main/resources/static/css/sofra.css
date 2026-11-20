@@ -133,6 +133,7 @@ p { margin: 0; }
 .list__head { display: grid; gap: 6px; padding-top: 14px; }
 .grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
 .tile { animation: rise .5s var(--ease-spring) both; animation-delay: calc(var(--i, 0) * 45ms); }
+.tile:nth-child(n+13) { animation: none; }
 .tile__link { height: 100%; display: grid; justify-items: center; align-content: start; gap: 4px; text-align: center; padding: 16px 10px 14px; border-radius: 20px; background: var(--white); text-decoration: none; transition: transform .25s var(--ease-spring), box-shadow .25s; }
 .tile__link:hover { transform: translateY(-3px); box-shadow: 0 14px 24px -16px rgba(20, 34, 24, .45); }
 .tile__link:hover .plate { transform: rotate(-12deg); }
@@ -391,7 +392,8 @@ p { margin: 0; }
 
 /* Sayfalar arası geçiş: tabak bir sayfadan ötekine kayar (Chromium) */
 @view-transition { navigation: auto; }
-.plate[data-vt] { view-transition-name: attr(data-vt type(<custom-ident>)); }
+/* Geçiş adı yalnız büyüyecek tabakta: tarif sayfasında kahraman tabak, listede yalnız tıklanan (sofra.js, pageswap).
+   Listedeki 58 tabağın hepsine ad vermek her geçişte 59 katman yakalatıyordu: GPU işi 57-70 ms, takılma. */
 .vt-arrived .plate--hero { animation: none; }
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .22s; }
 ::view-transition-group(*) { animation-duration: .38s; animation-timing-function: cubic-bezier(.2, .8, .2, 1); }
